@@ -31,9 +31,9 @@ body{overflow-x:hidden;font-family:var(--body);font-weight:400;background:var(--
   --bg-soft:#F7F1E8;
   --primary:#1E6AA0;
   --primary-hover:#175A8A;
-  --accent:#AE5229;
-  --accent-hover:#94441F;
-  --accent-lt:#F9EFEA;
+  --accent:#B64A28;
+  --accent-hover:#973C20;
+  --accent-lt:#F8EBE4;
   --sage:#5E8C00;
   --sage-lt:#EEF6DA;
   --text:#1C2B33;
@@ -43,7 +43,7 @@ body{overflow-x:hidden;font-family:var(--body);font-weight:400;background:var(--
   --radius-badge:999px;
   --primary-hover:#175A8A;
   --primary-lt:#F7F1E8;
-  --accent-hover:#94441F;
+  --accent-hover:#973C20;
   --max:1120px;
   --pad:clamp(20px,5vw,60px);
   --radius-sm:8px;
@@ -799,13 +799,13 @@ footer{background:var(--primary);padding:clamp(48px,5vw,72px) var(--pad)}
   }
 
   .hero-eyebrow-line{
-    color:#3B5E4F;
+    color:var(--accent);
     font-size:12px;
     letter-spacing:0.06em;
     padding:0 0 2px;
     margin:0;
   }
-  .hero-eyebrow-line::before{ background:#3B5E4F }
+  .hero-eyebrow-line::before{ background:var(--accent) }
 
   .hero-v2 .hero-h1{
     color:var(--ink);
@@ -1432,7 +1432,7 @@ footer{background:var(--primary);padding:clamp(48px,5vw,72px) var(--pad)}
     margin: 28px 28px 0;
     max-width: 560px;
   }
-  .hero-eyebrow-line { color: #3B5E4F; font-size: 11px; letter-spacing: 0.06em; }
+  .hero-eyebrow-line { color: var(--accent); font-size: 11px; letter-spacing: 0.06em; }
   .hero-v2 .hero-h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin-bottom: 10px; }
   .hero-sub { font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
   .hero-v2 .hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -1672,7 +1672,7 @@ footer{background:var(--primary);padding:clamp(48px,5vw,72px) var(--pad)}
     margin: 24px 32px 0;
     max-width: 520px;
   }
-  .hero-eyebrow-line { color: #3B5E4F; font-size: 11px; letter-spacing: 0.06em; }
+  .hero-eyebrow-line { color: var(--accent); font-size: 11px; letter-spacing: 0.06em; }
   .hero-v2 .hero-h1 { font-size: clamp(26px, 3.5vw, 38px); line-height: 1.2; margin-bottom: 10px; }
   .hero-sub { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
   .hero-v2 .hero-actions { flex-direction: row; gap: 12px; }
@@ -1821,7 +1821,7 @@ footer{background:var(--primary);padding:clamp(48px,5vw,72px) var(--pad)}
 .gs-danke h3{font-size:20px;font-weight:700;color:#1E6AA0;margin-bottom:8px}
 .gs-danke p{font-size:14px;color:#9B9186;line-height:1.6}
 /* online-service-mid */
-.online-service-mid{padding:clamp(40px,5vw,72px) var(--pad);background:#E4F2FB;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.online-service-mid{padding:clamp(40px,5vw,72px) var(--pad);background:var(--bg);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
     /* ── Fisch Hero ── */
     .hero-fisch{position:fixed;top:42px;right:0;width:112px;z-index:10;pointer-events:none;transform-origin:50% 0%;animation:fisch-pendel 4s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.15))}
     .hero-fisch img{width:100%;height:auto;display:block}
@@ -2460,7 +2460,7 @@ body.gb-modal-open{overflow:hidden}
     gap:12px !important;
   }
   a.srv-row .srv-ri{display:flex !important;width:40px !important;height:40px !important;flex-shrink:0}
-  a.srv-row .srv-name{font-size:15px !important;font-weight:600 !important;color:#AE5229 !important}
+  a.srv-row .srv-name{font-size:15px !important;font-weight:600 !important;color:var(--accent) !important}
   a.srv-row .srv-desc{display:block !important;font-size:13px !important}
   a.srv-row .srv-right{display:flex !important;margin-left:auto}
   /* Swipe-Hint + Zurück-Karte für Online-Schalter */
@@ -4084,7 +4084,7 @@ body.gb-modal-open{overflow:hidden}
       <div class="srv-divider"></div>
       <a href="videosprechstunde.html" class="srv-row" style="border-left-color:transparent">
         <div class="srv-ri" style="background:#FDF0EB"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#D97352"><path d="M15 10l4.553-2.53A1 1 0 0 1 21 8.413v7.174a1 1 0 0 1-1.447.894L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></svg></div>
-        <div class="srv-body"><div class="srv-name" style="color:#AE5229">Videosprechstunde</div></div>
+        <div class="srv-body"><div class="srv-name" style="color:var(--text)">Videosprechstunde</div></div>
         <div class="srv-right"><span class="srv-tag orange">nach Vereinbarung</span><span class="srv-arrow" style="color:#D97352">›</span></div>
       </a>
       <div class="srv-zurueck-card" onclick="document.querySelector('.srv-list').scrollTo({left:0,behavior:'smooth'})">
@@ -6099,6 +6099,84 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-e
 @media (max-width: 767px) {
   .team-grid .team-karte:nth-child(2) .team-foto img { transform: none !important; object-position: center 6% !important; }
 }
+</style>
+<style>
+/* Farben 28.11.: Terrakotta als Akzent, Ueberschriften anthrazit, Sage nur in der Logo-Zeichnung */
+.hero-h1,
+.hero-v2 .hero-h1,
+.hero-v2 .hero-h1 .h1-s2,
+.hero-v2 .hero-h1 em,
+.sek-h2,
+.haltung-h3,
+.team-name,
+.kcta-h,
+.info-kachel-h{
+  color:var(--text);
+}
+.kcta-online .kcta-h{color:#fff}
+.wua-h2{color:#fff}
+
+.hero-tag,
+.hero-welcome,
+.hero-eyebrow-line,
+.sek-label,
+.team-rolle{
+  color:var(--accent);
+}
+.hero-eyebrow-line::before{background:var(--accent)}
+
+.btn-primaer,
+.hero-v2 .btn-primaer,
+.hero-v2 .hero-btns .btn-primaer,
+.ph-termin.btn-primaer,
+.nav-cta,
+.dock-termin{
+  background:var(--accent) !important;
+  color:#fff !important;
+  box-shadow:0 12px 30px rgba(182,74,40,.16);
+}
+.btn-primaer:hover,
+.hero-v2 .btn-primaer:hover,
+.hero-v2 .hero-btns .btn-primaer:hover,
+.ph-termin.btn-primaer:hover,
+.nav-cta:hover,
+.dock-termin:hover{
+  background:var(--accent-hover) !important;
+  box-shadow:0 16px 34px rgba(182,74,40,.20);
+}
+
+.lv-chip-name{color:var(--text)}
+.lv-chip:hover{
+  border-color:var(--accent);
+  box-shadow:0 2px 10px rgba(182,74,40,.10);
+}
+.lv-strip{border-left-color:var(--accent) !important}
+.oz-tr.heute th,
+.oz-tr.heute td{color:var(--accent)}
+
+.online-service-mid{background:var(--bg)}
+.srv-ri{background:var(--accent-lt)}
+.srv-ri svg{stroke:var(--accent)}
+.srv-row:hover .srv-ri{background:var(--accent)}
+.srv-row:hover .srv-ri svg{stroke:#fff}
+.srv-arrow{color:var(--accent)}
+.srv-tag{background:var(--accent-lt)}
+.srv-name{color:var(--text) !important}
+
+.kcta-box.kcta-akut{border-top:3px solid var(--accent)}
+.map-btn--oz-col,
+a.map-btn{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.ds-nr{color:var(--accent)}
+.eltern-input:focus{border-color:var(--accent)}
+.eltern-col li::before{background:var(--accent)}
+.info-kachel-icon{background:var(--accent-lt)}
+.gb-dot.done{background:var(--accent)}
+.gb-anamnese-info{background:var(--accent-lt)}
+.gb-badge-ok{color:var(--accent);background:var(--accent-lt)}
 </style>
 <script src="barrierefreiheit.js?v=4" defer></script>
 </body>
