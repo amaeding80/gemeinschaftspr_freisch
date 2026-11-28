@@ -1,4 +1,4 @@
-// barrierefreiheit.js — eigenes Accessibility-Widget, kein Elementor/Ally noetig
+// barrierefreiheit.js - eigenes Accessibility-Widget, kein Elementor/Ally noetig
 // speichert Einstellungen in localStorage, laeuft auf jeder reinen HTML-Seite
 (function(){
 
