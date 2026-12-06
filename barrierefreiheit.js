@@ -1,5 +1,4 @@
-// barrierefreiheit.js - eigenes Accessibility-Widget, kein Elementor/Ally noetig
-// speichert Einstellungen in localStorage, laeuft auf jeder reinen HTML-Seite
+// Barrierefreiheit-Menü, Einstellungen in localStorage
 (function(){
 
   var LS_KEY = 'px-a11y-settings';
@@ -35,7 +34,7 @@
     try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
   }
 
-  // ---------- Styles ----------
+  // Styles
   var css = ''
   + '.pxa-btn{position:fixed;bottom:20px;left:20px;width:52px;height:52px;border-radius:50%;background:#F7F1E8;border:1px solid #E6DACA;cursor:pointer;z-index:99997;box-shadow:0 4px 16px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;transition:transform .2s}'
   + '.pxa-btn:hover{transform:scale(1.06)}'
@@ -49,7 +48,7 @@
   + '.pxa-icon-btn{width:30px;height:30px;border:none;background:transparent;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.85}'
   + '.pxa-icon-btn:hover{background:rgba(255,255,255,.15);opacity:1}'
   + '.pxa-icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}'
-  // Schliessen-X gut sichtbar, Kopf scrollt nicht mit
+  // Schließen-Button und Kopf bleiben stehen
   + '.pxa-head{flex-shrink:0;padding-right:10px}'
   + '.pxa-icon-btn.pxa-zu{width:44px;height:44px;background:#F7F1E8;color:#1E6AA0;opacity:1;border-radius:10px;margin-left:4px}'
   + '.pxa-icon-btn.pxa-zu:hover,.pxa-icon-btn.pxa-zu:focus-visible{background:#fff}'
@@ -76,11 +75,11 @@
   + '.pxa-reveal{position:fixed;bottom:20px;left:20px;background:#1E6AA0;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;z-index:99997;display:none;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.22)}'
   + '.pxa-reveal.pxa-zeigen{display:inline-flex}'
   + '@media(max-width:480px){.pxa-panel{left:12px;bottom:70px;width:calc(100vw - 24px)}.pxa-btn{left:12px;width:44px;height:44px}.pxa-btn svg{width:21px;height:21px}.pxa-reveal{left:12px;padding:8px 14px;font-size:12px}}'
-  // Handy: Button ueber die untere Leiste schieben
+  // Handy: Button über die untere Leiste
   + '@media(max-width:767px) and (min-height:431px){.pxa-btn,.pxa-reveal{bottom:calc(68px + env(safe-area-inset-bottom,0px))}.pxa-panel{bottom:calc(124px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 140px - env(safe-area-inset-bottom,0px))}}'
-  // Querformat Handy: Panel volle Hoehe nutzen
+  // Handy quer: Panel volle Höhe
   + '@media(max-height:430px){.pxa-panel{bottom:12px;max-height:calc(100dvh - 24px)}}'
-  // ---- Effekt-Klassen auf html ----
+  // Effekte per Klasse auf html
   + 'html.pxa-links-links main,html.pxa-links-links body{text-align:left !important}'
   + 'html.pxa-lesbare-schrift body,html.pxa-lesbare-schrift body *{font-family:Verdana,Arial,"Helvetica Neue",sans-serif !important;letter-spacing:.02em !important;word-spacing:.05em !important}'
   + 'html.pxa-graustufen body{filter:grayscale(1)}'
@@ -102,7 +101,7 @@
   styleEl.textContent = css;
   document.head.appendChild(styleEl);
 
-  // ---------- Icons (schlichte Strich-Icons) ----------
+  // Icons
   var ic = {
     person: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6M12 10.3l-5 2.7M12 10.3l5 2.7M12 14l-3.5 6M12 14l3.5 6"/></svg>',
     schliessen: '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
@@ -122,7 +121,7 @@
     struktur: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
   };
 
-  // ---------- HTML aufbauen ----------
+  // HTML aufbauen
   var btn = document.createElement('button');
   btn.className = 'pxa-btn';
   btn.setAttribute('aria-label', 'Barrierefreiheit-Einstellungen öffnen');
@@ -183,9 +182,7 @@
     '<div class="pxa-foot">Familienpraxis Kinder- und Jugendmedizin Gandenberger-Bachem</div>';
 
   function anhaengen(){
-    // als Geschwister von <body> anhaengen (nicht als Kind) - so bleibt das
-    // Widget von Graustufen-Filter und Kontrast-Overrides unberuehrt, die
-    // auf body/body * zielen
+    // neben body statt darin, damit Filter und Kontrast es nicht treffen
     document.documentElement.appendChild(btn);
     document.documentElement.appendChild(panel);
     document.documentElement.appendChild(reveal);
@@ -217,9 +214,7 @@
       });
     });
 
-    // nicht reagieren wenn die Beruehrung/Maus gerade ueber dem Widget
-    // selbst ist (Panel, Button, Einblenden) - sonst springt die Maske beim
-    // Bedienen der eigenen Buttons (z.B. Schliessen oben im Panel) dorthin
+    // über dem Widget selbst keine Maske bewegen
     function istImWidget(el){
       return !!(el && el.closest && (el.closest('.pxa-panel') || el.closest('.pxa-btn') || el.closest('.pxa-reveal')));
     }
@@ -228,9 +223,7 @@
       if(!state.lesemaske || istImWidget(e.target)) return;
       positioniereMaske(e.clientY);
     });
-    // Lesemaske folgt dem Finger - ohne das gibt es auf Handy/Tablet gar
-    // kein mousemove und die Maske bleibt einfach stehen wo sie zuerst
-    // (oder gar nicht) positioniert wurde
+    // und dem Finger
     document.addEventListener('touchmove', function(e){
       if(!state.lesemaske || istImWidget(e.target)) return;
       if(e.touches && e.touches[0]) positioniereMaske(e.touches[0].clientY);
@@ -243,7 +236,7 @@
     document.addEventListener('keydown', function(e){
       if(e.key === 'Escape' && panel.classList.contains('pxa-offen')) panelToggle(false);
     });
-    // Tippen neben das Panel schliesst es
+    // Tippen neben das Panel schließt es
     document.addEventListener('click', function(e){
       if(panel.classList.contains('pxa-offen') && !istImWidget(e.target)) panelToggle(false);
     });
@@ -264,7 +257,7 @@
     render();
   }
 
-  // ---------- Effekte anwenden ----------
+  // Effekte anwenden
   var textSchritte = [1, 1.15, 1.3, 1.45, 1.6];
   var zeileSchritte = [1, 1.25, 1.5, 1.8];
   var origFontSize = new WeakMap();
@@ -362,9 +355,7 @@
     if(state.kontrast === 2) html.classList.add('pxa-kontrast-hell');
 
     if(!state.lesemaske) entferneMaske();
-    // beim Einschalten sofort in der Bildschirmmitte zeigen, nicht erst
-    // warten bis sich Maus/Finger bewegt (auf Handy kommt sonst evtl. nie
-    // ein erstes mousemove und die Maske haengt ganz oben / gar nicht)
+    // beim Einschalten gleich in der Bildschirmmitte zeigen
     else if(!document.querySelector('.pxa-maske-band')) positioniereMaske(window.innerHeight/2);
 
     struktur(!!state.struktur);
@@ -401,11 +392,7 @@
     });
   }
 
-  // erst hier starten - alle Variablen/Funktionen sind jetzt initialisiert
-  // schutz gegen doppelten start: bei defer-Skripten ist readyState beim
-  // Ausfuehren oft schon nicht mehr 'loading', ABER DOMContentLoaded feuert
-  // gleich danach trotzdem noch - ohne diese Sperre wuerde anhaengen() (und
-  // damit verdrahten()) zweimal laufen und jeder Klick doppelt zaehlen
+  // nur einmal starten, sonst zählt jeder Klick doppelt
   var gestartet = false;
   function starteEinmal(){
     if(gestartet) return;

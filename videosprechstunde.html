@@ -66,33 +66,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
-@keyframes gbspin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Farben, Abstaende und Schriften */
-:root {
-  --bg: #f7f1e8;
-  --bg-soft: #f7f1e8;
-  --primary: #1e6aa0;
-  --accent: #b64a28;
-  --ink: #1c2b33;
-  --ink2: #3d4a52;
-  --rule: #e6daca;
-  --head: "DM Serif Display", serif;
-  --body: "Plus Jakarta Sans", sans-serif;
-  --pad: clamp(20px, 5vw, 80px);
-  --max: 1120px;
-  --text-muted: #3d4a52;
-  --primary-hover: #175a8a;
-  --text: #1c2b33;
-  --sage-lt: #f7f1e8;
-  --border: #e6daca;
-  --sage: #1e6aa0;
-  --primary-lt: #f7f1e8;
-}
 *,
 *::before,
 *::after {
@@ -105,9 +78,9 @@ html {
   overflow-x: hidden;
 }
 body {
-  font-family: var(--body);
-  background: var(--bg);
-  color: var(--ink);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: #f7f1e8;
+  color: #1c2b33;
   overflow-x: hidden;
   font-size: 16px;
   line-height: 1.6;
@@ -132,33 +105,63 @@ a {
   z-index: 300;
   background: rgba(247, 241, 232, 0.97);
   backdrop-filter: blur(10px);
-  border-bottom: 0.5px solid var(--rule);
-  padding: 0 var(--pad);
+  border-bottom: 0.5px solid #e6daca;
+  padding: 0 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 64px;
 }
+@media (max-width: 1439px) {
+  .haupt-nav {
+    padding: 0 66px;
+  }
+}
+@media (max-width: 1199px) {
+  .haupt-nav {
+    padding: 0 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .haupt-nav {
+    padding: 0 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .haupt-nav {
+    padding: 0 41px;
+  }
+}
+@media (max-width: 767px) {
+  .haupt-nav {
+    padding: 0 30px;
+  }
+}
+@media (max-width: 479px) {
+  .haupt-nav {
+    padding: 0 20px;
+  }
+}
 .nav-logo {
-  font-family: var(--head);
+  font-family: "DM Serif Display", serif;
   font-size: 16px;
-  color: var(--primary);
+  color: #1e6aa0;
   text-decoration: none;
   line-height: 1.3;
 }
 .nav-logo span {
   display: block;
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 400;
-  color: var(--ink2);
+  color: #3d4a52;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-top: 1px;
 }
 .nav-back {
   font-size: 16px;
-  color: var(--ink2);
+  color: #3d4a52;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -166,43 +169,123 @@ a {
   transition: color 0.2s;
 }
 .nav-back:hover {
-  color: var(--primary);
+  color: #1e6aa0;
 }
 .vs-hero {
-  padding: clamp(28px, 4vw, 52px) var(--pad) clamp(20px, 2.5vw, 36px);
-  max-width: var(--max);
+  padding: 52px 72px 36px;
+  max-width: 1120px;
   margin: 0 auto;
+}
+@media (max-width: 1439px) {
+  .vs-hero {
+    padding: 52px 66px 33px;
+  }
+}
+@media (max-width: 1199px) {
+  .vs-hero {
+    padding: 46px 58px 29px;
+  }
+}
+@media (max-width: 1099px) {
+  .vs-hero {
+    padding: 42px 52px 26px;
+  }
+}
+@media (max-width: 1023px) {
+  .vs-hero {
+    padding: 33px 41px 20px;
+  }
+}
+@media (max-width: 767px) {
+  .vs-hero {
+    padding: 28px 30px 20px;
+  }
+}
+@media (max-width: 479px) {
+  .vs-hero {
+    padding: 28px 20px 20px;
+  }
 }
 .vs-eyebrow {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #b64a28;
   margin-bottom: 10px;
 }
 .vs-h1 {
-  font-family: var(--head);
-  font-size: clamp(24px, 3vw, 40px);
-  color: var(--primary);
+  font-family: "DM Serif Display", serif;
+  font-size: 40px;
+  color: #1e6aa0;
   line-height: 1.15;
   margin-bottom: 14px;
   font-weight: 400;
   font-style: normal;
 }
+@media (max-width: 1199px) {
+  .vs-h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 1099px) {
+  .vs-h1 {
+    font-size: 31px;
+  }
+}
+@media (max-width: 1023px) {
+  .vs-h1 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .vs-h1 {
+    font-size: 24px;
+  }
+}
 .vs-sub {
   font-size: 14.5px;
-  color: var(--ink2);
+  color: #3d4a52;
   max-width: 580px;
   line-height: 1.6;
   margin-bottom: 20px;
 }
 .app-bereich {
-  background: var(--primary);
-  padding: clamp(40px, 5vw, 64px) var(--pad);
+  background: #1e6aa0;
+  padding: 64px 72px;
+}
+@media (max-width: 1439px) {
+  .app-bereich {
+    padding: 64px 66px;
+  }
+}
+@media (max-width: 1199px) {
+  .app-bereich {
+    padding: 58px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .app-bereich {
+    padding: 52px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .app-bereich {
+    padding: 41px 41px;
+  }
+}
+@media (max-width: 767px) {
+  .app-bereich {
+    padding: 40px 30px;
+  }
+}
+@media (max-width: 479px) {
+  .app-bereich {
+    padding: 40px 20px;
+  }
 }
 .app-inner {
-  max-width: var(--max);
+  max-width: 1120px;
   margin: 0 auto;
 }
 .app-label {
@@ -214,12 +297,32 @@ a {
   margin-bottom: 12px;
 }
 .app-h2 {
-  font-family: var(--head);
-  font-size: clamp(22px, 3vw, 36px);
+  font-family: "DM Serif Display", serif;
+  font-size: 36px;
   color: #fff;
   font-weight: 400;
   margin-bottom: 10px;
   line-height: 1.2;
+}
+@media (max-width: 1199px) {
+  .app-h2 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 1099px) {
+  .app-h2 {
+    font-size: 31px;
+  }
+}
+@media (max-width: 1023px) {
+  .app-h2 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .app-h2 {
+    font-size: 22px;
+  }
 }
 .app-sub {
   color: rgba(255, 255, 255, 0.65);
@@ -229,32 +332,82 @@ a {
   line-height: 1.6;
 }
 .anleitung {
-  padding: clamp(40px, 5vw, 72px) var(--pad);
-  max-width: var(--max);
+  padding: 72px 72px;
+  max-width: 1120px;
   margin: 0 auto;
+}
+@media (max-width: 1439px) {
+  .anleitung {
+    padding: 66px 66px;
+  }
+}
+@media (max-width: 1199px) {
+  .anleitung {
+    padding: 58px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .anleitung {
+    padding: 52px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .anleitung {
+    padding: 41px 41px;
+  }
+}
+@media (max-width: 767px) {
+  .anleitung {
+    padding: 40px 30px;
+  }
+}
+@media (max-width: 479px) {
+  .anleitung {
+    padding: 40px 20px;
+  }
 }
 .sek-label {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #b64a28;
   margin-bottom: 12px;
 }
 .sek-h2 {
-  font-family: var(--head);
-  font-size: clamp(22px, 3vw, 36px);
-  color: var(--primary);
+  font-family: "DM Serif Display", serif;
+  font-size: 36px;
+  color: #1e6aa0;
   font-weight: 400;
   margin-bottom: 32px;
   line-height: 1.2;
+}
+@media (max-width: 1199px) {
+  .sek-h2 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 1099px) {
+  .sek-h2 {
+    font-size: 31px;
+  }
+}
+@media (max-width: 1023px) {
+  .sek-h2 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .sek-h2 {
+    font-size: 22px;
+  }
 }
 .schritt {
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 20px;
   padding: 20px 0;
-  border-bottom: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid #e6daca;
 }
 .schritt:last-child {
   border-bottom: none;
@@ -263,47 +416,127 @@ a {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--bg-soft);
-  border: 0.5px solid var(--rule);
+  background: #f7f1e8;
+  border: 0.5px solid #e6daca;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--head);
+  font-family: "DM Serif Display", serif;
   font-size: 17px;
-  color: var(--primary);
+  color: #1e6aa0;
   flex-shrink: 0;
   margin-top: 2px;
 }
 .schritt-body h3 {
   font-size: 15px;
   font-weight: 600;
-  color: var(--primary);
+  color: #1e6aa0;
   margin-bottom: 4px;
 }
 .schritt-body p {
   font-size: 14.5px;
-  color: var(--ink2);
+  color: #3d4a52;
   line-height: 1.6;
 }
 .datenschutz {
-  background: var(--bg-soft);
-  padding: clamp(32px, 4vw, 56px) var(--pad);
+  background: #f7f1e8;
+  padding: 56px 72px;
+}
+@media (max-width: 1439px) {
+  .datenschutz {
+    padding: 53px 66px;
+  }
+}
+@media (max-width: 1199px) {
+  .datenschutz {
+    padding: 46px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .datenschutz {
+    padding: 42px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .datenschutz {
+    padding: 33px 41px;
+  }
+}
+@media (max-width: 767px) {
+  .datenschutz {
+    padding: 32px 30px;
+  }
+}
+@media (max-width: 479px) {
+  .datenschutz {
+    padding: 32px 20px;
+  }
 }
 .vs-cta {
-  padding: clamp(48px, 6vw, 80px) var(--pad);
+  padding: 80px 72px;
   text-align: center;
   max-width: 640px;
   margin: 0 auto;
 }
+@media (max-width: 1439px) {
+  .vs-cta {
+    padding: 79px 66px;
+  }
+}
+@media (max-width: 1199px) {
+  .vs-cta {
+    padding: 69px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .vs-cta {
+    padding: 62px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .vs-cta {
+    padding: 49px 41px;
+  }
+}
+@media (max-width: 767px) {
+  .vs-cta {
+    padding: 48px 30px;
+  }
+}
+@media (max-width: 479px) {
+  .vs-cta {
+    padding: 48px 20px;
+  }
+}
 .vs-cta h2 {
-  font-family: var(--head);
-  font-size: clamp(22px, 3vw, 36px);
-  color: var(--primary);
+  font-family: "DM Serif Display", serif;
+  font-size: 36px;
+  color: #1e6aa0;
   font-weight: 400;
   margin-bottom: 14px;
 }
+@media (max-width: 1199px) {
+  .vs-cta h2 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 1099px) {
+  .vs-cta h2 {
+    font-size: 31px;
+  }
+}
+@media (max-width: 1023px) {
+  .vs-cta h2 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .vs-cta h2 {
+    font-size: 22px;
+  }
+}
 .vs-cta p {
-  color: var(--ink2);
+  color: #3d4a52;
   font-size: 15px;
   margin-bottom: 28px;
   line-height: 1.7;
@@ -318,29 +551,56 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--accent);
+  background: #b64a28;
   color: #fff;
   border-radius: 8px;
   padding: 14px 28px;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
-  transition:
-    background 0.2s,
-    transform 0.15s;
 }
 .btn-primaer:hover {
   background: #c45f3a;
   transform: translateY(-1px);
 }
 footer {
-  background: var(--primary);
-  padding: clamp(32px, 4vw, 48px) var(--pad);
+  background: #1e6aa0;
+  padding: 48px 72px;
   color: rgba(255, 255, 255, 0.7);
   font-size: 13.5px;
 }
+@media (max-width: 1439px) {
+  footer {
+    padding: 48px 66px;
+  }
+}
+@media (max-width: 1199px) {
+  footer {
+    padding: 46px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  footer {
+    padding: 42px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  footer {
+    padding: 33px 41px;
+  }
+}
+@media (max-width: 767px) {
+  footer {
+    padding: 32px 30px;
+  }
+}
+@media (max-width: 479px) {
+  footer {
+    padding: 32px 20px;
+  }
+}
 .footer-inner {
-  max-width: var(--max);
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -349,7 +609,7 @@ footer {
   gap: 16px;
 }
 .footer-name {
-  font-family: var(--head);
+  font-family: "DM Serif Display", serif;
   font-size: 15px;
   color: #fff;
   font-weight: 400;
@@ -444,8 +704,33 @@ footer {
 .app-layout {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: clamp(32px, 4vw, 64px);
+  gap: 58px;
   align-items: center;
+}
+@media (max-width: 1439px) {
+  .app-layout {
+    gap: 53px;
+  }
+}
+@media (max-width: 1199px) {
+  .app-layout {
+    gap: 46px;
+  }
+}
+@media (max-width: 1099px) {
+  .app-layout {
+    gap: 42px;
+  }
+}
+@media (max-width: 1023px) {
+  .app-layout {
+    gap: 33px;
+  }
+}
+@media (max-width: 767px) {
+  .app-layout {
+    gap: 32px;
+  }
 }
 .app-postit-outer {
   display: flex;
@@ -464,9 +749,6 @@ footer {
   width: 200px;
   transform: rotate(-2.5deg);
   position: relative;
-  transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s;
 }
 .app-postit:hover {
   transform: rotate(-0.5deg) translateY(-4px);
@@ -518,7 +800,7 @@ footer {
   display: block;
 }
 .app-postit-name {
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
   font-weight: 700;
   color: #1a1a1a;
@@ -577,9 +859,6 @@ footer {
   border-radius: 8px;
   padding: 7px 10px;
   text-decoration: none;
-  transition:
-    background 0.15s,
-    transform 0.15s;
 }
 .app-postit-link:hover {
   background: #f5f5f5;
@@ -654,7 +933,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--primary);
+  background: #1e6aa0;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -662,9 +941,6 @@ footer {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background 0.2s,
-    transform 0.15s;
 }
 .app-demo-btn:hover {
   background: #175a8a;
@@ -832,9 +1108,6 @@ footer {
   border: none;
   cursor: pointer;
   padding: 0;
-  transition:
-    background 0.2s,
-    transform 0.2s;
 }
 .app-dot-on {
   background: #fff;
@@ -883,7 +1156,7 @@ footer {
 }
 .gb-head {
   padding: 22px 26px 14px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #e6daca;
   flex-shrink: 0;
   position: sticky;
   top: 0;
@@ -896,31 +1169,30 @@ footer {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #b64a28;
   margin-bottom: 3px;
 }
 .gb-title {
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--primary);
+  color: #1e6aa0;
   margin: 0;
-  font-family: var(--kopf);
 }
 .gb-close:hover {
-  background: var(--border);
+  background: #e6daca;
 }
 .gb-dot {
   height: 4px;
   flex: 1;
   border-radius: 2px;
-  background: var(--border);
+  background: #e6daca;
   transition: background 0.35s;
 }
 .gb-dot.aktiv {
-  background: var(--primary);
+  background: #1e6aa0;
 }
 .gb-dot.done {
-  background: var(--sage);
+  background: #1e6aa0;
 }
 .gb-body {
   padding: 22px 26px 20px;
@@ -940,7 +1212,7 @@ footer {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid var(--border);
+  border: 2px solid #e6daca;
   flex-shrink: 0;
   margin-top: 2px;
   transition:
@@ -948,23 +1220,23 @@ footer {
     background 0.2s;
 }
 .gb-radio.gewaehlt .gb-radio-dot {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: #1e6aa0;
+  background: #1e6aa0;
 }
 .gb-rlbl {
   font-size: 0.87rem;
   font-weight: 600;
-  color: var(--text);
+  color: #1c2b33;
 }
 .gb-rdesc {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-top: 2px;
 }
 .gb-intro {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text);
+  color: #1c2b33;
   margin-bottom: 9px;
 }
 .gb-slot-woche {
@@ -975,24 +1247,23 @@ footer {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-bottom: 7px;
 }
 .gb-slot {
   padding: 5px 13px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s;
   background: #fff;
-  color: var(--text);
+  color: #1c2b33;
 }
 .gb-slot:hover {
-  border-color: var(--primary);
-  background: var(--primary-lt);
-  color: var(--primary);
+  border-color: #1e6aa0;
+  background: #f7f1e8;
+  color: #1e6aa0;
 }
 .gb-slot.belegt {
   opacity: 0.35;
@@ -1000,15 +1271,15 @@ footer {
   text-decoration: line-through;
 }
 .gb-slot.gewaehlt {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: #1e6aa0;
+  background: #1e6aa0;
   color: #fff;
 }
 .gb-slot-hint {
   font-size: 0.73rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-bottom: 14px;
-  background: var(--accent-lt);
+  background: transparent;
   padding: 8px 12px;
   border-radius: 8px;
 }
@@ -1018,17 +1289,17 @@ footer {
 .gb-input {
   width: 100%;
   padding: 10px 13px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 10px;
   font-size: 0.9rem;
-  color: var(--text);
-  font-family: var(--body);
+  color: #1c2b33;
+  font-family: "Plus Jakarta Sans", sans-serif;
   outline: none;
   transition: border-color 0.2s;
   background: #fff;
 }
 .gb-input:focus {
-  border-color: var(--primary);
+  border-color: #1e6aa0;
 }
 .gb-row2 {
   grid-template-columns: 1fr;
@@ -1036,19 +1307,19 @@ footer {
 .gb-dsgvo input {
   margin-top: 2px;
   flex-shrink: 0;
-  accent-color: var(--primary);
+  accent-color: #1e6aa0;
 }
 .gb-anamnese-info {
-  background: var(--sage-lt);
+  background: #f7f1e8;
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-bottom: 14px;
   line-height: 1.5;
 }
 .gb-check input {
-  accent-color: var(--primary);
+  accent-color: #1e6aa0;
 }
 .gb-skip-link {
   text-align: right;
@@ -1059,9 +1330,9 @@ footer {
   border: none;
   cursor: pointer;
   font-size: 0.77rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   text-decoration: underline;
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   padding: 0;
 }
 .gb-danke {
@@ -1071,21 +1342,21 @@ footer {
 .gb-danke h3 {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--primary);
+  color: #1e6aa0;
   margin-bottom: 8px;
 }
 .gb-danke p {
   font-size: 0.88rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   line-height: 1.6;
   margin-bottom: 18px;
 }
 .gb-danke-box-row span:first-child {
-  color: var(--text-muted);
+  color: #3d4a52;
   min-width: 100px;
 }
 .gb-sig-wrap {
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 10px;
   overflow: hidden;
   background: #fafaf8;
@@ -1093,7 +1364,7 @@ footer {
   margin-top: 6px;
 }
 .gb-section-card {
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 16px;
   padding: 16px 16px 14px;
   margin-bottom: 16px;
@@ -1110,12 +1381,11 @@ footer {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2.5px solid var(--border);
-  border-top-color: var(--primary);
-  animation: gbspin 0.7s linear infinite;
+  border: 2.5px solid #e6daca;
+  border-top-color: #1e6aa0;
 }
 .gb-kv-row span:first-child {
-  color: var(--text-muted);
+  color: #3d4a52;
 }
 .gb-kv-row span:last-child {
   font-weight: 600;
@@ -1135,12 +1405,20 @@ footer {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 12px;
-    margin-left: calc(-1 * var(--pad));
-    margin-right: calc(-1 * var(--pad));
-    padding-left: var(--pad);
-    padding-right: var(--pad);
+    margin-left: calc(-1 * 30px);
+    margin-right: calc(-1 * 30px);
+    padding-left: 30px;
+    padding-right: 30px;
     padding-bottom: 14px;
   }
+@media (max-width: 479px) {
+  .schritte {
+    margin-left: calc(-1 * 20px);
+    margin-right: calc(-1 * 20px);
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
   .schritte::-webkit-scrollbar {
     display: none;
   }
@@ -1148,7 +1426,7 @@ footer {
     flex: 0 0 calc(100vw - 64px);
     scroll-snap-align: start;
     border-bottom: none !important;
-    border: 0.5px solid var(--rule);
+    border: 0.5px solid #e6daca;
     border-radius: 14px;
     padding: 20px;
     flex-shrink: 0;
@@ -1341,14 +1619,24 @@ footer {
 }
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
   .app-layout {
-    gap: clamp(24px, 3vw, 40px);
+    gap: 31px;
   }
+@media (max-width: 1023px) {
+  .app-layout {
+    gap: 25px;
+  }
+}
   .qr-zeile {
     gap: 32px;
   }
   .vs-h1 {
-    font-size: clamp(24px, 3.5vw, 36px) !important;
+    font-size: 36px !important;
   }
+@media (max-width: 1023px) {
+  .vs-h1 {
+    font-size: 29px !important;
+  }
+}
   .vs-cta {
     display: none !important;
   }
@@ -1380,7 +1668,7 @@ footer {
     grid-template-columns: 52px 1fr;
     gap: 16px;
     padding: 20px 16px;
-    border-bottom: 0.5px solid var(--rule) !important;
+    border-bottom: 0.5px solid #e6daca !important;
     border-top: none !important;
   }
   .vs-seite .schritt:last-of-type {
@@ -1429,7 +1717,7 @@ footer {
     letter-spacing: 0.04em !important;
   }
   .vs-tab-btn-termin {
-    background: var(--primary, #1e6aa0) !important;
+    background: #1e6aa0 !important;
     color: #fff !important;
   }
   .vs-swipe-hint {
@@ -1437,7 +1725,7 @@ footer {
     align-items: center;
     gap: 8px;
     font-size: 12.5px !important;
-    color: var(--ink2) !important;
+    color: #3d4a52 !important;
     margin-top: 10px;
     opacity: 0.75 !important;
   }
@@ -1482,7 +1770,6 @@ footer {
 .app-slides {
   display: flex;
   height: 100%;
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .app-slide {
   flex: 0 0 100%;
@@ -1611,7 +1898,7 @@ footer {
 }
 .gb-foot {
   padding: 12px 26px 16px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #e6daca;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1623,7 +1910,7 @@ footer {
   margin-bottom: 14px;
 }
 .gb-radio {
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 14px;
   padding: 12px 14px;
   cursor: pointer;
@@ -1636,12 +1923,12 @@ footer {
   background: #fff;
 }
 .gb-radio:hover {
-  border-color: var(--primary);
-  background: var(--primary-lt);
+  border-color: #1e6aa0;
+  background: #f7f1e8;
 }
 .gb-radio.gewaehlt {
-  border-color: var(--primary);
-  background: var(--primary-lt);
+  border-color: #1e6aa0;
+  background: #f7f1e8;
 }
 .gb-slot-zeilen {
   display: flex;
@@ -1651,7 +1938,7 @@ footer {
 .gb-label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #3d4a52;
   display: block;
   margin-bottom: 4px;
   letter-spacing: 0.03em;
@@ -1666,11 +1953,11 @@ footer {
   align-items: flex-start;
   margin-top: 14px;
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   line-height: 1.4;
 }
 .gb-anamnese-info a {
-  color: var(--primary);
+  color: #1e6aa0;
 }
 .gb-close {
   z-index: 6;
@@ -1678,8 +1965,8 @@ footer {
   height: 44px;
   top: 12px;
   right: 12px;
-  background: var(--bg-soft, #f7f1e8);
-  color: var(--text, #2b2f33);
+  background: #f7f1e8;
+  color: #1c2b33;
 }
 .gb-check-grid {
   display: grid;
@@ -1693,49 +1980,49 @@ footer {
   gap: 7px;
   font-size: 0.82rem;
   padding: 7px 10px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 8px;
   cursor: pointer;
 }
 .gb-textarea {
   width: 100%;
   padding: 9px 12px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 10px;
   font-size: 0.85rem;
-  color: var(--text);
-  font-family: var(--body);
+  color: #1c2b33;
+  font-family: "Plus Jakarta Sans", sans-serif;
   resize: vertical;
   min-height: 62px;
   outline: none;
   transition: border-color 0.2s;
 }
 .gb-textarea:focus {
-  border-color: var(--primary);
+  border-color: #1e6aa0;
 }
 .gb-danke-icon {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--primary-lt);
+  background: #f7f1e8;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 18px;
 }
 .gb-danke-box {
-  background: var(--primary-lt);
+  background: #f7f1e8;
   border-radius: 12px;
   padding: 14px 16px;
   text-align: left;
   font-size: 0.82rem;
-  color: var(--text);
+  color: #1c2b33;
 }
 .gb-danke-box-row {
   display: flex;
   gap: 8px;
   padding: 4px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #e6daca;
 }
 .gb-danke-box-row:last-child {
   border-bottom: none;
@@ -1745,19 +2032,19 @@ footer {
   border: none;
   font-size: 0.87rem;
   cursor: pointer;
-  color: var(--text-muted);
+  color: #3d4a52;
   padding: 6px 10px;
   border-radius: 8px;
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 .gb-btn-back:hover {
-  background: var(--border);
+  background: #e6daca;
 }
 .gb-btn-next {
-  background: var(--primary);
+  background: #1e6aa0;
   color: #fff;
   border: none;
   padding: 10px 22px;
@@ -1765,11 +2052,11 @@ footer {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   transition: background 0.2s;
 }
 .gb-btn-next:hover {
-  background: var(--primary-hover);
+  background: #175a8a;
 }
 .gb-btn-next:disabled {
   opacity: 0.5;
@@ -1780,26 +2067,26 @@ footer {
   top: 8px;
   right: 8px;
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border);
+  border: 1px solid #e6daca;
   border-radius: 7px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #3d4a52;
   cursor: pointer;
   padding: 6px 12px;
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   min-height: 34px;
   display: flex;
   align-items: center;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 .gb-sig-clear:hover {
-  color: var(--accent);
+  color: #b64a28;
   background: #fff;
 }
 .gb-sig-hint {
   font-size: 0.69rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-top: 5px;
   text-align: center;
 }
@@ -1818,10 +2105,10 @@ footer {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--primary-lt);
+  background: #f7f1e8;
 }
 .gb-section-ico.fisch {
-  background: var(--accent-lt);
+  background: transparent;
 }
 .gb-section-ico img {
   width: 100%;
@@ -1833,12 +2120,11 @@ footer {
 .gb-section-title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--text);
-  font-family: var(--kopf);
+  color: #1c2b33;
 }
 .gb-section-sub {
   font-size: 0.73rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-top: 1px;
 }
 .gb-heute-textarea {
@@ -1846,7 +2132,7 @@ footer {
 }
 .gb-heute-hint {
   font-size: 0.72rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-top: 5px;
 }
 .gb-age-grid {
@@ -1857,29 +2143,28 @@ footer {
 }
 .gb-age-pill {
   padding: 9px 16px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s;
   background: #fff;
-  color: var(--text);
+  color: #1c2b33;
 }
 .gb-age-pill:hover {
-  border-color: var(--primary);
-  background: var(--primary-lt);
+  border-color: #1e6aa0;
+  background: #f7f1e8;
 }
 .gb-age-pill.gewaehlt {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: #1e6aa0;
+  background: #1e6aa0;
   color: #fff;
 }
 .gb-age-note {
   font-size: 0.7rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-top: 9px;
-  background: var(--accent-lt);
+  background: transparent;
   padding: 8px 11px;
   border-radius: 8px;
   line-height: 1.4;
@@ -1896,30 +2181,29 @@ footer {
   align-items: center;
   gap: 7px;
   padding: 12px 4px 10px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid #e6daca;
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.18s;
   background: #fff;
 }
 .gb-mood-opt:hover {
-  border-color: var(--primary);
-  background: var(--primary-lt);
+  border-color: #1e6aa0;
+  background: #f7f1e8;
 }
 .gb-mood-opt.gewaehlt {
-  border-color: var(--primary);
-  background: var(--primary-lt);
-  box-shadow: 0 0 0 2px var(--primary) inset;
+  border-color: #1e6aa0;
+  background: #f7f1e8;
+  box-shadow: 0 0 0 2px #1e6aa0 inset;
 }
 .gb-mood-lbl {
   font-size: 0.65rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #3d4a52;
   text-align: center;
   line-height: 1.2;
 }
 .gb-mood-opt.gewaehlt .gb-mood-lbl {
-  color: var(--primary);
+  color: #1e6aa0;
 }
 .gb-lookup-spinner {
   display: none;
@@ -1928,7 +2212,7 @@ footer {
   justify-content: center;
   padding: 14px 0 4px;
   font-size: 0.82rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   font-weight: 600;
 }
 .gb-lookup-spinner.aktiv {
@@ -1940,7 +2224,7 @@ footer {
   gap: 10px;
   font-size: 0.85rem;
   padding: 8px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #e6daca;
 }
 .gb-kv-row:last-child {
   border-bottom: none;
@@ -1954,18 +2238,18 @@ footer {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--primary);
+  color: #1e6aa0;
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: underline;
-  font-family: var(--body);
+  font-family: "Plus Jakarta Sans", sans-serif;
   padding: 0;
   margin-top: 10px;
 }
 .gb-update-form {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1.5px dashed var(--border);
+  border-top: 1.5px dashed #e6daca;
   display: none;
 }
 .gb-update-form.offen {
@@ -1977,8 +2261,8 @@ footer {
   gap: 5px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--sage);
-  background: var(--sage-lt);
+  color: #1e6aa0;
+  background: #f7f1e8;
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -1988,13 +2272,13 @@ footer {
   align-items: center;
   gap: 5px;
   font-size: 0.68rem;
-  color: var(--text-muted);
+  color: #3d4a52;
   margin-top: 6px;
 }
 .vs-zurueck-inner {
   font-size: 12.5px !important;
   font-weight: 400 !important;
-  color: var(--ink2) !important;
+  color: #3d4a52 !important;
   opacity: 0.75;
 }
 @media (max-width: 767px) {
@@ -2476,7 +2760,7 @@ document.addEventListener('keydown', function(e) {
 });
 </script>
 
-<!-- TERMIN-MODAL -->
+<!-- Termin-Dialog -->
 <div class="gb-overlay" id="gb-modal" onclick="gbCloseOnBackdrop(event)">
   <div class="gb-box">
     <div class="gb-head">
@@ -2487,7 +2771,7 @@ document.addEventListener('keydown', function(e) {
     </div>
     <div class="gb-body" id="gb-body">
 
-      <!-- Schritt 1: Patienttyp + Anliegen -->
+      <!-- Schritt 1: Patiententyp und Anliegen -->
       <div id="gb-s1">
         <p class="gb-intro">Sind Sie Neu- oder Bestandspatient?</p>
         <div class="gb-radio-grid" id="rc-typ">
@@ -2546,7 +2830,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Neu (Neupatient): Kind + Eltern -->
+      <!-- Neupatient: Kind und Eltern -->
       <div id="gb-s-kind-eltern" style="display:none">
         <div class="gb-skip-link">
           <button type="button" onclick="gbAnamneseUeberspringen()">Anamnesebogen vor Ort ausfüllen &mdash; direkt weiter &rarr;</button>
@@ -2637,7 +2921,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Neu (Bestandspatient): Akte finden -->
+      <!-- Bestandspatient: Akte finden -->
       <div id="gb-s-lookup" style="display:none">
         <div class="gb-section-card" style="margin-bottom:0">
           <div class="gb-section-head">
@@ -2665,7 +2949,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Neu (Bestandspatient): Kurz bestätigen -->
+      <!-- Bestandspatient: kurz bestätigen -->
       <div id="gb-s-kurzcheck" style="display:none">
         <div class="gb-section-card">
           <div class="gb-section-head">
@@ -2676,7 +2960,7 @@ document.addEventListener('keydown', function(e) {
             </div>
           </div>
           <div class="gb-badge-ok">&#10003; Akte gefunden</div>
-          <!-- Demo-Platzhalter: nach Anbindung der echten Patientenkartei stehen hier die echten Daten -->
+          <!-- Platzhalter, später echte Patientendaten -->
           <div class="gb-kv-row"><span>Kind</span><span>Lena Mustermann, 09.03.2019</span></div>
           <div class="gb-kv-row"><span>Erziehungsberechtigte:r</span><span>Maria Mustermann</span></div>
           <div class="gb-kv-row"><span>Kontakt</span><span>+49 89 12345678</span></div>
@@ -2701,7 +2985,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Neu (beide): Heute am wichtigsten + Alter -->
+      <!-- Heute am wichtigsten und Alter -->
       <div id="gb-s-heute-alter" style="display:none">
         <div class="gb-section-card">
           <div class="gb-section-head">
@@ -2734,7 +3018,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Neu (beide): Wie geht's dir gerade -->
+      <!-- Wie geht es gerade -->
       <div id="gb-s-mood" style="display:none">
         <div class="gb-section-card" style="margin-bottom:0">
           <div class="gb-section-head">
@@ -2764,7 +3048,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Schritt 1b: Anamnese (nur Neupatient) -->
+      <!-- Schritt 1b: Anamnese, nur Neupatient -->
       <div id="gb-s1b" style="display:none">
         <div class="gb-anamnese-info">
           Diese Angaben helfen uns, Ihr Kind beim ersten Besuch optimal zu versorgen.
@@ -2806,7 +3090,7 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-      <!-- Schritt 2: Termin w&#228;hlen (Doctolib-ready Demo) -->
+      <!-- Schritt 2: Termin wählen, Demo für Doctolib -->
       <div id="gb-s2" style="display:none">
         <div class="gb-slot-hint">
           &#127358; Demo-Ansicht — Termine werden nach Doctolib-Verbindung live geladen.
@@ -2847,7 +3131,7 @@ document.addEventListener('keydown', function(e) {
         </div>
         <div class="gb-dsgvo">
           <input type="checkbox" id="gb-dsgvo">
-          <label for="gb-dsgvo">Ich habe die <a href="#datenschutz" style="color:var(--primary)">Datenschutzerkl&#228;rung</a> gelesen und stimme der Verarbeitung meiner Daten zu.</label>
+          <label for="gb-dsgvo">Ich habe die <a href="#datenschutz" style="color:#1e6aa0">Datenschutzerkl&#228;rung</a> gelesen und stimme der Verarbeitung meiner Daten zu.</label>
         </div>
         <input type="text" name="hp_name" id="hp_name" style="display:none" tabindex="-1" autocomplete="off">
       </div>
@@ -2862,692 +3146,14 @@ document.addEventListener('keydown', function(e) {
         </div>
       </div>
 
-    </div><!-- /gb-body -->
+    </div><!-- Ende Dialog-Inhalt -->
     <div class="gb-foot" id="gb-foot">
       <button class="gb-btn-back" id="gb-back" onclick="gbBack()" style="visibility:hidden">&#x2190; Zur&#252;ck</button>
       <button class="gb-btn-next" id="gb-next" onclick="gbNext()">Weiter &#x2192;</button>
     </div>
   </div>
 </div>
-<script>
-// Signatur-Canvas
-var gbSigCanvas, gbSigCtx, gbSigDrawing = false;
-
-function gbSigResizieren(){
-  if(!gbSigCanvas) return;
-  var dpr = window.devicePixelRatio || 1;
-  var rect = gbSigCanvas.getBoundingClientRect();
-  if(rect.width < 10) return; // noch nicht sichtbar
-  var w = Math.round(rect.width * dpr);
-  var h = Math.round(rect.height * dpr);
-  // Inhalt sichern bevor Canvas zurückgesetzt wird
-  var backup = null;
-  if(gbSigCtx && gbSigCanvas.width > 0 && gbSigCanvas.height > 0){
-    try { backup = gbSigCtx.getImageData(0, 0, gbSigCanvas.width, gbSigCanvas.height); } catch(e){}
-  }
-  if(gbSigCanvas.width === w && gbSigCanvas.height === h && gbSigCtx){ return; }
-  gbSigCanvas.width = w;
-  gbSigCanvas.height = h;
-  gbSigCtx = gbSigCanvas.getContext('2d');
-  gbSigCtx.setTransform(1,0,0,1,0,0);
-  gbSigCtx.scale(dpr, dpr);
-  gbSigCtx.strokeStyle = '#1E6AA0';
-  gbSigCtx.lineWidth = 2.2;
-  gbSigCtx.lineCap = 'round';
-  gbSigCtx.lineJoin = 'round';
-  // Inhalt wiederherstellen
-  if(backup){ gbSigCtx.putImageData(backup, 0, 0); }
-}
-function gbInitSignatur(){
-  gbSigCanvas = document.getElementById('gb-sig-canvas');
-  if(!gbSigCanvas) return;
-  // Event-Listener nur einmal anhängen
-  if(!gbSigCanvas._listenersOk){
-    gbSigCanvas._listenersOk = true;
-    gbSigCanvas.addEventListener('mousedown',function(e){
-      gbSigResizieren();
-      gbSigDrawing=true;
-      var r=gbSigCanvas.getBoundingClientRect();
-      gbSigCtx.beginPath(); gbSigCtx.moveTo(e.clientX-r.left, e.clientY-r.top);
-    });
-    gbSigCanvas.addEventListener('mousemove',function(e){
-      if(!gbSigDrawing) return;
-      var r=gbSigCanvas.getBoundingClientRect();
-      gbSigCtx.lineTo(e.clientX-r.left, e.clientY-r.top); gbSigCtx.stroke();
-    });
-    gbSigCanvas.addEventListener('mouseup',function(){ gbSigDrawing=false; });
-    gbSigCanvas.addEventListener('mouseleave',function(){ gbSigDrawing=false; });
-    gbSigCanvas.addEventListener('touchstart',function(e){
-      e.preventDefault(); gbSigResizieren();
-      gbSigDrawing=true;
-      var gbBody=document.getElementById('gb-body');if(gbBody)gbBody.style.overflow='hidden';
-      var t=e.touches[0], r=gbSigCanvas.getBoundingClientRect();
-      gbSigCtx.beginPath(); gbSigCtx.moveTo(t.clientX-r.left, t.clientY-r.top);
-    },{passive:false});
-    gbSigCanvas.addEventListener('touchmove',function(e){
-      e.preventDefault(); if(!gbSigDrawing) return;
-      var t=e.touches[0], r=gbSigCanvas.getBoundingClientRect();
-      gbSigCtx.lineTo(t.clientX-r.left, t.clientY-r.top); gbSigCtx.stroke();
-    },{passive:false});
-    gbSigCanvas.addEventListener('touchend',function(){ gbSigDrawing=false; var gbBody=document.getElementById('gb-body');if(gbBody)gbBody.style.overflow=''; });
-    gbSigCanvas.addEventListener('touchcancel',function(){ gbSigDrawing=false; var gbBody=document.getElementById('gb-body');if(gbBody)gbBody.style.overflow=''; });
-  }
-  // Größe JEDES MAL neu setzen wenn Schritt sichtbar wird
-  gbSigResizieren();
-  if(gbSigCanvas.getBoundingClientRect().width < 10){
-    // Fallback: nochmal nach Paint
-    requestAnimationFrame(function(){ gbSigResizieren(); });
-  }
-}
-function gbClearSignatur(){
-  if(gbSigCtx) gbSigCtx.clearRect(0,0,gbSigCanvas.width,gbSigCanvas.height);
-}
-function gbSignaturLeer(){
-  if(!gbSigCanvas||!gbSigCtx) return true;
-  var d = gbSigCtx.getImageData(0,0,gbSigCanvas.width,gbSigCanvas.height).data;
-  for(var i=3;i<d.length;i+=4){ if(d[i]>0) return false; }
-  return true;
-}
-function gbDemoSignatur(delay){
-  gbDemoTimer.push(setTimeout(function(){
-    gbInitSignatur();
-    if(!gbSigCtx) return;
-    // scroll zum Canvas damit er sichtbar ist
-    var canvas = document.getElementById('gb-sig-canvas');
-    if(canvas) canvas.scrollIntoView({behavior:'smooth', block:'center'});
-    var w = gbSigCanvas.getBoundingClientRect().width;
-    var h = gbSigCanvas.getBoundingClientRect().height;
-    gbSigCtx.beginPath();
-    gbSigCtx.moveTo(w*0.12, h*0.6);
-    setTimeout(function(){
-      var pts = [[0.2,0.35],[0.28,0.65],[0.36,0.35],[0.44,0.6],
-                 [0.52,0.4],[0.6,0.62],[0.7,0.38],[0.78,0.58],[0.86,0.45]];
-      pts.forEach(function(p){ gbSigCtx.lineTo(w*p[0], h*p[1]); });
-      gbSigCtx.stroke();
-    }, 650);
-  }, delay));
-}
-
-// Kinderpraxis Gandenberger-Bachem - Termin-Wizard
-// DOCTOLIB-INTEGRATION:
-// Schritt 2 (Termin wählen) ist als Demo mit statischen Slots gebaut.
-// Für die Live-Verbindung: ersetze buildGbSlots() durch einen
-// fetch()-Aufruf zur Doctolib-API. Alle anderen Schritte bleiben unverändert.
-// Doctolib API-Doku: https://integrations.doctolib.com/
-// Benötigte Parameter: practitioner_id, visit_motive_id
-// Nach Verbindung laufen Terminbestätigungen automatisch über Doctolib.
-
-var gbStep = 1;
-var gbSub = null;      // null | 'kind-eltern' | 'lookup' | 'kurzcheck' | 'heute-alter' | 'mood' | 'anamnese'
-var gbSubIdx = -1;
-var gbSelectedSlot = null;
-var gbAlterWert = null;
-var gbMoodWert = null;
-
-var gbTitles = ['Anliegen wählen','Anamnesebogen','Termin wählen','Ihre Kontaktdaten','Bestätigung'];
-
-var gbSubPanelId = {
-  'kind-eltern':'gb-s-kind-eltern',
-  'lookup':'gb-s-lookup',
-  'kurzcheck':'gb-s-kurzcheck',
-  'heute-alter':'gb-s-heute-alter',
-  'mood':'gb-s-mood',
-  'anamnese':'gb-s1b'
-};
-var gbSubTitle = {
-  'kind-eltern':'Wer kommt zu uns?',
-  'lookup':'Ihre Akte finden',
-  'kurzcheck':'Kurz bestätigen',
-  'heute-alter':'Kurz & knapp',
-  'mood':'Kurzer Check-in',
-  'anamnese':'Anamnesebogen'
-};
-
-function gbCurrentSubFlow(){
-  return gbGetRadio('rc-typ')==='bestand'
-    ? ['lookup','kurzcheck','heute-alter','mood']
-    : ['kind-eltern','heute-alter','mood','anamnese'];
-}
-
-function gbPick(el, groupSel, storeFn){
-  document.querySelectorAll(groupSel+' .gewaehlt').forEach(function(i){ i.classList.remove('gewaehlt'); });
-  el.classList.add('gewaehlt');
-  if(storeFn) storeFn(el);
-}
-function gbPickAge(el){ gbPick(el, '#ha-alter-grid', function(e){ gbAlterWert = e.textContent.trim(); }); }
-function gbPickMood(el){ gbPick(el, '#mood-grid', function(e){ gbMoodWert = e.dataset.val; }); }
-
-function gbToggleUpdateForm(){
-  var f = document.getElementById('gb-update-form');
-  if(!f) return;
-  var offen = f.classList.toggle('offen');
-  var btn = document.getElementById('gb-update-toggle');
-  if(btn) btn.innerHTML = offen
-    ? '&#10005; Aktualisierung schließen'
-    : '&#9998; Etwas hat sich geändert &#8212; Angaben aktualisieren';
-}
-
-function gbValidateSub(sub){
-  function pruefen(ids){
-    for(var i=0;i<ids.length;i++){
-      var el = document.getElementById(ids[i]);
-      if(el && !el.value.trim()){ el.focus(); return false; }
-    }
-    return true;
-  }
-  if(sub==='kind-eltern'){
-    if(!pruefen(['ik-name','ik-geb','ik-kasse','ik-anschrift','ik-hauptvers'])){
-      alert('Bitte alle Pflichtfelder zum Kind ausfüllen.'); return false;
-    }
-    if(!pruefen(['ie-name1','ie-handy','ie-email'])){
-      alert('Bitte Name, Handynummer und E-Mail eines Erziehungsberechtigten angeben.'); return false;
-    }
-    return true;
-  }
-  if(sub==='lookup'){
-    if(!pruefen(['lk-nachname','lk-geb','lk-handy'])){
-      alert('Bitte Nachname, Geburtsdatum und Handynummer angeben, damit wir Ihre Akte finden können.');
-      return false;
-    }
-    return true;
-  }
-  if(sub==='heute-alter'){
-    var ha = document.getElementById('ha-heute');
-    if(!ha.value.trim()){ alert('Bitte kurz beschreiben, worum es heute geht.'); ha.focus(); return false; }
-    if(!gbAlterWert){ alert('Bitte das Alter auswählen.'); return false; }
-    return true;
-  }
-  if(sub==='anamnese'){
-    if(gbSignaturLeer()){ alert('Bitte den Anamnesebogen unterschreiben.'); return false; }
-    return true;
-  }
-  return true; // 'kurzcheck', 'mood' — keine Pflichtfelder
-}
-
-var gbTageKurz = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-var gbMonateKurz = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-
-function gbNaechsterTag(wochentag, offsetWochen){
-  var heute = new Date();
-  var diff = (wochentag - heute.getDay() + 7) % 7 || 7;
-  diff += (offsetWochen||0)*7;
-  var d = new Date(heute);
-  d.setDate(heute.getDate()+diff);
-  return d;
-}
-function gbFormatDatum(d){
-  return gbTageKurz[d.getDay()]+', '+d.getDate()+'. '+gbMonateKurz[d.getMonth()];
-}
-
-// Demo-Slot-Daten (werden durch Doctolib-API ersetzt)
-var gbSlotDaten = [
-  {wochentag:1,offset:0,zeiten:['08:30','09:00','10:30','11:00'],labelIdx:0},
-  {wochentag:2,offset:0,zeiten:['08:00','09:30','14:00','15:30'],labelIdx:1},
-  {wochentag:3,offset:0,zeiten:['08:30','10:00','11:30'],labelIdx:2},
-  {wochentag:4,offset:0,zeiten:['09:00','10:30','12:00','12:30'],labelIdx:3},
-  {wochentag:5,offset:0,zeiten:['08:00','09:30','10:00','11:00'],labelIdx:4},
-  {wochentag:1,offset:1,zeiten:['09:00','10:00','11:00'],labelIdx:5}
-];
-var gbBelegtSample = ['09:00','10:00','14:00']; // simuliert belegte Slots
-
-function buildGbSlots(){
-  // DOCTOLIB: Ersetze diesen Block mit fetch() zur Doctolib-API
-  var container = document.getElementById('gb-slots-container');
-  if(!container) return;
-  container.innerHTML = '';
-  gbSlotDaten.forEach(function(s){
-    var d = gbNaechsterTag(s.wochentag, s.offset);
-    var datum = gbFormatDatum(d);
-    var div = document.createElement('div');
-    div.className = 'gb-slot-woche';
-    div.innerHTML = '<div class="gb-slot-woche-lbl">'+datum+'</div><div class="gb-slot-zeilen" id="sl-'+s.labelIdx+'"></div>';
-    container.appendChild(div);
-    var zeilen = div.querySelector('.gb-slot-zeilen');
-    s.zeiten.forEach(function(z){
-      var belegt = gbBelegtSample.indexOf(z) !== -1 && s.labelIdx < 2;
-      var btn = document.createElement('button');
-      btn.className = 'gb-slot' + (belegt ? ' belegt' : '');
-      btn.textContent = z+' Uhr';
-      btn.disabled = belegt;
-      if(!belegt){
-        btn.onclick = function(){
-          document.querySelectorAll('.gb-slot').forEach(function(b){b.classList.remove('gewaehlt')});
-          btn.classList.add('gewaehlt');
-          gbSelectedSlot = datum + ' · ' + z + ' Uhr';
-        };
-      }
-      zeilen.appendChild(btn);
-    });
-  });
-}
-
-function gbSelectRadio(el, gruppeId){
-  document.querySelectorAll('#'+gruppeId+' .gb-radio').forEach(function(r){r.classList.remove('gewaehlt')});
-  el.classList.add('gewaehlt');
-}
-function gbGetRadio(gruppeId){
-  var sel = document.querySelector('#'+gruppeId+' .gb-radio.gewaehlt');
-  return sel ? sel.dataset.val : null;
-}
-
-function gbUpdateStep(){
-  var subFlow = gbCurrentSubFlow();
-  var total = subFlow.length + 4; // Anliegen + Sub-Schritte + Termin + Kontakt + Bestätigung
-
-  // Panels: alles verstecken, dann den richtigen Schritt zeigen
-  ['gb-s1','gb-s2','gb-s3','gb-s4','gb-s-kind-eltern','gb-s-lookup',
-   'gb-s-kurzcheck','gb-s-heute-alter','gb-s-mood','gb-s1b'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el) el.style.display = 'none';
-  });
-
-  var stepLabel = document.getElementById('gb-step-lbl');
-  var stepTitle = document.getElementById('gb-title');
-  var currentIndex;
-
-  if(gbSub){
-    var panel = document.getElementById(gbSubPanelId[gbSub]);
-    if(panel) panel.style.display = '';
-    stepTitle.textContent = gbSubTitle[gbSub];
-    currentIndex = 1 + gbSubIdx;
-    if(gbSub==='anamnese') setTimeout(gbInitSignatur, 60);
-  } else {
-    var p = document.getElementById('gb-s'+gbStep);
-    if(p) p.style.display = '';
-    if(gbStep===2) buildGbSlots();
-    stepTitle.textContent = (['Anliegen wählen','Termin wählen','Ihre Kontaktdaten','Bestätigung'][gbStep-1])||'';
-    currentIndex = (gbStep===1) ? 0 : (subFlow.length + gbStep - 1);
-  }
-  stepLabel.textContent = 'Schritt '+(currentIndex+1)+' von '+total;
-
-  // Punkte dynamisch aufbauen (Anzahl hängt vom gewählten Pfad ab)
-  var dotsWrap = document.getElementById('gb-dots');
-  if(dotsWrap){
-    dotsWrap.innerHTML = '';
-    for(var i=0;i<total;i++){
-      var d = document.createElement('div');
-      d.className = 'gb-dot' + (i<currentIndex ? ' done' : (i===currentIndex ? ' aktiv' : ''));
-      dotsWrap.appendChild(d);
-    }
-  }
-
-  // Foot
-  var back = document.getElementById('gb-back');
-  var next = document.getElementById('gb-next');
-  var foot = document.getElementById('gb-foot');
-  back.style.visibility = (gbStep>1||gbSub) ? 'visible' : 'hidden';
-  if(gbStep===4 && !gbSub){
-    foot.style.display = 'none';
-    gbBuildSummary();
-  } else {
-    foot.style.display = 'flex';
-    next.disabled = false;
-    next.textContent = (gbStep===3 && !gbSub) ? 'Termin anfragen ✓' : 'Weiter →';
-  }
-}
-
-function gbNext(){
-  if(gbStep===1 && !gbSub){
-    if(!gbGetRadio('rc-typ')){ alert('Bitte Neu- oder Bestandspatient wählen.'); return; }
-    if(!gbGetRadio('rc-anliegen')){ alert('Bitte Ihr Anliegen wählen.'); return; }
-    var flow0 = gbCurrentSubFlow();
-    gbSubIdx = 0; gbSub = flow0[0];
-    gbUpdateStep();
-    return;
-  }
-  if(gbSub){
-    if(!gbValidateSub(gbSub)) return;
-    if(gbSub==='lookup'){
-      // Simuliert das Laden der hinterlegten Patientendaten
-      var spinner = document.getElementById('gb-lookup-spinner');
-      var nextBtn = document.getElementById('gb-next');
-      if(spinner) spinner.classList.add('aktiv');
-      if(nextBtn) nextBtn.disabled = true;
-      setTimeout(function(){
-        if(spinner) spinner.classList.remove('aktiv');
-        if(nextBtn) nextBtn.disabled = false;
-        gbSubIdx++;
-        gbSub = gbCurrentSubFlow()[gbSubIdx];
-        gbUpdateStep();
-      }, 700);
-      return;
-    }
-    var flow = gbCurrentSubFlow();
-    gbSubIdx++;
-    if(gbSubIdx < flow.length){
-      gbSub = flow[gbSubIdx];
-      gbUpdateStep();
-    } else {
-      gbSub = null; gbSubIdx = -1; gbStep = 2; gbUpdateStep();
-    }
-    return;
-  }
-  if(gbStep===2 && !gbSelectedSlot){ alert('Bitte einen Termin wählen.'); return; }
-  if(gbStep===3){
-    var vn = document.getElementById('gb-vorname').value.trim();
-    var nn = document.getElementById('gb-nachname').value.trim();
-    var tel = document.getElementById('gb-tel').value.trim();
-    var ds = document.getElementById('gb-dsgvo').checked;
-    var hp = document.getElementById('hp_name').value;
-    if(hp){ return; } // Honeypot
-    if(!vn||!nn){ alert('Bitte Namen eingeben.'); return; }
-    if(!tel){ alert('Bitte Telefonnummer eingeben.'); return; }
-    if(!ds){ alert('Bitte Datenschutz bestätigen.'); return; }
-    // DOCTOLIB: Hier den fetch() zur Doctolib-API einbauen
-    // Nach Doctolib-Verbindung: Buchung direkt an Doctolib senden
-    // und Bestätigungs-E-Mail läuft automatisch über Doctolib
-  }
-  gbStep = Math.min(gbStep+1,4);
-  gbUpdateStep();
-}
-
-function gbBack(){
-  if(gbSub){
-    var flow = gbCurrentSubFlow();
-    if(gbSubIdx>0){
-      gbSubIdx--;
-      gbSub = flow[gbSubIdx];
-      gbUpdateStep();
-    } else {
-      gbSub = null; gbSubIdx = -1; gbStep = 1; gbUpdateStep();
-    }
-    return;
-  }
-  if(gbStep===2 && gbGetRadio('rc-typ')){
-    var flow2 = gbCurrentSubFlow();
-    gbSubIdx = flow2.length - 1;
-    gbSub = flow2[gbSubIdx];
-    gbUpdateStep();
-    return;
-  }
-  gbStep = Math.max(gbStep-1,1);
-  gbUpdateStep();
-}
-
-function gbAnamneseUeberspringen(){
-  gbSub = null; gbSubIdx = -1; gbStep = 2; gbUpdateStep();
-}
-
-function gbBuildSummary(){
-  var anliegen = {
-    vorsorge:'Vorsorge (U1–U9)', impfung:'Impfung',
-    krank:'Erkrankung / Akutfall', j1:'J1 Jugendcheck', sonstiges:'Sonstiges'
-  };
-  var typ = {bestand:'Bestandspatient', neu:'Neupatient'};
-  var rows = [
-    ['Patienttyp', typ[gbGetRadio('rc-typ')]||'—'],
-    ['Anliegen', anliegen[gbGetRadio('rc-anliegen')]||'—'],
-    ['Termin', gbSelectedSlot||'—'],
-    ['Erziehungsber.', (document.getElementById('gb-vorname').value+' '+document.getElementById('gb-nachname').value).trim()||'—'],
-    ['Kind', document.getElementById('gb-kind').value||'—'],
-    ['Telefon', document.getElementById('gb-tel').value||'—'],
-  ];
-  var ha = document.getElementById('ha-heute');
-  if(ha && ha.value.trim()){ rows.push(['Anlass heute', ha.value.trim()]); }
-  var html = rows.map(function(r){
-    return '<div class="gb-danke-box-row"><span>'+r[0]+'</span><span><strong>'+r[1]+'</strong></span></div>';
-  }).join('');
-  document.getElementById('gb-summary').innerHTML = html;
-}
-
-function openTerminModalGB(vorauswahl){
-  gbStep=1; gbSub=null; gbSubIdx=-1; gbSelectedSlot=null; gbAlterWert=null; gbMoodWert=null;
-  document.querySelectorAll('.gb-radio').forEach(function(r){r.classList.remove('gewaehlt')});
-  document.querySelectorAll('.gb-age-pill').forEach(function(r){r.classList.remove('gewaehlt')});
-  document.querySelectorAll('.gb-mood-opt').forEach(function(r){r.classList.remove('gewaehlt')});
-  ['gb-vorname','gb-nachname','gb-kind','gb-tel','gb-email','gb-kasse',
-   'an-allergien','an-medis','an-anliegen',
-   'ik-name','ik-geb','ik-kasse','ik-anschrift','ik-hauptvers',
-   'ie-name1','ie-beruf1','ie-name2','ie-beruf2','ie-handy','ie-festnetz','ie-email','ie-weitere',
-   'lk-nachname','lk-geb','lk-handy','ha-heute',
-   'uk-tel','uk-email','uk-adresse'].forEach(function(id){
-    var el=document.getElementById(id); if(el) el.value='';
-  });
-  ['an-asthma','an-diab','an-herz','an-epil','an-haut','an-keine','ie-erreichbar'].forEach(function(id){
-    var el=document.getElementById(id); if(el) el.checked=false;
-  });
-  var uf=document.getElementById('gb-update-form'); if(uf) uf.classList.remove('offen');
-  var ut=document.getElementById('gb-update-toggle');
-  if(ut) ut.innerHTML = '&#9998; Etwas hat sich geändert &#8212; Angaben aktualisieren';
-  var sp=document.getElementById('gb-lookup-spinner'); if(sp) sp.classList.remove('aktiv');
-  var ds=document.getElementById('gb-dsgvo'); if(ds) ds.checked=false;
-  var hp=document.getElementById('hp_name'); if(hp) hp.value='';
-  // Signatur-Canvas zurücksetzen
-  if(gbSigCtx) gbSigCtx.clearRect(0,0,gbSigCanvas.width,gbSigCanvas.height);
-  if(gbSigCanvas) gbSigCanvas._init=false; gbSigCtx=null;
-  if(vorauswahl){
-    var el=document.querySelector('#rc-typ .gb-radio[data-val="'+vorauswahl+'"]');
-    if(el) gbSelectRadio(el,'rc-typ');
-  }
-  document.getElementById('gb-foot').style.display='flex';
-  document.getElementById('gb-modal').classList.add('aktiv');
-  document.body.classList.add('gb-modal-open');
-  gbUpdateStep();
-}
-
-function gbClose(){
-  gbDemoStop();
-  document.getElementById('gb-modal').classList.remove('aktiv');
-  document.body.classList.remove('gb-modal-open');
-}
-function gbCloseOnBackdrop(e){
-  if(e.target===document.getElementById('gb-modal')) gbClose();
-}
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape') gbClose();
-});
-
-// Auto-Demo
-var gbDemoTimer = [];
-
-function gbDemoStop(){
-  gbDemoTimer.forEach(clearTimeout);
-  gbDemoTimer = [];
-  // Demo-Badge entfernen
-  var badge = document.getElementById('gb-demo-badge');
-  if(badge) badge.remove();
-}
-
-function gbDemoTick(fn, ms){
-  gbDemoTimer.push(setTimeout(fn, ms));
-}
-
-function gbDemoSelect(gruppeId, val, delay){
-  gbDemoTick(function(){
-    var el = document.querySelector('#'+gruppeId+' .gb-radio[data-val="'+val+'"]');
-    if(el){ gbSelectRadio(el, gruppeId); }
-  }, delay);
-}
-
-function gbDemoFill(id, val, delay){
-  gbDemoTick(function(){
-    var el = document.getElementById(id);
-    if(el){ el.value = val; }
-  }, delay);
-}
-
-function gbDemoCheck(id, delay){
-  gbDemoTick(function(){
-    var el = document.getElementById(id);
-    if(el) el.checked = true;
-  }, delay);
-}
-
-function gbDemoWeiter(delay){
-  gbDemoTick(function(){ gbNext(); }, delay);
-}
-
-function gbShowDemoBadge(){
-  var old = document.getElementById('gb-demo-badge');
-  if(old) old.remove();
-  var b = document.createElement('div');
-  b.id = 'gb-demo-badge';
-  b.style.cssText = 'position:absolute;top:14px;left:50%;transform:translateX(-50%);'+
-    'background:var(--accent);color:#fff;font-size:10px;font-weight:700;'+
-    'letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;'+
-    'pointer-events:none;z-index:10';
-  b.textContent = '● DEMO LÄUFT';
-  var head = document.querySelector('.gb-head');
-  if(head){ head.style.position='relative'; head.appendChild(b); }
-}
-
-function gbDemoPickAge(idx, delay){
-  gbDemoTick(function(){
-    var pill = document.querySelectorAll('#ha-alter-grid .gb-age-pill')[idx];
-    if(pill) gbPickAge(pill);
-  }, delay);
-}
-function gbDemoPickMood(idx, delay){
-  gbDemoTick(function(){
-    var opt = document.querySelectorAll('#mood-grid .gb-mood-opt')[idx];
-    if(opt) gbPickMood(opt);
-  }, delay);
-}
-
-function gbDemoBestand(){
-  gbDemoStop();
-  openTerminModalGB();
-  gbShowDemoBadge();
-  var t = 0;
-  // Schritt 1: Patienttyp + Anliegen wählen
-  t+=700;  gbDemoSelect('rc-typ','bestand',t);
-  t+=700;  gbDemoSelect('rc-anliegen','vorsorge',t);
-  t+=1000; gbDemoWeiter(t);
-  // Akte finden
-  t+=600;  gbDemoFill('lk-nachname','Bergmann',t);
-  t+=400;  gbDemoFill('lk-geb','2018-07-22',t);
-  t+=400;  gbDemoFill('lk-handy','+49 89 4567890',t);
-  t+=800;  gbDemoWeiter(t); // löst intern die 700ms „Laden“-Animation aus
-  t+=1300; // Puffer, damit das Kurzcheck-Panel schon sichtbar ist
-  // Kurz bestätigen (keine Eingabe nötig)
-  t+=800;  gbDemoWeiter(t);
-  // Heute am wichtigsten + Alter
-  t+=600;  gbDemoFill('ha-heute','Kontrolle nach Mittelohrentzündung',t);
-  t+=500;  gbDemoPickAge(1,t);
-  t+=900;  gbDemoWeiter(t);
-  // Wie geht's dir gerade (freiwillig)
-  t+=600;  gbDemoPickMood(0,t);
-  t+=800;  gbDemoWeiter(t);
-  // Termin-Slot wählen
-  t+=1200; gbDemoTick(function(){
-    var slots = document.querySelectorAll('.gb-slot:not(.belegt)');
-    if(slots[2]){ slots[2].click(); }
-  }, t);
-  t+=1000; gbDemoWeiter(t);
-  // Kontaktdaten
-  t+=600;  gbDemoFill('gb-vorname','Maria',t);
-  t+=400;  gbDemoFill('gb-nachname','Bergmann',t);
-  t+=400;  gbDemoFill('gb-kind','Lena Bergmann',t);
-  t+=400;  gbDemoFill('gb-tel','+49 89 4567890',t);
-  t+=400;  gbDemoFill('gb-email','m.bergmann@email.de',t);
-  t+=400;  gbDemoFill('gb-kasse','TK',t);
-  t+=500;  gbDemoCheck('gb-dsgvo',t);
-  t+=800;  gbDemoWeiter(t);
-  // Danke-Screen - Demo-Badge nach 3s entfernen
-  t+=3000; gbDemoTick(gbDemoStop, t);
-}
-
-function gbDemoNeu(){
-  gbDemoStop();
-  openTerminModalGB();
-  gbShowDemoBadge();
-  var t = 0;
-  // Schritt 1
-  t+=700;  gbDemoSelect('rc-typ','neu',t);
-  t+=700;  gbDemoSelect('rc-anliegen','impfung',t);
-  t+=1000; gbDemoWeiter(t);
-  // Kind
-  t+=600;  gbDemoFill('ik-name','Jonas Müller',t);
-  t+=400;  gbDemoFill('ik-geb','2019-03-15',t);
-  t+=400;  gbDemoFill('ik-kasse','AOK Bayern',t);
-  t+=400;  gbDemoFill('ik-anschrift','Musterstr. 12, 81675 München',t);
-  t+=400;  gbDemoFill('ik-hauptvers','Mutter',t);
-  // Eltern
-  t+=500;  gbDemoFill('ie-name1','Sabine Müller',t);
-  t+=400;  gbDemoFill('ie-beruf1','Lehrerin',t);
-  t+=400;  gbDemoFill('ie-handy','+49 89 1234567',t);
-  t+=400;  gbDemoCheck('ie-erreichbar',t);
-  t+=400;  gbDemoFill('ie-email','s.mueller@email.de',t);
-  t+=900;  gbDemoWeiter(t);
-  // Heute am wichtigsten + Alter
-  t+=600;  gbDemoFill('ha-heute','Erste Vorsorge, Impfpass prüfen',t);
-  t+=500;  gbDemoPickAge(2,t);
-  t+=900;  gbDemoWeiter(t);
-  // Wie geht's dir gerade (freiwillig)
-  t+=600;  gbDemoPickMood(1,t);
-  t+=800;  gbDemoWeiter(t);
-  // Anamnesebogen (bestehend): Allergien, Vorerkrankungen, Unterschrift
-  t+=700;  gbDemoFill('an-allergien','Hausstaub (leicht)',t);
-  t+=500;  gbDemoCheck('an-keine',t);
-  t+=500;  gbDemoFill('an-medis','keine',t);
-  t+=500;  gbDemoFill('an-anliegen','Erste Vorsorge, Impfpass prüfen',t);
-  t+=700;  gbDemoSignatur(t);
-  t+=900;  gbDemoWeiter(t);
-  // Termin-Slot wählen
-  t+=1200; gbDemoTick(function(){
-    var slots = document.querySelectorAll('.gb-slot:not(.belegt)');
-    if(slots[1]){ slots[1].click(); }
-  }, t);
-  t+=1000; gbDemoWeiter(t);
-  // Kontaktdaten
-  t+=600;  gbDemoFill('gb-vorname','Klaus',t);
-  t+=400;  gbDemoFill('gb-nachname','Müller',t);
-  t+=400;  gbDemoFill('gb-kind','Jonas Müller',t);
-  t+=400;  gbDemoFill('gb-tel','+49 89 1234567',t);
-  t+=400;  gbDemoFill('gb-email','k.mueller@email.de',t);
-  t+=400;  gbDemoFill('gb-kasse','AOK Bayern',t);
-  t+=500;  gbDemoCheck('gb-dsgvo',t);
-  t+=800;  gbDemoWeiter(t);
-  // Ende
-  t+=3000; gbDemoTick(gbDemoStop, t);
-}
-
-// "Termin finden" Buttons im Hero etc. verbinden
-document.addEventListener('DOMContentLoaded',function(){
-  // Demo-Bar ausblenden sobald echter Betrieb (kein Flag gesetzt → Demo sichtbar)
-  // Alle externen Doctolib-Links in der Nav/Hero durch Modal ersetzen
-  document.querySelectorAll('a[href*="doctolib"]').forEach(function(a){
-    // nur wenn es ein primärer CTA-Button ist
-    if(a.classList.contains('btn-primaer')||a.classList.contains('btn-termin')){
-      a.addEventListener('click',function(e){
-        e.preventDefault();
-        openTerminModalGB();
-      });
-    }
-  });
-});
-
-// Tablet Hochformat: Sidebar-Buttons erst nach dem Scrollen zeigen
-(function() {
-  var mq = window.matchMedia('(min-width:768px) and (max-width:1024px) and (orientation:portrait)');
-  function initScroll() {
-    if (!mq.matches) return;
-    var hero = document.querySelector('.hero.hero-start');
-    var btns = document.querySelector('.hero-tab-btns');
-    if (!hero || !btns) return;
-    function checkHero() {
-      var rect = hero.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        btns.classList.add('gb-tabs-visible');
-      } else {
-        btns.classList.remove('gb-tabs-visible');
-      }
-    }
-    checkHero();
-    window.addEventListener('scroll', checkHero, { passive: true });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScroll);
-  } else {
-    initScroll();
-  }
-  mq.addEventListener('change', function() {
-    var btns = document.querySelector('.hero-tab-btns');
-    if (btns) btns.classList.remove('gb-tabs-visible');
-    initScroll();
-  });
-})();
-</script>
+<script src="termin.js"></script>
 <script src="barrierefreiheit.js?v=4" defer></script>
 </body>
 </html>

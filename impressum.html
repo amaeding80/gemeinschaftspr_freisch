@@ -103,38 +103,25 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Farben, Abstaende und Schriften */
-:root {
-  --bg: #f7f1e8;
-  --ink: #1c2b33;
-  --ink2: #3d4a52;
-  --acc: #1e6aa0;
-  --rule: #e6daca;
-  --white: #ffffff;
-  --max: 1080px;
-  --pad: clamp(22px, 5vw, 60px);
-  --head: "Newsreader", Georgia, serif;
-}
 .nav-logo span {
-  color: var(--acc);
+  color: #1e6aa0;
 }
 .nav-links a {
   font-size: 13px;
   font-weight: 400;
-  color: var(--ink2);
+  color: #3d4a52;
   text-decoration: none;
   letter-spacing: 0.01em;
   transition: color 0.2s;
 }
 .nav-links a:hover {
-  color: var(--ink);
+  color: #1c2b33;
 }
 .burger span {
   display: block;
   width: 22px;
   height: 1.5px;
   background: currentColor;
-  transition: all 0.25s;
 }
 .burger.open span:nth-child(1) {
   transform: translateY(6.5px) rotate(45deg);
@@ -156,14 +143,14 @@ body {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--acc);
+  background: #1e6aa0;
 }
 .ds-wrap strong {
   font-weight: 500;
-  color: var(--ink);
+  color: #1c2b33;
 }
 .ds-wrap a {
-  color: var(--acc);
+  color: #1e6aa0;
   text-decoration: none;
 }
 .ds-wrap a:hover {
@@ -171,7 +158,7 @@ body {
 }
 .ds-also a {
   font-size: 13px;
-  color: var(--acc);
+  color: #1e6aa0;
   text-decoration: none;
   letter-spacing: 0.02em;
 }
@@ -189,7 +176,7 @@ img {
   .ds-wrap li {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: var(--ink2);
+    color: #3d4a52;
     margin-bottom: 15px;
   }
   .ds-wrap h3 {
@@ -199,10 +186,10 @@ img {
   }
 }
 .nav-logo {
-  font-family: var(--head);
+  font-family: "Newsreader", Georgia, serif;
   font-size: 18px;
   font-weight: 400;
-  color: var(--ink);
+  color: #1c2b33;
   text-decoration: none;
   letter-spacing: -0.01em;
 }
@@ -232,7 +219,7 @@ img {
 @media (max-width: 950px) {
   .ds-wrap tr {
     margin-bottom: 15px;
-    border: 1px solid var(--rule);
+    border: 1px solid #e6daca;
     padding: 10px;
     background: #fff;
     border-radius: 6px;
@@ -253,7 +240,7 @@ img {
   right: 0;
   z-index: 999;
   background: rgba(247, 241, 232, 0.95);
-  box-shadow: 0 1px 0 var(--rule);
+  box-shadow: 0 1px 0 #e6daca;
 }
 .burger.open span:nth-child(2) {
   opacity: 0;
@@ -301,13 +288,38 @@ img {
   padding: 0;
 }
 .nav-inner {
-  max-width: var(--max);
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 0 var(--pad);
+  padding: 0 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 64px;
+}
+@media (max-width: 1199px) {
+  .nav-inner {
+    padding: 0 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .nav-inner {
+    padding: 0 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .nav-inner {
+    padding: 0 41px;
+  }
+}
+@media (max-width: 767px) {
+  .nav-inner {
+    padding: 0 30px;
+  }
+}
+@media (max-width: 479px) {
+  .nav-inner {
+    padding: 0 22px;
+  }
 }
 .burger {
   display: none;
@@ -317,24 +329,49 @@ img {
   padding: 8px;
   border: none;
   background: transparent;
-  color: var(--ink);
+  color: #1c2b33;
 }
 .mob-nav {
   position: fixed;
   inset: 119px 0 0;
-  background: var(--bg);
+  background: #f7f1e8;
   z-index: 199;
   flex-direction: column;
-  padding: clamp(24px, 5vw, 40px) var(--pad);
+  padding: 40px 60px;
   gap: 0;
 }
+@media (max-width: 1199px) {
+  .mob-nav {
+    padding: 40px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  .mob-nav {
+    padding: 40px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  .mob-nav {
+    padding: 40px 41px;
+  }
+}
+@media (max-width: 767px) {
+  .mob-nav {
+    padding: 30px 30px;
+  }
+}
+@media (max-width: 479px) {
+  .mob-nav {
+    padding: 24px 22px;
+  }
+}
 .mob-nav a {
-  font-family: var(--head);
+  font-family: "Newsreader", Georgia, serif;
   font-size: 22px;
   font-weight: 400;
-  color: var(--ink);
+  color: #1c2b33;
   text-decoration: none;
-  border-bottom: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid #e6daca;
   padding: 18px 0;
   display: block;
 }
@@ -342,7 +379,7 @@ img {
   font-family: "DM Sans", sans-serif;
   font-size: 15px;
   font-weight: 500;
-  background: var(--acc);
+  background: #1e6aa0;
   color: #fff;
   text-align: center;
   padding: 14px;
@@ -353,7 +390,37 @@ img {
 .ds-wrap {
   max-width: 760px;
   margin: 0 auto;
-  padding: clamp(48px, 6vw, 80px) var(--pad) clamp(60px, 8vw, 100px);
+  padding: 80px 60px 100px;
+}
+@media (max-width: 1439px) {
+  .ds-wrap {
+    padding: 79px 60px 100px;
+  }
+}
+@media (max-width: 1199px) {
+  .ds-wrap {
+    padding: 69px 58px 92px;
+  }
+}
+@media (max-width: 1099px) {
+  .ds-wrap {
+    padding: 62px 52px 83px;
+  }
+}
+@media (max-width: 1023px) {
+  .ds-wrap {
+    padding: 49px 41px 66px;
+  }
+}
+@media (max-width: 767px) {
+  .ds-wrap {
+    padding: 48px 30px 60px;
+  }
+}
+@media (max-width: 479px) {
+  .ds-wrap {
+    padding: 48px 22px 60px;
+  }
 }
 .ds-back {
   display: inline-flex;
@@ -364,29 +431,64 @@ img {
   margin-bottom: 28px;
 }
 .ds-wrap h1 {
-  font-family: var(--head);
-  font-size: clamp(28px, 3.5vw, 44px);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 44px;
   font-weight: 300;
   letter-spacing: -0.025em;
   line-height: 1.15;
-  color: var(--ink);
+  color: #1c2b33;
   margin-bottom: 24px;
 }
+@media (max-width: 1199px) {
+  .ds-wrap h1 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 1099px) {
+  .ds-wrap h1 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 1023px) {
+  .ds-wrap h1 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 767px) {
+  .ds-wrap h1 {
+    font-size: 28px;
+  }
+}
 .ds-wrap h2 {
-  font-family: var(--head);
-  font-size: clamp(18px, 2vw, 24px);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 24px;
   font-weight: 400;
-  color: var(--ink);
+  color: #1c2b33;
   letter-spacing: -0.015em;
   margin-top: 48px;
   margin-bottom: 8px;
   padding-bottom: 10px;
-  border-bottom: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid #e6daca;
+}
+@media (max-width: 1199px) {
+  .ds-wrap h2 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 1099px) {
+  .ds-wrap h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 1023px) {
+  .ds-wrap h2 {
+    font-size: 18px;
+  }
 }
 .ds-wrap p {
   font-size: 16px;
   line-height: 1.78;
-  color: var(--ink2);
+  color: #3d4a52;
   font-weight: 300;
   margin-bottom: 16px;
 }
@@ -399,11 +501,36 @@ img {
   gap: 6px;
 }
 footer {
-  background: var(--ink);
-  padding: clamp(32px, 4vw, 52px) var(--pad);
+  background: #1c2b33;
+  padding: 52px 60px;
+}
+@media (max-width: 1199px) {
+  footer {
+    padding: 46px 58px;
+  }
+}
+@media (max-width: 1099px) {
+  footer {
+    padding: 42px 52px;
+  }
+}
+@media (max-width: 1023px) {
+  footer {
+    padding: 33px 41px;
+  }
+}
+@media (max-width: 767px) {
+  footer {
+    padding: 32px 30px;
+  }
+}
+@media (max-width: 479px) {
+  footer {
+    padding: 32px 22px;
+  }
 }
 .footer-i {
-  max-width: var(--max);
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -442,7 +569,7 @@ footer {
 .ds-wrap ul li {
   font-size: 16px;
   line-height: 1.7;
-  color: var(--ink2);
+  color: #3d4a52;
   font-weight: 300;
   padding-left: 14px;
   position: relative;
@@ -450,10 +577,10 @@ footer {
 .ds-also {
   margin-top: 48px;
   padding-top: 20px;
-  border-top: 0.5px solid var(--rule);
+  border-top: 0.5px solid #e6daca;
 }
 .footer-logo {
-  font-family: var(--head);
+  font-family: "Newsreader", Georgia, serif;
   font-size: 15px;
   font-weight: 300;
   color: rgba(255, 255, 255, 0.88);
@@ -515,7 +642,7 @@ footer {
   }
   .ds-wrap thead {
     display: table-header-group !important;
-    background-color: var(--acc) !important;
+    background-color: #1e6aa0 !important;
   }
   .ds-wrap th {
     color: #ffffff !important;
@@ -525,22 +652,22 @@ footer {
   }
   .ds-wrap tr {
     display: table-row !important;
-    background: var(--white) !important;
-    border-bottom: 1px solid var(--rule) !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e6daca !important;
     margin-bottom: 0 !important;
     border: none !important;
     border-radius: 0 !important;
     padding: 0 !important;
   }
   .ds-wrap tr:nth-child(even) {
-    background: var(--bg) !important;
+    background: #f7f1e8 !important;
   }
   .ds-wrap td {
     display: table-cell !important;
     padding: 14px 18px !important;
     font-size: 0.95rem !important;
-    color: var(--ink2) !important;
-    border-bottom: 1px solid var(--rule) !important;
+    color: #3d4a52 !important;
+    border-bottom: 1px solid #e6daca !important;
     text-align: left !important;
     width: auto;
   }
@@ -553,19 +680,19 @@ footer {
     padding: 60px 40px;
     max-width: 800px;
     margin: 0 auto;
-    background-color: var(--white);
+    background-color: #ffffff;
   }
   .ds-wrap p,
   .ds-wrap li {
     font-size: 1.05rem;
     line-height: 1.7;
-    color: var(--ink2);
+    color: #3d4a52;
   }
   .ds-wrap h2 {
     font-size: 1.6rem;
     margin-top: 40px;
     margin-bottom: 15px;
-    color: var(--acc);
+    color: #1e6aa0;
   }
   .ds-wrap h3 {
     font-size: 1.2rem;
@@ -581,7 +708,7 @@ footer {
   }
   .ds-wrap thead {
     display: table-header-group !important;
-    background-color: var(--acc) !important;
+    background-color: #1e6aa0 !important;
   }
   .ds-wrap th {
     color: #ffffff !important;
@@ -592,7 +719,7 @@ footer {
   }
   .ds-wrap tr {
     display: table-row !important;
-    background: var(--white) !important;
+    background: #ffffff !important;
     border: none !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -605,8 +732,8 @@ footer {
     display: table-cell !important;
     padding: 16px 20px !important;
     font-size: 0.95rem !important;
-    color: var(--ink2) !important;
-    border-bottom: 1px solid var(--rule) !important;
+    color: #3d4a52 !important;
+    border-bottom: 1px solid #e6daca !important;
     text-align: left !important;
     width: auto;
   }
@@ -654,7 +781,7 @@ footer {
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>
     <strong>Gemeinschaftspraxis für Kinder- und Jugendmedizin</strong><br>
-    Dr. med. Christina Gandenberger-Bachem<br>
+    Dr. med. Susanne Gandenberger-Bachem<br>
     Dr. med. Heike Boerschmann<br>
     Julia Gleixner<br>
     Fachärztinnen für Kinder- und Jugendmedizin<br>
