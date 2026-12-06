@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Ausgewählte Anlaufstellen rund um Kindergesundheit — Notfall, Impfen, Vorsorge und mehr. Zusammengestellt von der Kinderpraxis Gandenberger-Bachem.">
+<meta name="description" content="Ausgewählte Anlaufstellen rund um Kindergesundheit — Notfall, Impfen, Vorsorge und mehr. Zusammengestellt von der Kinderpraxis Boerschmann, Gandenberger-Bachem.">
 <style>
 @font-face {
   font-family: "DM Sans";
@@ -820,6 +820,14 @@ footer {
     padding: 13px 0;
   }
 }
+
+/* Bilder nicht per Ziehen oder langem Druecken speichern */
+img {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 </style>
 </head>
 <body>
@@ -1048,6 +1056,11 @@ footer {
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',schutz);}else{schutz();}
 })();
 </script>
-<script src="barrierefreiheit.js?v=4" defer></script>
+<script src="barrierefreiheit.js?v=5" defer></script>
+<script>
+// Bilder: Rechtsklick und Ziehen sperren
+document.addEventListener('contextmenu', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+</script>
 </body>
 </html>

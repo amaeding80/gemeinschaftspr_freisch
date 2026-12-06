@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Videosprechstunde Kinderarzt München Bogenhausen · PraxisApp herunterladen</title>
-  <meta name="description" content="Videosprechstunde in der Kinderpraxis Gandenberger-Bachem in München Bogenhausen. PraxisApp für iPhone und Android herunterladen — sicher, ohne Anfahrt.">
+  <meta name="description" content="Videosprechstunde in der Kinderpraxis Boerschmann, Gandenberger-Bachem in München Bogenhausen. PraxisApp für iPhone und Android herunterladen — sicher, ohne Anfahrt.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://www.die-familienpraxis.de/videosprechstunde.html">
   <meta property="og:title" content="Videosprechstunde · Kinderarzt München Bogenhausen">
-  <meta property="og:description" content="Videosprechstunde nach Vereinbarung — App herunterladen und Anleitung für die Kinderpraxis Gandenberger-Bachem.">
+  <meta property="og:description" content="Videosprechstunde nach Vereinbarung — App herunterladen und Anleitung für die Kinderpraxis Boerschmann, Gandenberger-Bachem.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -2362,13 +2362,21 @@ footer {
 .gb-tabs-visible {
   display: flex !important;
 }
+
+/* Bilder nicht per Ziehen oder langem Druecken speichern */
+img {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 </style>
 </head>
 <body>
 
 <nav class="haupt-nav" aria-label="Hauptnavigation">
   <a href="index.html" class="nav-logo">
-    Kinderpraxis Gandenberger-Bachem
+    Kinderpraxis Boerschmann, Gandenberger-Bachem
     <span>München Bogenhausen</span>
   </a>
   <a href="index.html" class="nav-back">
@@ -2629,7 +2637,7 @@ footer {
 
 <footer>
   <div class="footer-inner">
-    <p class="footer-name">Kinderpraxis Gandenberger-Bachem · München Bogenhausen</p>
+    <p class="footer-name">Kinderpraxis Boerschmann, Gandenberger-Bachem · München Bogenhausen</p>
     <nav class="footer-links" aria-label="Footer-Navigation">
       <a href="index.html">Startseite</a>
       <a href="impressum.html">Impressum</a>
@@ -3156,6 +3164,11 @@ document.addEventListener('keydown', function(e) {
   </div>
 </div>
 <script src="termin.js"></script>
-<script src="barrierefreiheit.js?v=4" defer></script>
+<script src="barrierefreiheit.js?v=5" defer></script>
+<script>
+// Bilder: Rechtsklick und Ziehen sperren
+document.addEventListener('contextmenu', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+</script>
 </body>
 </html>

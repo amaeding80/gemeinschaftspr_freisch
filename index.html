@@ -459,10 +459,10 @@ body {
   max-width: none;
   height: auto;
 }
-/* Schreibtischfoto auf Gesicht zoomen */
-.foto-susanne { width: 344.8%; left: -205.2%; top: -5%; }
-.foto-jennifer { width: 100%; left: 0; top: -3.4%; }
-.foto-heike { width: 100%; left: 0; top: -2.2%; }
+/* Aerztinnenfotos sind schon gleich zugeschnitten (4:5) */
+.foto-susanne,
+.foto-jennifer,
+.foto-heike { width: 100%; left: 0; top: 0; }
 
 .aerztin-text { flex: 1; min-width: 0; }
 .aerztin-rolle {
@@ -522,7 +522,8 @@ body {
 /* Button und Kontakt in einer Zeile, auch auf schmalen Handys */
 .team-aktion {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap; /* bei schmalen Handys rutscht der Kontakt-Link in die nächste Zeile */
+  row-gap: 12px;
   align-items: center;
   gap: 6px;
   margin-top: 28px;
@@ -2718,7 +2719,7 @@ body.gb-modal-open {
   display: flex;
   flex-direction: column;
   background: #fff;
-  border: 0.5px solid #e6daca;
+  border: 1.5px solid #1e6aa0;
   border-radius: 10px;
   padding: 9px 14px;
   text-decoration: none;
@@ -2856,6 +2857,15 @@ body.gb-modal-open {
   line-height: 1.3;
   white-space: nowrap;
 }
+/* letzte Zeile in den Altersfeldern, zeigt dass man tippen kann */
+.lv-chip-mehr {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e6aa0;
+  margin-top: auto;
+  padding-top: 6px;
+  line-height: 1.3;
+}
 /* kurzer Hinweis, was U und J bedeutet */
 .lv-hinweis {
   flex: 1 1 100%;
@@ -2866,8 +2876,21 @@ body.gb-modal-open {
   color: #576a75;
   max-width: 42em;
 }
+/* steht über den Kacheln, damit klar ist, dass sie anklickbar sind */
+.lv-tipp {
+  flex: 1 1 100%;
+  width: 100%;
+  margin: 2px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #1c2b33;
+}
 @media (max-width: 767px) {
   .lv-hinweis {
+    font-size: 13px;
+  }
+  .lv-tipp {
     font-size: 13px;
   }
 }
@@ -6531,7 +6554,8 @@ img {
     line-height: 0 !important;
   }
   .footer-praxis-name::before {
-    content: "Gemeinschaftspraxis für Kinder- und Jugendmedizin";
+    content: "Gemeinschaftspraxis für Kinder- und Jugendmedizin\A Boerschmann, Gandenberger-Bachem";
+    white-space: pre-line;
     display: block;
     font-weight: 600 !important;
     color: rgba(255, 255, 255, 0.9) !important;
@@ -7251,13 +7275,123 @@ a.map-btn {
     flex-shrink: 0 !important;
   }
 }
+
+/* Akute Beschwerden: Mail-Link und Bereitschaftsdienst */
+.kcta-mail {
+  color: #1e6aa0;
+  overflow-wrap: anywhere;
+}
+.kcta-notdienst {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #576a75;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e6daca;
+}
+.kcta-notdienst a {
+  color: #b64a28;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Team: fuenf Personen, bis 1023px 3 + 2 mittig, ab 1024px eine Reihe */
+.praxisteam-reihe {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px 10px;
+}
+.praxisteam-karte {
+  grid-column: span 2;
+}
+.praxisteam-karte:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.praxisteam-foto {
+  max-width: 104px;
+}
+.praxisteam-rolle {
+  font-size: 13px;
+  line-height: 1.3;
+  color: #576a75;
+  margin: 2px 0 0;
+}
+@media (min-width: 820px) {
+  .praxisteam-karte {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .praxisteam-name {
+    font-size: 15px;
+  }
+  .praxisteam-rolle {
+    font-size: 12px;
+  }
+}
+/* rechts Platz fuer die Termin-Reiter lassen */
+@media (min-width: 820px) and (max-width: 1023px) {
+  .praxisteam-reihe {
+    padding-right: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .praxisteam-reihe {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .praxisteam-karte,
+  .praxisteam-karte:nth-child(4) {
+    grid-column: auto;
+  }
+}
+
+/* Termin-Reiter rechts: Doctolib dazuschreiben, erst ab 1400px breit */
+@media (min-width: 768px) {
+  .hero-tab-btns.gb-tabs-visible {
+    align-items: flex-end;
+  }
+  .hero-tab-btns.gb-tabs-visible .hero-tab-btn-termin {
+    width: 62px !important;
+    height: 70px !important;
+  }
+  .hero-tab-btns.gb-tabs-visible .hero-tab-btn-termin .hero-tab-kurz {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    text-align: center;
+  }
+  .hero-tab-btns.gb-tabs-visible .tab-kurz-breit {
+    display: none !important;
+  }
+}
+@media (min-width: 1400px) {
+  .hero-tab-btns.gb-tabs-visible .hero-tab-btn-termin {
+    width: 96px !important;
+    height: 74px !important;
+  }
+  .hero-tab-btns.gb-tabs-visible .tab-kurz-schmal {
+    display: none !important;
+  }
+  .hero-tab-btns.gb-tabs-visible .tab-kurz-breit {
+    display: block !important;
+  }
+}
+
+/* Bilder nicht per Ziehen oder langem Druecken speichern */
+img {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
-  "name": "Familienpraxis Kinder- und Jugendmedizin Gandenberger-Bachem",
-  "alternateName": "Familienpraxis Gandenberger-Bachem",
+  "name": "Familienpraxis Kinder- und Jugendmedizin Boerschmann, Gandenberger-Bachem",
+  "alternateName": "Familienpraxis Boerschmann, Gandenberger-Bachem",
   "url": "https://www.die-familienpraxis.de/",
   "logo": "https://www.die-familienpraxis.de/hero.webp",
   "image": "https://www.die-familienpraxis.de/hero.webp",
@@ -7289,7 +7423,7 @@ a.map-btn {
     "name": "München"
   },
   "sameAs": [
-    "https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient"
+    "https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin"
   ]
 }
 </script>
@@ -7315,8 +7449,8 @@ a.map-btn {
     </ul>
     <a href="#online-schalter" class="nav-tablet-fax" data-sfx-trigger>Fax direkt online senden</a>
     <div class="nav-cta-gruppe">
-      <a href="videosprechstunde.html" class="nav-cta-vid" style="font-size:13px;font-weight:500;color:#576a75;text-decoration:none;padding:8px 14px;border:1px solid #e6daca;border-radius:2px;white-space:nowrap;transition:color .2s">Videosprechstunde</a>
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="nav-cta" onclick="event.preventDefault();openTerminModalGB()">Termin finden</a>
+      <a href="videosprechstunde.html" class="nav-cta-vid" style="font-size:13px;font-weight:400;color:#576a75;text-decoration:none;padding:8px 6px;white-space:nowrap">Video nach Vereinbarung</a>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="nav-cta" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
     </div>
     <button class="burger" id="burger-btn" aria-expanded="false" aria-label="Menü öffnen" aria-controls="mob-nav">
       <span></span><span></span><span></span>
@@ -7332,7 +7466,7 @@ a.map-btn {
   <a href="#online-schalter">Online Eltern-Schalter</a>
   <a href="#online-schalter" data-sfx-trigger>Fax direkt online senden</a>
   <a href="infothek.html">Für Eltern</a>
-  <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="mob-cta" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+  <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="mob-cta" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
 </div>
 
 <main>
@@ -7358,8 +7492,8 @@ a.map-btn {
       </h1>
       <p class="hero-sub">Erste Untersuchung, Impfen, Jugendcheck — und Zeit für Ihre Fragen.</p>
       <div class="hero-btns">
-        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
-        <a href="videosprechstunde.html" class="btn-sekundaer">zur Videosprechstunde</a>
+        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+        <a href="videosprechstunde.html" class="btn-sekundaer">Videosprechstunde nach Vereinbarung</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -7379,18 +7513,19 @@ a.map-btn {
       </div>
       <div class="hero-quer-col">
         <img src="bilder/schaukel.gif" alt="" aria-hidden="true" class="hero-quer-schaukel">
-        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
-        <a href="videosprechstunde.html" class="btn-sekundaer-quer">zur Videosprechstunde</a>
+        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+        <a href="videosprechstunde.html" class="btn-sekundaer-quer">Videosprechstunde nach Vereinbarung</a>
       </div>
     </div>
   </div>
   <div class="hero-tab-btns" aria-label="Schnellzugriff">
-    <a href="#" class="hero-tab-btn hero-tab-btn-termin" onclick="event.preventDefault();openTerminModalGB()" aria-label="Termin buchen" title="Termin buchen">
+    <a href="#" class="hero-tab-btn hero-tab-btn-termin" onclick="event.preventDefault();openTerminModalGB()" aria-label="Online-Termin über Doctolib" title="Online-Termin über Doctolib">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Termin finden
-      <span class="hero-tab-kurz" aria-hidden="true">Termin</span>
+      Online-Termin über Doctolib
+      <span class="hero-tab-kurz tab-kurz-schmal" aria-hidden="true">Termin<br>Doctolib</span>
+      <span class="hero-tab-kurz tab-kurz-breit" aria-hidden="true">Online-Termin<br>über Doctolib</span>
     </a>
-    <a href="videosprechstunde.html" class="hero-tab-btn hero-tab-btn-video" aria-label="Zur Videosprechstunde" title="Videosprechstunde">
+    <a href="videosprechstunde.html" class="hero-tab-btn hero-tab-btn-video" aria-label="Videosprechstunde nach Vereinbarung" title="Videosprechstunde nach Vereinbarung">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
       Videosprechstunde
       <span class="hero-tab-kurz" aria-hidden="true">Video</span>
@@ -7404,39 +7539,47 @@ a.map-btn {
   <div class="lv-inner">
     <p class="lv-label">Nach Alter springen</p>
     <p class="lv-hinweis">U steht für Untersuchung. Die Zahl zählt die Vorsorgen der Reihe nach: U1 ist die erste nach der Geburt, U9 die letzte vor der Schule. Dahinter steht, in welchem Alter Ihr Kind dran ist. J1 und J2 sind die Vorsorgen für Jugendliche. Sie sind meist kostenlos und zeigen, ob sich Ihr Kind gut entwickelt.</p>
+    <p class="lv-tipp">Tippen Sie auf das Alter Ihres Kindes.</p>
     <div class="lv-chips">
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-1">
         <span class="lv-chip-name">Neugeborenes</span>
         <span class="lv-chip-sub">U2 · 3.–10. Lebenstag</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Baby</span>
         <span class="lv-chip-sub">U3 · 4.–5. Lebenswoche</span>
         <span class="lv-chip-sub">U4 · 3.–4. Lebensmonat</span>
         <span class="lv-chip-sub">U5 · 6.–7. Lebensmonat</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Kleinkind</span>
         <span class="lv-chip-sub">U6 · 10.–12. Lebensmonat</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kindergarten</span>
         <span class="lv-chip-sub">U7 · 21.–24. Lebensmonat</span>
         <span class="lv-chip-sub">U8 · 46.–48. Lebensmonat</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kind</span>
         <span class="lv-chip-sub">U9 · 60.–64. Lebensmonat</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-4">
         <span class="lv-chip-name">Schulkind</span>
         <span class="lv-chip-sub">U10 · 7–8 Jahre</span>
         <span class="lv-chip-sub">U11 · 9–10 Jahre</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-5">
         <span class="lv-chip-name">Jugendliche</span>
         <span class="lv-chip-sub">J1 · 12–14 Jahre</span>
         <span class="lv-chip-sub">J2 · 16–17 Jahre</span>
+        <span class="lv-chip-mehr">Mehr dazu ›</span>
       </a>
       <button class="lv-chip lv-chip-zurueck" onclick="document.querySelector('.lv-chips').scrollTo({left:0,behavior:'smooth'})" aria-label="Zurück">
         <span class="lv-chip-name" style="color:#1e6aa0">← Zurück</span>
@@ -7459,8 +7602,8 @@ a.map-btn {
       <div class="aerztin">
         <div class="aerztin-foto">
           <picture>
-            <source srcset="bilder/susanne-schreibtisch.webp" type="image/webp">
-            <img class="foto-susanne" src="bilder/Susanne Schreibtisch.jpg" alt="Dr. med. Susanne Gandenberger-Bachem" loading="lazy">
+            <source srcset="bilder/aerztin-susanne.webp" type="image/webp">
+            <img class="foto-susanne" src="bilder/aerztin-susanne.webp" alt="Dr. med. Susanne Gandenberger-Bachem" loading="lazy">
           </picture>
         </div>
         <div class="aerztin-text">
@@ -7473,8 +7616,8 @@ a.map-btn {
       <div class="aerztin aerztin-rechts">
         <div class="aerztin-foto">
           <picture>
-            <source srcset="bilder/heike-boerschmann.webp" type="image/webp">
-            <img class="foto-heike" src="bilder/heike-boerschmann.webp" alt="Dr. med. Heike Boerschmann" loading="lazy">
+            <source srcset="bilder/aerztin-heike.webp" type="image/webp">
+            <img class="foto-heike" src="bilder/aerztin-heike.webp" alt="Dr. med. Heike Boerschmann" loading="lazy">
           </picture>
         </div>
         <div class="aerztin-text">
@@ -7487,8 +7630,8 @@ a.map-btn {
       <div class="aerztin aerztin-schmal">
         <div class="aerztin-foto">
           <picture>
-            <source srcset="bilder/jennifer-bichler.webp" type="image/webp">
-            <img class="foto-jennifer" src="bilder/Jennifer Bichler.jpg" alt="Dr. med. Jennifer Bichler" loading="lazy">
+            <source srcset="bilder/aerztin-jennifer.webp" type="image/webp">
+            <img class="foto-jennifer" src="bilder/aerztin-jennifer.webp" alt="Dr. med. Jennifer Bichler" loading="lazy">
           </picture>
         </div>
         <div class="aerztin-text">
@@ -7517,12 +7660,17 @@ a.map-btn {
             <div class="praxisteam-foto"><img src="bilder/mfa-azra.webp" alt="Azra K." loading="lazy"></div>
             <p class="praxisteam-name">Azra K.</p>
           </div>
+          <div class="praxisteam-karte">
+            <div class="praxisteam-foto"><img src="bilder/mfa-nefize.webp" alt="Nefize A." loading="lazy"></div>
+            <p class="praxisteam-name">Nefize A.</p>
+            <p class="praxisteam-rolle">Auszubildende im ersten Lehrjahr</p>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="team-aktion">
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
       <a class="team-kontakt" href="#kontakt">Kontakt &amp; Sprechzeiten</a>
     </div>
   </div>
@@ -7624,8 +7772,8 @@ a.map-btn {
         </div>
         <div class="ek-karte ek-contain" data-motif="hoertest">
           <picture>
-            <source srcset="bilder/pic_3.webp" type="image/webp">
-            <img src="bilder/pic_3.png" alt="Kind beim Hörtest" loading="lazy">
+            <source srcset="bilder/pic_3-ausschnitt.webp" type="image/webp">
+            <img src="bilder/pic_3-ausschnitt.webp" alt="Kind beim Hörtest" loading="lazy">
           </picture>
           <span class="ek-label">Hören prüfen</span>
           <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
@@ -7637,7 +7785,7 @@ a.map-btn {
             <source srcset="bilder/pic_5.webp" type="image/webp">
             <img src="bilder/pic_5.png" alt="EKG Untersuchung" loading="lazy">
           </picture>
-          <span class="ek-label">Herz hören</span>
+          <span class="ek-label">EKG schreiben</span>
           <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
         </div>
         <div class="ek-karte ek-cover" data-motif="sprechzimmer">
@@ -7707,7 +7855,7 @@ a.map-btn {
               <span class="ph-tag">Hörtest (Tympanometrie)</span>
               <span class="ph-tag">Entwicklungsbeurteilung</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
           </div></div>
         </div>
       </div>
@@ -7731,7 +7879,7 @@ a.map-btn {
               <span class="ph-tag">Ultraschall (Bauchraum, Nieren, Harnblase)</span>
               <span class="ph-tag">Hör- &amp; Sehtests</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
             <a class="ph-ext-link" href="http://www.kinderaerzte-im-netz.de/mediathek/vorsorge-und-impferinnerung/" target="_blank" rel="noopener noreferrer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               Kostenloser Erinnerungsservice für Vorsorge- &amp; Impftermine
@@ -7758,7 +7906,7 @@ a.map-btn {
               <span class="ph-tag">Ultraschall (Schilddrüse, Bauchraum)</span>
               <span class="ph-tag">Impfungen nach aktuellen STIKO-Empfehlungen</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
           </div></div>
         </div>
       </div>
@@ -7783,7 +7931,7 @@ a.map-btn {
               <span class="ph-tag">OP- &amp; Narkosevorbereitung, Bescheinigungen</span>
               <span class="ph-tag">Laboruntersuchungen &amp; Wundversorgung</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
           </div></div>
         </div>
       </div>
@@ -7806,7 +7954,7 @@ a.map-btn {
               <span class="ph-tag">Reiseberatung &amp; Reiseimpfungen</span>
               <span class="ph-tag">Hausbesuche nach medizinischer Notwendigkeit</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a>
+            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
             <a class="ph-ext-link" href="https://www.paedexpert.de" target="_blank" rel="noopener noreferrer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               PädExpert — telemedizinischer Fachärzte-Expertenrat
@@ -7844,13 +7992,15 @@ a.map-btn {
       <span class="kcta-pill">Planbare Termine</span>
       <h3 class="kcta-h">Routine-Termin online buchen</h3>
       <p class="kcta-txt">Vorsorge, Impfung oder geplanter Besuch — bequem über Doctolib buchbar, rund um die Uhr.</p>
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="kcta-btn" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden →</a>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="kcta-btn" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib →</a>
     </div>
     <div class="kcta-box kcta-akut">
       <span class="kcta-pill">Akute Beschwerden</span>
       <h3 class="kcta-h">Bitte rufen Sie uns direkt an</h3>
-      <p class="kcta-txt">Bei akutem Krankheitsbild rufen Sie uns an — wir planen Sie am selben Tag ein, soweit medizinisch möglich.</p>
+      <p class="kcta-txt">Bitte rufen Sie uns bei akuten Beschwerden direkt an. Sollten Sie uns telefonisch nicht erreichen, können Sie uns zusätzlich eine E-Mail an <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="kcta-mail">termine-kinderpraxis@<wbr>die-familienpraxis.de</a> schreiben. E-Mails können wir häufig schneller beantworten.</p>
       <a href="tel:+498993948730" class="kcta-btn">089 – 93 94 87 3</a>
+      <!-- Bereitschaftsdienst auch hier, nicht nur bei den Schließzeiten -->
+      <p class="kcta-notdienst">Bei dringenden medizinischen Beschwerden, die nicht bis zur nächsten erreichbaren ärztlichen Versorgung warten können, wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter <a href="tel:116117">116117</a>. In lebensbedrohlichen Notfällen wählen Sie bitte unmittelbar die <a href="tel:112">112</a>. Warten Sie in diesen Fällen nicht auf eine Rückmeldung per Telefon oder E-Mail.</p>
     </div>
   </div>
 
@@ -7925,7 +8075,7 @@ a.map-btn {
 <footer>
   <div class="footer-cols">
     <div class="footer-col">
-      <p class="footer-praxis-name">Kinder- und Jugendmedizin<br>Gandenberger-Bachem</p>
+      <p class="footer-praxis-name">Kinder- und Jugendmedizin<br>Boerschmann, Gandenberger-Bachem</p>
       <p class="footer-adresse">Freischützstraße 9<br>81927 München · Bogenhausen</p>
       <p class="footer-anfahrt">S8 Englschalking, ca. 5 Min. zu Fuß · Parkplätze vor dem Haus</p>
       <div class="footer-notfall">
@@ -7950,7 +8100,7 @@ a.map-btn {
       <ul class="footer-col-links">
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden</a></li>
+        <li><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a></li>
       </ul>
     </div>
   </div>
@@ -8029,19 +8179,19 @@ a.map-btn {
       <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
       Akut anrufen
     </a>
-    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="dock-termin" id="dock-termin-btn" aria-label="Termin online buchen" onclick="handleDockTermin(event)">
+    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="dock-termin" id="dock-termin-btn" aria-label="Online-Termin über Doctolib" onclick="handleDockTermin(event)">
       <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-      Gleich Termin finden
+      Online-Termin · Doctolib
     </a>
     <div class="dock-termin-popover" id="dockTerminPopover">
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="dock-pop-row dock-pop-termin" onclick="event.preventDefault();closeDockPopover();openTerminModalGB()">
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="dock-pop-row dock-pop-termin" onclick="event.preventDefault();closeDockPopover();openTerminModalGB()">
         <span class="dock-pop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-        Termin buchen
+        Online-Termin über Doctolib
       </a>
       <div class="dock-pop-divider"></div>
       <a href="videosprechstunde.html" class="dock-pop-row" onclick="closeDockPopover()">
         <span class="dock-pop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
-        Videosprechstunde
+        Video nach Vereinbarung
       </a>
     </div>
   </div>
@@ -8096,17 +8246,17 @@ a.map-btn {
     <button type="button" class="ft-zettel-zu" id="ft-zettel-zu" aria-label="Termin-Karte schließen">&times;</button>
   </div>
   <div class="ft-zettel-kompaktbody">
-    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="ft-zettel-btn" onclick="event.preventDefault();openTerminModalGB()">Online-Termin (Doctolib)</a>
-    <a href="videosprechstunde.html" class="ft-zettel-link">Videosprechstunde</a>
+    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="ft-zettel-btn" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+    <a href="videosprechstunde.html" class="ft-zettel-link">Videosprechstunde nach Vereinbarung</a>
   </div>
   <div class="ft-zettel-body">
-    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin/booking/new-patient" target="_blank" rel="noopener noreferrer" class="ft-zettel-row ft-zettel-row--termin" onclick="event.preventDefault();openTerminModalGB()">
+    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="ft-zettel-row ft-zettel-row--termin" onclick="event.preventDefault();openTerminModalGB()">
       <span class="ft-zettel-row-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       </span>
       <div>
-        <div class="ft-zettel-row-text">Gleich Termin finden</div>
-        <div class="ft-zettel-row-sub">Online via Doctolib</div>
+        <div class="ft-zettel-row-text">Online-Termin</div>
+        <div class="ft-zettel-row-sub">über Doctolib</div>
       </div>
     </a>
     <a href="videosprechstunde.html" class="ft-zettel-row ft-zettel-row--video">
@@ -8115,7 +8265,7 @@ a.map-btn {
       </span>
       <div>
         <div class="ft-zettel-row-text">Videosprechstunde</div>
-        <div class="ft-zettel-row-sub">App &amp; Anleitung</div>
+        <div class="ft-zettel-row-sub">nach Vereinbarung</div>
       </div>
     </a>
   </div>
@@ -8859,5 +9009,10 @@ a.map-btn {
 </script>
 
 
-<script src="barrierefreiheit.js?v=4" defer></script>
+<script src="barrierefreiheit.js?v=5" defer></script>
+<script>
+// Bilder: Rechtsklick und Ziehen sperren
+document.addEventListener('contextmenu', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+</script>
 </body>

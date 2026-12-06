@@ -179,7 +179,7 @@
         optHtml('struktur', ic.struktur, 'Seitenstruktur', '') +
       '</div></div>' +
     '</div>' +
-    '<div class="pxa-foot">Familienpraxis Kinder- und Jugendmedizin Gandenberger-Bachem</div>';
+    '<div class="pxa-foot">Familienpraxis Kinder- und Jugendmedizin Boerschmann, Gandenberger-Bachem</div>';
 
   function anhaengen(){
     // neben body statt darin, damit Filter und Kontrast es nicht treffen

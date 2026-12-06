@@ -408,7 +408,12 @@ function gbBuildSummary(){
   document.getElementById('gb-summary').innerHTML = html;
 }
 
+// Doctolib-Link hier eintragen. Leer = bisheriges Terminfenster der Seite
+// Terminfenster ist nur ausgeblendet, nicht gelöscht (Absprache mit der Praxis steht noch aus)
+var DOCTOLIB_LINK = 'https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin';
+
 function openTerminModalGB(vorauswahl){
+  if(DOCTOLIB_LINK){ window.open(DOCTOLIB_LINK, '_blank', 'noopener'); return; }
   gbStep=1; gbSub=null; gbSubIdx=-1; gbSelectedSlot=null; gbAlterWert=null; gbMoodWert=null;
   document.querySelectorAll('.gb-radio').forEach(function(r){r.classList.remove('gewaehlt')});
   document.querySelectorAll('.gb-age-pill').forEach(function(r){r.classList.remove('gewaehlt')});
@@ -624,6 +629,12 @@ function gbDemoNeu(){
 document.addEventListener('DOMContentLoaded',function(){
   // Demo-Leiste nur sichtbar, solange kein Flag gesetzt ist
   // Alle externen Doctolib-Links in der Nav/Hero durch Modal ersetzen
+  // Mit Doctolib-Link: Demo-Leiste weg, und kein zweiter Klick-Handler (sonst gehen zwei Tabs auf)
+  if(DOCTOLIB_LINK){
+    var demo = document.getElementById('gb-demo-bar');
+    if(demo) demo.style.display = 'none';
+    return;
+  }
   document.querySelectorAll('a[href*="doctolib"]').forEach(function(a){
     // nur wenn es ein primärer CTA-Button ist
     if(a.classList.contains('btn-primaer')||a.classList.contains('btn-termin')){
