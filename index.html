@@ -2036,6 +2036,24 @@ body.gb-modal-open {
   background: #fdf0eb;
   color: #b64a28;
 }
+/* Badge rechts, ohne den Titel zu verschieben */
+.srv-row-video {
+  position: relative;
+  text-align: center;
+}
+.srv-row-video .srv-tag {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  margin-top: -11px;
+}
+@media (max-width: 479px) {
+  .srv-row-video .srv-tag {
+    position: static;
+    margin-top: 4px;
+    display: inline-block;
+  }
+}
 .srv-divider {
   height: 1px;
   background: #e6daca;
@@ -2710,6 +2728,7 @@ body.gb-modal-open {
   display: flex;
   align-items: center;
   gap: 16px;
+  font-family: inherit;
   padding: 15px 20px;
   background: #fff;
   border: 1px solid #e6daca;
@@ -2823,7 +2842,7 @@ body.gb-modal-open {
   text-transform: uppercase;
   color: #576a75;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex: 1 1 100%;
 }
 .lv-chip-name {
   font-size: 13px;
@@ -2835,6 +2854,22 @@ body.gb-modal-open {
   color: #576a75;
   margin-top: 2px;
   line-height: 1.3;
+  white-space: nowrap;
+}
+/* kurzer Hinweis, was U und J bedeutet */
+.lv-hinweis {
+  flex: 1 1 100%;
+  width: 100%;
+  margin: 4px 0 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #576a75;
+  max-width: 42em;
+}
+@media (max-width: 767px) {
+  .lv-hinweis {
+    font-size: 13px;
+  }
 }
 .srv-name {
   font-size: 14px;
@@ -3445,8 +3480,19 @@ body.gb-modal-open {
   z-index: 10;
   pointer-events: none;
   transform-origin: 50% 0%;
-  transform: rotate(-11deg);
+  /* Fisch baumelt, wie früher */
+  animation: fisch-pendel 4s ease-in-out infinite;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.15));
+}
+@keyframes fisch-pendel {
+  0%, 100% { transform: rotate(-11deg); }
+  50% { transform: rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fisch {
+    animation: none;
+    transform: rotate(-11deg);
+  }
 }
 .hero-fisch img {
   width: 100%;
@@ -3714,10 +3760,27 @@ body.gb-modal-open {
   height: 100%;
   display: block;
   filter: saturate(0.9) contrast(1.02);
-  transition: filter 0.35s;
 }
-.ek-karte:hover img {
-  filter: saturate(1) contrast(1.04);
+.ek-hinweis {
+  font-size: 14px;
+  color: #576a75;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+.ek-lupe {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c2b33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
 }
 .ek-label {
   position: absolute;
@@ -3794,7 +3857,6 @@ body.gb-modal-open {
 #ek-lb-next:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.38);
-  transform: translateY(-50%) scale(1.06);
 }
 #ek-lb-label {
   position: fixed;
@@ -4859,9 +4921,9 @@ body.gb-modal-open {
     height: 40px !important;
   }
   a.srv-row .srv-name {
-    font-size: 15px !important;
+    font-size: 13.5px !important;
     font-weight: 600 !important;
-    color: #b64a28 !important;
+    color: #1c2b33 !important;
   }
   a.srv-row .srv-right {
     display: flex !important;
@@ -7162,6 +7224,16 @@ a.map-btn {
     margin-bottom: 24px;
   }
 }
+/* Kürzel in den Altersfeldern auch auf schmalen Schirmen zeigen */
+@media (max-width: 1024px) {
+  .lv-chip-sub {
+    display: block !important;
+    white-space: nowrap;
+  }
+  .lv-chip {
+    flex-shrink: 0 !important;
+  }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -7314,34 +7386,35 @@ a.map-btn {
 <div class="lv-strip">
   <div class="lv-inner">
     <p class="lv-label">Nach Alter springen</p>
+    <p class="lv-hinweis">U1 bis U11 sind die Vorsorgeuntersuchungen für Kinder, J1 und J2 die für Jugendliche. Sie sind meist kostenlos und zeigen, ob sich Ihr Kind gut entwickelt.</p>
     <div class="lv-chips">
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-1">
         <span class="lv-chip-name">Neugeborenes</span>
-        <span class="lv-chip-sub">U2 · Hörtest · Hüfte</span>
+        <span class="lv-chip-sub">Vorsorge U2 · Hörtest · Hüfte</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Baby</span>
-        <span class="lv-chip-sub">U3–U5 · Impfen · Sono</span>
+        <span class="lv-chip-sub">Vorsorge U3–U5 · Impfen · Sono</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Kleinkind</span>
-        <span class="lv-chip-sub">U6 · Sprache · Motorik</span>
+        <span class="lv-chip-sub">Vorsorge U6 · Sprache · Motorik</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kindergarten</span>
-        <span class="lv-chip-sub">U7/U8 · Allergie · KiGa-U</span>
+        <span class="lv-chip-sub">Vorsorge U7/U8 · Allergie · KiGa-U</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kind</span>
-        <span class="lv-chip-sub">U9 · Schulreife · ADHS</span>
+        <span class="lv-chip-sub">Vorsorge U9 · Schulreife · ADHS</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-4">
         <span class="lv-chip-name">Schulkind</span>
-        <span class="lv-chip-sub">U10/U11 · Lunge · Sport</span>
+        <span class="lv-chip-sub">Vorsorge U10/U11 · Lunge · Sport</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-5">
         <span class="lv-chip-name">Jugendliche</span>
-        <span class="lv-chip-sub">J1/J2 · vertraulich · Reise</span>
+        <span class="lv-chip-sub">Jugendvorsorge J1/J2 · vertraulich · Reise</span>
       </a>
       <button class="lv-chip lv-chip-zurueck" onclick="document.querySelector('.lv-chips').scrollTo({left:0,behavior:'smooth'})" aria-label="Zurück">
         <span class="lv-chip-name" style="color:#1e6aa0">← Zurück</span>
@@ -7495,10 +7568,13 @@ a.map-btn {
         </button>
       </div>
       <div class="srv-divider"></div>
-      <a href="videosprechstunde.html" class="srv-row" style="border-left-color:transparent">
+      <a href="videosprechstunde.html" class="srv-row srv-row-video" style="border-left-color:transparent">
         <div class="srv-ri" style="background:#FDF0EB"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#D97352"><path d="M15 10l4.553-2.53A1 1 0 0 1 21 8.413v7.174a1 1 0 0 1-1.447.894L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></svg></div>
-        <div class="srv-body"><div class="srv-name" style="color:#1c2b33">Videosprechstunde</div></div>
-        <div class="srv-right"><span class="srv-tag orange">nach Vereinbarung</span><span class="srv-arrow" style="color:#D97352">›</span></div>
+        <div class="srv-body">
+          <div class="srv-name">Videosprechstunde</div>
+          <span class="srv-tag orange">nach Vereinbarung</span>
+        </div>
+        <div class="srv-right"><span class="srv-arrow">›</span></div>
       </a>
       <div class="srv-zurueck-card" onclick="document.querySelector('.srv-list').scrollTo({left:0,behavior:'smooth'})">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
@@ -7515,12 +7591,14 @@ a.map-btn {
 <!-- Einblicke -->
 <div class="einblicke-strip" id="einblicke">
   <div class="sek-inner">
-    <p class="sek-label" style="margin-bottom:16px">Einblicke</p>
+    <p class="sek-label">Einblicke</p>
+    <p class="ek-hinweis">Tippen Sie auf ein Bild, um es groß zu sehen.</p>
     <div class="einblicke-karten">
       <div class="ek-row ek-row-1">
         <div class="ek-karte ek-cover" data-motif="wartezimmer">
           <img src="bilder/einblicke/02-wartezimmer-buecher.jpg" alt="Wartezimmer" loading="lazy">
           <span class="ek-label">Warten</span>
+          <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
         </div>
         <div class="ek-karte ek-contain" data-motif="hoertest">
           <picture>
@@ -7528,6 +7606,7 @@ a.map-btn {
             <img src="bilder/pic_3.png" alt="Kind beim Hörtest" loading="lazy">
           </picture>
           <span class="ek-label">Hören prüfen</span>
+          <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
         </div>
       </div>
       <div class="ek-row ek-row-2">
@@ -7537,10 +7616,12 @@ a.map-btn {
             <img src="bilder/pic_5.png" alt="EKG Untersuchung" loading="lazy">
           </picture>
           <span class="ek-label">Herz hören</span>
+          <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
         </div>
         <div class="ek-karte ek-cover" data-motif="sprechzimmer">
           <img src="bilder/einblicke/03-sprechzimmer-spielzeug.jpg" alt="Sprechzimmer" loading="lazy">
           <span class="ek-label">Untersuchungszimmer</span>
+          <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
         </div>
         <div class="ek-karte ek-contain" data-motif="mikroskop">
           <picture>
@@ -7548,6 +7629,7 @@ a.map-btn {
             <img src="bilder/pic_2.png" alt="Diagnose am Mikroskop" loading="lazy">
           </picture>
           <span class="ek-label">unter dem Mikroskop</span>
+          <span class="ek-lupe" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
         </div>
       </div>
       <div class="ek-zurueck-card" onclick="document.querySelector('.einblicke-karten').scrollTo({left:0,behavior:'smooth'})">
@@ -7555,6 +7637,15 @@ a.map-btn {
         <span>Zurück</span>
       </div>
     </div>
+    <!-- Weitere Bilder nur in der Großansicht, nicht im Raster. Neue Einträge hier ergänzen. -->
+    <ul class="ek-mehr" hidden>
+      <!--
+      <li>
+        <img src="bilder/einblicke/dateiname.jpg" alt="Kurzbeschreibung">
+        <span class="ek-label">Beschriftung</span>
+      </li>
+      -->
+    </ul>
     <p class="ek-swipe-hint" aria-hidden="true">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       Wischen
@@ -8164,9 +8255,18 @@ a.map-btn {
     lbImg.src = '';
   }
 
-  document.querySelectorAll('.ek-karte').forEach(function(k, i){
+  document.querySelectorAll('.ek-karte').forEach(function(k){
     karten.push(k);
-    k.addEventListener('click', function(){ oeffnen(i); });
+    k.setAttribute('role', 'button');
+    k.setAttribute('tabindex', '0');
+    k.addEventListener('click', function(){ oeffnen(karten.indexOf(k)); });
+    k.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oeffnen(karten.indexOf(k)); }
+    });
+  });
+  // zusätzliche Bilder aus der Liste .ek-mehr (nur Großansicht)
+  document.querySelectorAll('.ek-mehr li').forEach(function(li){
+    karten.push(li);
   });
 
   lb.addEventListener('click', function(e){ if(e.target === lb) schliessen(); });
@@ -8179,6 +8279,17 @@ a.map-btn {
     if(e.key === 'ArrowLeft') zeigeIdx(aktIdx - 1);
     if(e.key === 'ArrowRight') zeigeIdx(aktIdx + 1);
   });
+  var startX = null;
+  lb.addEventListener('touchstart', function(e){
+    startX = e.changedTouches[0].clientX;
+  }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if(dx > 40) zeigeIdx(aktIdx - 1);
+    if(dx < -40) zeigeIdx(aktIdx + 1);
+    startX = null;
+  }, {passive:true});
 })();
 </script>
 
