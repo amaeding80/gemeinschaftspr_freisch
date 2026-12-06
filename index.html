@@ -7007,12 +7007,7 @@ img {
     z-index: 999;
     gap: 6px;
     width: auto !important;
-    padding: 7px 0 7px 7px !important;
-    background: #fff !important;
-    border-radius: 16px 0 0 16px !important;
-    box-shadow:
-      -4px 6px 22px rgba(0, 0, 0, 0.16),
-      0 0 0 1px rgba(0, 0, 0, 0.05);
+    /* Buttons einzeln, ohne gemeinsamen Kasten */
   }
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn {
     border-radius: 12px 0 0 12px !important;
@@ -7025,6 +7020,7 @@ img {
     height: 58px !important;
     flex-direction: column;
     gap: 3px;
+    box-shadow: -2px 3px 12px rgba(0, 0, 0, 0.16);
   }
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn svg {
     width: 22px;
@@ -7038,7 +7034,7 @@ img {
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn-video {
     background: #f7f1e8 !important;
     color: #1e6aa0 !important;
-    box-shadow: 0 0 0 1.5px #1e6aa0 inset;
+    box-shadow: 0 0 0 1.5px #1e6aa0 inset, -2px 3px 12px rgba(0, 0, 0, 0.16);
     text-decoration: none !important;
   }
 }
