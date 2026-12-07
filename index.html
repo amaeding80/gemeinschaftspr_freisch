@@ -2797,10 +2797,11 @@ body.gb-modal-open {
 .lv-chip {
   display: flex;
   flex-direction: column;
+  width: 230px;
   background: #fff;
   border: 1.5px solid #1e6aa0;
   border-radius: 10px;
-  padding: 9px 14px;
+  padding: 12px 16px;
   text-decoration: none;
   color: #1c2b33;
 }
@@ -2916,7 +2917,7 @@ body.gb-modal-open {
   }
 }
 .lv-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2925,12 +2926,12 @@ body.gb-modal-open {
   flex: 1 1 100%;
 }
 .lv-chip-name {
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.3;
 }
 .lv-chip-sub {
-  font-size: 11px;
+  font-size: 15px;
   color: #576a75;
   margin-top: 2px;
   line-height: 1.3;
@@ -2938,11 +2939,11 @@ body.gb-modal-open {
 }
 /* letzte Zeile in den Altersfeldern, zeigt dass man tippen kann */
 .lv-chip-mehr {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   color: #1e6aa0;
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
   line-height: 1.3;
 }
 /* kurzer Hinweis, was U und J bedeutet */
@@ -2950,7 +2951,7 @@ body.gb-modal-open {
   flex: 1 1 100%;
   width: 100%;
   margin: 4px 0 2px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: #576a75;
   max-width: 42em;
@@ -2960,17 +2961,34 @@ body.gb-modal-open {
   flex: 1 1 100%;
   width: 100%;
   margin: 2px 0 6px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
   color: #1c2b33;
 }
 @media (max-width: 767px) {
   .lv-hinweis {
-    font-size: 13px;
+    font-size: 15px;
   }
   .lv-tipp {
-    font-size: 13px;
+    font-size: 15px;
+  }
+}
+/* Desktop: alle Alterskacheln gleich groß, alle in einer Reihe */
+@media (min-width: 1025px) {
+  .lv-chips {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .lv-chip {
+    width: auto;
+    padding: 12px;
+  }
+  .lv-chip-sub {
+    white-space: normal;
   }
 }
 .srv-name {
@@ -4937,8 +4955,7 @@ body.gb-modal-open {
   }
   .lv-chip {
     flex-shrink: 0;
-    padding: 8px 14px !important;
-    font-size: 13px !important;
+    padding: 12px 16px !important;
   }
   .lv-chip-sub {
     display: none !important;
@@ -5729,9 +5746,6 @@ body.gb-modal-open {
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
   }
-  .lv-chip-name {
-    font-size: 13px !important;
-  }
 }
 .lv-chip.lv-chip-zurueck .lv-chip-name {
   font-size: 12px !important;
@@ -6276,20 +6290,32 @@ body.gb-modal-open {
   border-left-color: #b64a28 !important;
 }
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  /* Tablet hoch: Alterskacheln als Wischreihe wie auf dem Handy */
   .lv-chips {
     display: flex !important;
-    flex-wrap: wrap;
-    overflow-x: visible;
-    gap: 8px;
-    padding-bottom: 0 !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 12px;
+    padding-bottom: 4px !important;
     width: 100% !important;
   }
   .lv-chip {
-    flex-shrink: 1;
-    padding: 8px 14px !important;
+    flex-shrink: 0;
+    padding: 12px 16px !important;
+  }
+  .lv-wischen-hint {
+    display: flex !important;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #1e6aa0;
+    opacity: 0.65;
+    margin-top: 4px;
   }
 }
 .lv-chip.lv-chip-zurueck {
+  width: auto;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -7787,42 +7813,42 @@ body.fax-offen {
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-1">
         <span class="lv-chip-name">Neugeborenes</span>
         <span class="lv-chip-sub">U2 · 3.–10. Lebenstag</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Baby</span>
         <span class="lv-chip-sub">U3 · 4.–5. Lebenswoche</span>
         <span class="lv-chip-sub">U4 · 3.–4. Lebensmonat</span>
         <span class="lv-chip-sub">U5 · 6.–7. Lebensmonat</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Kleinkind</span>
         <span class="lv-chip-sub">U6 · 10.–12. Lebensmonat</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kindergarten</span>
         <span class="lv-chip-sub">U7 · 21.–24. Lebensmonat</span>
         <span class="lv-chip-sub">U8 · 46.–48. Lebensmonat</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kind</span>
         <span class="lv-chip-sub">U9 · 60.–64. Lebensmonat</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-4">
         <span class="lv-chip-name">Schulkind</span>
         <span class="lv-chip-sub">U10 · 7–8 Jahre</span>
         <span class="lv-chip-sub">U11 · 9–10 Jahre</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-5">
         <span class="lv-chip-name">Jugendliche</span>
         <span class="lv-chip-sub">J1 · 12–14 Jahre</span>
         <span class="lv-chip-sub">J2 · 16–17 Jahre</span>
-        <span class="lv-chip-mehr">Mehr dazu ›</span>
+        <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <button class="lv-chip lv-chip-zurueck" onclick="document.querySelector('.lv-chips').scrollTo({left:0,behavior:'smooth'})" aria-label="Zurück">
         <span class="lv-chip-name" style="color:#1e6aa0">← Zurück</span>
