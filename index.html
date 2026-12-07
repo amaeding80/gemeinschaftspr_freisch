@@ -764,6 +764,9 @@ body {
 .oz-swipe-hint {
   display: none;
 }
+.oz-zurueck {
+  cursor: pointer;
+}
 
 /* Leistungen (Akkordeon) */
 .ph-btn {
@@ -7536,9 +7539,26 @@ body.fax-offen {
 .footer-pe-unten {
   display: none;
 }
+/* Jahr nur auf dem Handy neben Datenschutz, unten verdeckt es sonst der runde Button */
+.footer-jahr-mobil {
+  display: none;
+  color: rgba(255, 255, 255, 0.75);
+}
+.footer-jahr-text {
+  font-size: 13px;
+}
 @media (max-width: 767px) {
   .footer-col:nth-child(3) {
     flex-wrap: wrap;
+  }
+  .footer-jahr-mobil {
+    display: block;
+  }
+  .footer-copy-full {
+    display: none;
+  }
+  .footer-bottom {
+    padding-bottom: 40px;
   }
   .footer-pe-col {
     order: -1;
@@ -8055,8 +8075,8 @@ body.fax-offen {
       <h2 class="sek-h2">Vom Baby- bis ins Jugendalter.</h2>
     </div>
     <p class="ph-swipe-hint" aria-hidden="true">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      Nach rechts wischen für mehr Leistungen
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Nach links wischen für mehr Leistungen
     </p>
     <div class="ph-list">
 
@@ -8237,7 +8257,7 @@ body.fax-offen {
     </div>
   </div>
 
-  <p class="oz-swipe-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Bitte nach rechts wischen</p>
+  <p class="oz-swipe-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Bitte nach links wischen</p>
   <div class="kontakt-grid">
     <div>
       <p class="k-col-head">Öffnungszeiten</p>
@@ -8336,6 +8356,7 @@ body.fax-offen {
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
         <li><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a></li>
+        <li class="footer-jahr-mobil"><span class="footer-jahr-text">&copy; <span id="jahr-mobil"></span></span></li>
       </ul>
       <a href="https://praxisecht.de" target="_blank" rel="noopener" class="footer-pe footer-pe-col"><span class="footer-pe-dot"></span>Konzept und Umsetzung praxisecht.de</a>
     </div>
@@ -8355,6 +8376,8 @@ body.fax-offen {
 (function(){
   var j=document.getElementById("jahr");
   if(j)j.textContent=new Date().getFullYear();
+  var jm=document.getElementById("jahr-mobil");
+  if(jm)jm.textContent=new Date().getFullYear();
   var map=[null,"oz-mo","oz-di","oz-mi","oz-do","oz-fr",null,null];
   var id=map[new Date().getDay()];
   if(id){var el=document.getElementById(id);if(el)el.classList.add("heute");}
@@ -9297,6 +9320,28 @@ body.fax-offen {
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zuSetzen);
   else zuSetzen();
+})();
+</script>
+
+<script>
+// Wisch-Hinweis bei den Öffnungszeiten: bei Erreichbarkeit steht "Zurück", Tippen springt an den Anfang
+(function(){
+  var raster = document.querySelector('.kontakt-grid');
+  var hinweis = document.querySelector('.oz-swipe-hint');
+  if(!raster || !hinweis) return;
+  var weiter = hinweis.innerHTML;
+  var zurueck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Zurück';
+  var amEnde = false;
+  raster.addEventListener('scroll', function(){
+    var jetzt = raster.scrollLeft > raster.clientWidth / 2;
+    if(jetzt === amEnde) return;
+    amEnde = jetzt;
+    hinweis.innerHTML = amEnde ? zurueck : weiter;
+    hinweis.classList.toggle('oz-zurueck', amEnde);
+  }, {passive: true});
+  hinweis.addEventListener('click', function(){
+    if(amEnde) raster.scrollTo({left: 0, behavior: 'smooth'});
+  });
 })();
 </script>
 
