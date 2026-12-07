@@ -7193,6 +7193,8 @@ img, picture {
     background: #1e6aa0 !important;
     color: #fff !important;
     text-decoration: none !important;
+    /* Heller Ring, sonst verschwindet der Button im blauen Footer */
+    box-shadow: -2px 3px 12px rgba(0, 0, 0, 0.16), 0 0 0 2px #f7f1e8, 0 0 0 3.5px #1e6aa0;
   }
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn-video {
     background: #f7f1e8 !important;
@@ -7471,6 +7473,48 @@ img, picture {
   display: none !important;
 }
 */
+
+/* Hinweis an der Telefonnummer, ohne den Akut-Text zu aendern */
+.kcta-tel-hinweis {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #576a75;
+  margin: 12px 0 0;
+}
+.oz-tel-hinweis {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #576a75;
+  margin: 10px 0 0;
+}
+
+/* Schließen-Kreuz des Fax-Fensters immer oben sichtbar */
+.sfx-zu {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 2147483647;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c2b33;
+  font-size: 26px;
+  line-height: 36px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 767px) {
+  #sfx-overlay.sfx-open {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+  #sfx-frame-wrap {
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -8088,6 +8132,7 @@ img, picture {
       <h3 class="kcta-h">Bitte rufen Sie uns direkt an</h3>
       <p class="kcta-txt">Bitte rufen Sie uns bei akuten Beschwerden direkt an. Sollten Sie uns telefonisch nicht erreichen, können Sie uns zusätzlich eine E-Mail an <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="kcta-mail">termine-kinderpraxis@<wbr>die-familienpraxis.de</a> schreiben. E-Mails können wir häufig schneller beantworten.</p>
       <a href="tel:+498993948730" class="kcta-btn">089 – 93 94 87 3</a>
+      <p class="kcta-tel-hinweis">Die Telefonnummer ist für akute Fälle gedacht. Für alles andere vereinbaren Sie bitte einen Rückruf zu unseren Telefonsprechstundenzeiten.</p>
       <!-- Bereitschaftsdienst auch hier, nicht nur bei den Schließzeiten -->
       <p class="kcta-notdienst">Bei dringenden medizinischen Beschwerden, die nicht bis zur nächsten erreichbaren ärztlichen Versorgung warten können, wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter <a href="tel:116117">116117</a>. In lebensbedrohlichen Notfällen wählen Sie bitte unmittelbar die <a href="tel:112">112</a>. Warten Sie in diesen Fällen nicht auf eine Rückmeldung per Telefon oder E-Mail.</p>
     </div>
@@ -8106,6 +8151,7 @@ img, picture {
           <tr class="oz-tr" id="oz-fr"><th scope="row">Freitag</th><td>09–12<span class="heute-pill">Heute</span></td></tr>
         </tbody>
       </table>
+      <p class="oz-tel-hinweis">In diesen Öffnungszeiten sind wir telefonisch erreichbar. Außerhalb können Sie einen Rückruf vereinbaren.</p>
       <p class="oz-note">Außerhalb: <a href="tel:116117">116&nbsp;117</a></p>
       <a href="https://maps.google.com/?q=Freischützstraße+9,+81927+München" target="_blank" rel="noopener noreferrer" class="map-btn map-btn--oz-col">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -8136,7 +8182,7 @@ img, picture {
       <p class="k-col-head">Erreichbarkeit</p>
       <div class="k-block">
         <p class="k-lbl">Telefon</p>
-        <p class="k-val sm" style="font-size:13px;font-weight:400"><a href="tel:+498993948730">089 – 93 94 87 3</a></p>
+        <p class="k-val sm" style="font-size:13px;font-weight:400"><a href="mailto:termine-kinderpraxis@die-familienpraxis.de?subject=Rückruf vereinbaren">Bitte Rückruf vereinbaren</a></p>
       </div>
       <div class="k-block">
         <p class="k-lbl">Fax</p>
@@ -9096,7 +9142,44 @@ img, picture {
         data-name="Die Familienpraxis|Dres. Boerschmann, Gandenberger-Bachem, Gleixner|Kinder- und Jugendmedizin"
         data-color="#124357">
 </script>
-
+<script>
+// Schließen-Kreuz fest oben, nicht im iframe (sonst liegt es darunter)
+(function(){
+  var btn;
+  function platzieren(){
+    var wrap = document.getElementById('sfx-frame-wrap');
+    var overlay = document.getElementById('sfx-overlay');
+    if(!wrap || !btn || !overlay || !overlay.classList.contains('sfx-open')) return;
+    var r = wrap.getBoundingClientRect();
+    if(r.width < 40) return;
+    btn.style.top = Math.max(8, Math.round(r.top + 8)) + 'px';
+    btn.style.left = Math.max(8, Math.round(r.right - 44)) + 'px';
+    btn.style.right = 'auto';
+  }
+  function zuSetzen(){
+    var overlay = document.getElementById('sfx-overlay');
+    if(!overlay || overlay.querySelector('.sfx-zu')) return;
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sfx-zu';
+    btn.setAttribute('aria-label', 'Schließen');
+    btn.innerHTML = '&times;';
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(window.sfxClose) window.sfxClose();
+    });
+    overlay.appendChild(btn);
+    if(window.MutationObserver){
+      new MutationObserver(function(){ setTimeout(platzieren, 30); })
+        .observe(overlay, {attributes:true, attributeFilter:['class']});
+    }
+    window.addEventListener('resize', platzieren);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zuSetzen);
+  else zuSetzen();
+})();
+</script>
 
 <script src="barrierefreiheit.js?v=5" defer></script>
 
