@@ -7494,6 +7494,17 @@ img, picture {
   margin: 10px 0 0;
 }
 
+/* Seite dahinter bleibt stehen, solange das Fax-Fenster offen ist */
+body.fax-offen {
+  position: fixed;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+#sfx-overlay {
+  overscroll-behavior: contain;
+}
+
 /* Schließen-Kreuz des Fax-Fensters immer oben sichtbar */
 .sfx-zu {
   position: fixed;
@@ -9246,6 +9257,24 @@ img, picture {
     btn.style.left = Math.max(8, Math.round(r.right - 44)) + 'px';
     btn.style.right = 'auto';
   }
+  // Seite dahinter festhalten, damit sie beim Wischen nicht mitscrollt
+  var scrollStand = 0;
+  function seiteFesthalten(){
+    var overlay = document.getElementById('sfx-overlay');
+    var body = document.body;
+    if(overlay.classList.contains('sfx-open')){
+      if(body.classList.contains('fax-offen')) return;
+      scrollStand = window.scrollY;
+      body.style.top = '-' + scrollStand + 'px';
+      body.classList.add('fax-offen');
+    } else if(body.classList.contains('fax-offen')){
+      body.classList.remove('fax-offen');
+      body.style.top = '';
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollStand);
+      document.documentElement.style.scrollBehavior = '';
+    }
+  }
   function zuSetzen(){
     var overlay = document.getElementById('sfx-overlay');
     if(!overlay || overlay.querySelector('.sfx-zu')) return;
@@ -9261,7 +9290,7 @@ img, picture {
     });
     overlay.appendChild(btn);
     if(window.MutationObserver){
-      new MutationObserver(function(){ setTimeout(platzieren, 30); })
+      new MutationObserver(function(){ seiteFesthalten(); setTimeout(platzieren, 30); })
         .observe(overlay, {attributes:true, attributeFilter:['class']});
     }
     window.addEventListener('resize', platzieren);
