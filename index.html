@@ -1965,6 +1965,12 @@ body.gb-modal-open {
   border-color: rgba(255, 255, 255, 0.3);
   color: rgba(255, 255, 255, 0.95) !important;
 }
+.footer-pe-col {
+  align-self: flex-end;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+}
 .footer-pe-dot {
   width: 6px;
   height: 6px;
@@ -7515,6 +7521,28 @@ img, picture {
     max-height: 100% !important;
   }
 }
+/* praxisecht-Hinweis: Desktop rechts in der Spalte, Handy über Impressum, Tablet hoch unten */
+.footer-pe-unten {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  .footer-col:nth-child(3) {
+    flex-wrap: wrap;
+  }
+  .footer-pe-col {
+    order: -1;
+    align-self: auto;
+    margin: 0 0 14px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .footer-pe-col {
+    display: none !important;
+  }
+  .footer-pe-unten {
+    display: inline-flex !important;
+  }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -8238,6 +8266,7 @@ img, picture {
         <li><a href="datenschutz.html">Datenschutz</a></li>
         <li><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a></li>
       </ul>
+      <a href="https://praxisecht.de" target="_blank" rel="noopener" class="footer-pe footer-pe-col"><span class="footer-pe-dot"></span>Konzept und Umsetzung praxisecht.de</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -8247,7 +8276,7 @@ img, picture {
       <a href="datenschutz.html">Datenschutz</a>
     </div>
     <p class="footer-copy-full">&copy; <span id="jahr"></span><span class="footer-lang"> Familienpraxis Kinder- und Jugendmedizin · München Bogenhausen</span></p>
-    <a href="https://praxisecht.de" target="_blank" rel="noopener" class="footer-pe"><span class="footer-pe-dot"></span>Konzept und Umsetzung praxisecht.de</a>
+    <a href="https://praxisecht.de" target="_blank" rel="noopener" class="footer-pe footer-pe-unten"><span class="footer-pe-dot"></span>Konzept und Umsetzung praxisecht.de</a>
   </div>
 </footer>
 
