@@ -548,6 +548,9 @@ body {
   color: #1e6aa0;
   text-decoration: underline;
 }
+.team-doctolib-kurz {
+  display: none;
+}
 
 /* Ab Tablet: zwei Spalten, alle Aerztinnen gleich groß */
 @media (min-width: 820px) {
@@ -615,6 +618,55 @@ body {
     width: 84px;
     height: 84px;
     flex-basis: 84px;
+  }
+}
+
+/* Handy: Team-Aktion in einer Zeile, nichts untereinander */
+@media (max-width: 767px) {
+  .team-aktion {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .team-aktion .btn-primaer {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+  .team-doctolib-lang { display: none; }
+  .team-doctolib-kurz { display: inline; }
+
+  /* Kontakt als Outline-Button daneben, gleiche Hoehe */
+  .team-aktion .team-kontakt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1.5px solid #1e6aa0;
+    border-radius: 4px;
+    color: #1e6aa0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 360px) {
+  .team-aktion { gap: 6px; }
+  .team-aktion .btn-primaer,
+  .team-aktion .team-kontakt {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 12.5px;
   }
 }
 
@@ -1189,21 +1241,13 @@ footer {
   transform: translateY(-2px);
 }
 .hero-start .btn-sekundaer::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 1px;
-  background: #b64a28;
-  transform: scaleX(0);
-  transform-origin: left;
+  content: none;
+  display: none;
 }
 .hero-start .btn-sekundaer:hover {
   background: transparent;
-}
-.hero-start .btn-sekundaer:hover::after {
-  transform: scaleX(1);
+  color: #b64a28;
+  text-decoration-thickness: 1.5px;
 }
 .hero-img-box {
   width: 100%;
@@ -1498,6 +1542,10 @@ body.gb-modal-open {
   padding: 15px 10px;
   border-radius: 0;
   position: relative;
+  /* dauerhaft duenner Unterstrich, damit der Link erkennbar ist */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .hero-start .hero-visual {
   padding: 0;
@@ -2501,6 +2549,28 @@ body.gb-modal-open {
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+  /* Logo-Kreis auf dem Handy, transparent, feiner Rand (Dez. 2026) */
+  .logo-mob-badge {
+    display: block !important;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(217, 115, 82, 0.2);
+    background: transparent;
+  }
+  .logo-mob-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 3px;
+    box-sizing: border-box;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
   }
   .hero-eyebrow-group {
     display: flex;
@@ -4549,6 +4619,9 @@ body.gb-modal-open {
 .fisch-mob-badge {
   display: none;
 }
+.logo-mob-badge {
+  display: none;
+}
 .ft-zettel-zu:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -4px;
@@ -6439,8 +6512,9 @@ body.gb-modal-open {
     transform: rotate(-11deg) !important;
   }
 }
-img {
+img, picture {
   -webkit-user-drag: none;
+  -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
   pointer-events: none;
@@ -7378,8 +7452,8 @@ a.map-btn {
   }
 }
 
-/* Bilder nicht per Ziehen oder langem Druecken speichern */
-img {
+/* Bilder nicht per Rechtsklick oder langem Druecken speichern */
+img, picture {
   -webkit-user-drag: none;
   -webkit-user-select: none;
   user-select: none;
@@ -7391,6 +7465,12 @@ img {
 .fisch-mob-badge {
   display: none !important;
 }
+
+/* Logo-Kreis auf dem Handy ausblenden: die nächste Regel einkommentieren
+.logo-mob-badge {
+  display: none !important;
+}
+*/
 </style>
 <script type="application/ld+json">
 {
@@ -7490,6 +7570,9 @@ img {
             <source srcset="bilder/fisch-mobile.webp" type="image/webp">
             <img src="bilder/fisch-mobile.webp" alt="" loading="eager">
           </picture>
+        </span>
+        <span class="logo-mob-badge" aria-hidden="true">
+          <img src="bilder/maennlein-weibein-freigestellt.png" alt="" loading="eager" draggable="false">
         </span>
       </div>
       <h1 class="hero-h1">
@@ -7676,7 +7759,7 @@ img {
     </div>
 
     <div class="team-aktion">
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()"><span class="team-doctolib-lang">Gleich Termin finden über Doctolib</span><span class="team-doctolib-kurz">Termin über Doctolib</span></a>
       <a class="team-kontakt" href="#kontakt">Kontakt &amp; Sprechzeiten</a>
     </div>
   </div>
@@ -8973,22 +9056,22 @@ img {
 })();
 </script>
 <script>
-// Bilderschutz
+// Bilderschutz: Rechtsklick und Ziehen auf Fotos sperren
 (function(){
-  function schutz(){
-    document.addEventListener('contextmenu',function(e){
-      if(e.target.tagName==='IMG'){e.preventDefault();return false;}
-    });
-    document.addEventListener('dragstart',function(e){
-      if(e.target.tagName==='IMG'){e.preventDefault();return false;}
-    });
-    document.querySelectorAll('img').forEach(function(img){
-      img.setAttribute('draggable','false');
-      img.style.webkitUserDrag='none';
-      img.style.webkitTouchCallout='none';
-    });
+  function istFoto(el){
+    if(!el) return false;
+    if(el.closest && el.closest('img, picture, video, figure')) return true;
+    // img hat oft pointer-events:none, Ziel ist dann der Rahmen drumherum
+    var n = el;
+    for(var i=0;i<3 && n;i++){
+      if(n.querySelector && (n.querySelector(':scope > img, :scope > picture, :scope > video'))) return true;
+      n = n.parentElement;
+    }
+    return false;
   }
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',schutz);}else{schutz();}
+  document.addEventListener('contextmenu', function(e){ if(istFoto(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ if(istFoto(e.target)) e.preventDefault(); }, true);
+  document.querySelectorAll('img').forEach(function(img){ img.setAttribute('draggable','false'); });
 })();
 </script>
 <script>
@@ -9016,9 +9099,5 @@ img {
 
 
 <script src="barrierefreiheit.js?v=5" defer></script>
-<script>
-// Bilder: Rechtsklick und Ziehen sperren
-document.addEventListener('contextmenu', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
-document.addEventListener('dragstart', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
-</script>
+
 </body>

@@ -821,8 +821,8 @@ footer {
   }
 }
 
-/* Bilder nicht per Ziehen oder langem Druecken speichern */
-img {
+/* Bilder nicht per Rechtsklick oder langem Druecken speichern */
+img, picture {
   -webkit-user-drag: none;
   -webkit-user-select: none;
   user-select: none;
@@ -1038,29 +1038,25 @@ img {
 </footer>
 
 <script>
-// Bilderschutz
+// Bilderschutz: Rechtsklick und Ziehen auf Fotos sperren
 (function(){
-  function schutz(){
-    document.addEventListener('contextmenu',function(e){
-      if(e.target.tagName==='IMG'){e.preventDefault();return false;}
-    });
-    document.addEventListener('dragstart',function(e){
-      if(e.target.tagName==='IMG'){e.preventDefault();return false;}
-    });
-    document.querySelectorAll('img').forEach(function(img){
-      img.setAttribute('draggable','false');
-      img.style.webkitUserDrag='none';
-      img.style.webkitTouchCallout='none';
-    });
+  function istFoto(el){
+    if(!el) return false;
+    if(el.closest && el.closest('img, picture, video, figure')) return true;
+    // img hat oft pointer-events:none, Ziel ist dann der Rahmen drumherum
+    var n = el;
+    for(var i=0;i<3 && n;i++){
+      if(n.querySelector && (n.querySelector(':scope > img, :scope > picture, :scope > video'))) return true;
+      n = n.parentElement;
+    }
+    return false;
   }
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',schutz);}else{schutz();}
+  document.addEventListener('contextmenu', function(e){ if(istFoto(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ if(istFoto(e.target)) e.preventDefault(); }, true);
+  document.querySelectorAll('img').forEach(function(img){ img.setAttribute('draggable','false'); });
 })();
 </script>
 <script src="barrierefreiheit.js?v=5" defer></script>
-<script>
-// Bilder: Rechtsklick und Ziehen sperren
-document.addEventListener('contextmenu', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
-document.addEventListener('dragstart', function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
-</script>
+
 </body>
 </html>
