@@ -7548,9 +7548,19 @@ img, picture {
 }
 
 /* Ärztinnen: fachliche Stationen und Mail-Button */
+/* Werdegang zum Aufklappen, damit der Text am Handy kurz bleibt */
+.aerztin-werdegang {
+  margin-top: 6px;
+}
+.aerztin-werdegang summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e6aa0;
+}
 .aerztin-stationen {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   padding: 0;
   font-size: 14px;
   line-height: 1.45;
@@ -7969,7 +7979,18 @@ body.fax-offen {
         <div class="aerztin-text">
           <p class="aerztin-rolle">Praxisinhaberin</p>
           <h3 class="aerztin-name">Dr. med. Susanne Gandenberger-Bachem</h3>
-          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin. Mutter von drei Söhnen — in den Bergen, auf dem Rad oder am Wasser.</p>
+          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin</p>
+          <details class="aerztin-werdegang">
+            <summary>Werdegang</summary>
+            <ul class="aerztin-stationen">
+              <li>Medizinstudium an der Ludwigs Maximilians Universität München</li>
+              <li>Innere Medizin und Geburtshilfe an der Universität Portland, USA</li>
+              <li>Facharztausbildung in Kinder- und Jugendmedizin an der Hauner'schen Kinderklinik der Universität München</li>
+              <li>Weiterbildung Umweltmedizin</li>
+              <li>Praxistätigkeit als Fachärztin für Kinder- und Jugendmedizin</li>
+            </ul>
+          </details>
+          <a href="mailto:dr.gandenberger@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
 
@@ -7983,7 +8004,18 @@ body.fax-offen {
         <div class="aerztin-text">
           <p class="aerztin-rolle">Praxisinhaberin</p>
           <h3 class="aerztin-name">Dr. med. Heike Boerschmann</h3>
-          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin. Mutter von zwei Kindern — hat ihr praktisches Jahr in Delhi absolviert.</p>
+          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin</p>
+          <details class="aerztin-werdegang">
+            <summary>Werdegang</summary>
+            <ul class="aerztin-stationen">
+              <li>Medizinstudium an der Ludwigs Maximilians Universität München und Technischen Universität München</li>
+              <li>Praktisches Jahr in Indien</li>
+              <li>Approbation als Ärztin und Promotion Dr. med.</li>
+              <li>Facharztausbildung an der Kinderklinik München-Schwabing</li>
+              <li>Praxistätigkeit als Fachärztin für Kinder- und Jugendmedizin</li>
+            </ul>
+          </details>
+          <a href="mailto:dr.boerschmann@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
 
@@ -7995,14 +8027,15 @@ body.fax-offen {
           </picture>
         </div>
         <div class="aerztin-text">
-          <p class="aerztin-rolle">Angestellte Ärztin</p>
+          <p class="aerztin-rolle">Angestellte Fachärztin für Kinder- und Jugendmedizin</p>
           <h3 class="aerztin-name">Dr. med. Jennifer Bichler</h3>
-          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin. Hört zu, erklärt verständlich — für die Kleinen und die Größeren.</p>
+          <p class="aerztin-satz">Hört zu, erklärt verständlich — für die Kleinen und die Größeren.</p>
+          <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
 
       <div class="praxisteam">
-        <p class="praxisteam-kopf">Medizinische Fachangestellte</p>
+        <p class="praxisteam-kopf">Mitarbeiterinnen</p>
         <div class="praxisteam-reihe">
           <div class="praxisteam-karte">
             <div class="praxisteam-foto"><img src="bilder/mfa-heidrun.webp" alt="Heidi M." loading="lazy"></div>
