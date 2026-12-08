@@ -7045,7 +7045,7 @@ img, picture {
     display: flex !important;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (min-height: 501px) {
   .hero-tab-btns.gb-tabs-visible {
     display: flex !important;
     flex-direction: column;
@@ -7122,9 +7122,9 @@ img, picture {
 .team-rolle {
   color: #b64a28;
 }
-.btn-primaer,
-.hero-start .btn-primaer,
-.hero-start .hero-btns .btn-primaer,
+.btn-primaer:not(.doctolib-knopf-hero),
+.hero-start .btn-primaer:not(.doctolib-knopf-hero),
+.hero-start .hero-btns .btn-primaer:not(.doctolib-knopf-hero),
 .ph-termin.btn-primaer,
 .nav-cta,
 .dock-termin {
@@ -7132,9 +7132,9 @@ img, picture {
   color: #fff !important;
   box-shadow: 0 12px 30px rgba(182, 74, 40, 0.16);
 }
-.btn-primaer:hover,
-.hero-start .btn-primaer:hover,
-.hero-start .hero-btns .btn-primaer:hover,
+.btn-primaer:hover:not(.doctolib-knopf-hero),
+.hero-start .btn-primaer:hover:not(.doctolib-knopf-hero),
+.hero-start .hero-btns .btn-primaer:hover:not(.doctolib-knopf-hero),
 .ph-termin.btn-primaer:hover,
 .nav-cta:hover,
 .dock-termin:hover {
@@ -7311,14 +7311,14 @@ a.map-btn {
   }
 }
 
-/* Video-Reiter beim Handy im Querformat (unter 768px), wie bei Tablet und Desktop */
-@media (max-width: 767px) and (orientation: landscape) {
+/* Video-Reiter beim Handy im Querformat, wie bei Tablet und Desktop; weiter oben, damit der runde Termin-Knopf unten frei bleibt */
+@media (orientation: landscape) and (max-height: 500px) {
   .hero-tab-btns.gb-tabs-visible {
     display: flex;
     flex-direction: column;
     position: fixed;
     right: 0;
-    top: 290px;
+    top: 146px;
     z-index: 999;
   }
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn {
@@ -7346,12 +7346,6 @@ a.map-btn {
     font-size: 12px;
     font-weight: 700;
     line-height: 1;
-  }
-}
-@media (max-width: 600px) and (orientation: landscape) {
-  .hero-tab-btns.gb-tabs-visible {
-    top: 258px;
-    bottom: auto;
   }
 }
 
@@ -7439,18 +7433,26 @@ img, picture {
   color: #fff;
 }
 
-/* Doctolib-Button am Handy über der Leiste unten, Auswahl der Leiste liegt darüber */
-@media (max-width: 600px) {
-  .doctolib-leiste {
-    bottom: 76px;
-    z-index: 800;
-  }
+/* Video-Reiter blendet beim Erscheinen weich ein */
+@keyframes reiter-einblenden {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.hero-tab-btns.gb-tabs-visible {
+  animation: reiter-einblenden 0.3s ease;
 }
 
-/* Sehr kleines Handy hoch: Link "Videosprechstunde" bleibt links vom Doctolib-Button am Rand */
-@media (max-width: 340px) and (orientation: portrait) {
-  .hero-start .hero-btns .btn-sekundaer {
-    padding-right: 62px;
+/* Doctolib-Button am Rand: Handy hoch gar nicht (die untere Leiste hat ihn), sonst erst nach dem Startbereich */
+@media (max-width: 767px) and (orientation: portrait) {
+  .doctolib-leiste {
+    display: none;
+  }
+}
+/* Handy quer: oben am Rand, darunter der Video-Reiter, unten bleiben die runden Knöpfe frei */
+@media (orientation: landscape) and (max-height: 500px) {
+  .doctolib-leiste {
+    top: 66px;
+    bottom: auto;
   }
 }
 
@@ -7609,42 +7611,30 @@ body.fax-offen {
   }
 }
 
-/* Original-Doctolib-Button im Startbereich, gleiche Vorlage wie rechts am Rand */
+/* Doctolib-Button im Startbereich: Größe und Form wie der frühere braune Button, Farbe und Logo von Doctolib */
 .doctolib-knopf-hero {
-  align-self: flex-start;
-  width: max-content;
-  display: inline-block;
-  text-align: center;
-  background: #00264c;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  border-radius: 4px;
-  padding: 5px;
-  opacity: 0.8;
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
-  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
 }
 .doctolib-knopf-hero img {
-  display: inline-block;
+  display: block;
   height: 18px;
   width: auto;
-  margin: 3px 0;
-  vertical-align: middle;
+  flex-shrink: 0;
 }
-.doctolib-knopf-hero a {
-  display: block;
-  color: #00264c;
-  text-decoration: none;
-  padding: 6px;
-  margin-top: 5px;
-  background: #fff;
-  border-radius: 4px;
-  font-weight: 700;
+.hero-start .hero-btns .doctolib-knopf-hero {
+  background: #107aca;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(16, 122, 202, 0.22);
+}
+.hero-start .hero-btns .doctolib-knopf-hero:hover {
+  background: #0c63a6;
 }
 
-/* Untere Leiste am Handy: rechts der Original-Doctolib-Button statt des braunen Termin-Felds (nur Hochformat) */
+/* Untere Leiste am Handy (nur Hochformat): rechte Hälfte ist ein Doctolib-Feld in voller Höhe */
 .dock-termin-huelle {
   position: relative;
 }
@@ -7665,44 +7655,31 @@ body.fax-offen {
   .dock-termin-bisher {
     display: none;
   }
-  /* helle Fläche über dem braunen Feld, ohne die bestehende Regel zu ändern */
+  /* Doctolib-Blau über dem braunen Feld, ohne die bestehende Regel zu ändern */
   .dock-termin-huelle::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: #fff8f7;
+    background: #107aca;
   }
   .doctolib-knopf-dock {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    background: #00264c;
-    border-radius: 4px;
-    padding: 3px 4px;
+    justify-content: center;
+    gap: 9px;
+    color: #fff;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.2;
-    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .doctolib-knopf-dock img {
     display: block;
-    height: 13px;
+    height: 17px;
     width: auto;
-    margin: 2px 0;
-  }
-  .doctolib-knopf-dock a {
-    display: block;
-    align-self: stretch;
-    text-align: center;
-    color: #00264c;
-    background: #fff;
-    border-radius: 3px;
-    padding: 3px 8px;
-    margin-top: 3px;
-    text-decoration: none;
-    font-weight: 700;
   }
 }
 </style>
@@ -7814,10 +7791,10 @@ body.fax-offen {
       </h1>
       <p class="hero-sub">Erste Untersuchung, Impfen, Jugendcheck — und Zeit für Ihre Fragen.</p>
       <div class="hero-btns">
-        <span class="doctolib-knopf-hero">
-          <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
-          <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
-        </span>
+        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" class="btn-primaer doctolib-knopf-hero" aria-label="Termin online über Doctolib buchen">
+          <img src="bilder/doctolib-logo.png" alt="Doctolib" width="139" height="36">
+          <span>Termin online buchen</span>
+        </a>
         <a href="videosprechstunde.html" class="btn-sekundaer">Videosprechstunde nach Vereinbarung</a>
       </div>
     </div>
@@ -8537,10 +8514,10 @@ body.fax-offen {
       Online-Termin · Doctolib
     </a>
       <!-- Original-Doctolib-Button, gleiche Vorlage wie rechts am Rand und im Startbereich -->
-      <span class="doctolib-knopf-dock">
-        <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
-        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
-      </span>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" class="doctolib-knopf-dock" aria-label="Termin online über Doctolib buchen">
+        <img src="bilder/doctolib-logo.png" alt="Doctolib" width="139" height="36">
+        <span>Termin</span>
+      </a>
     </div>
     <div class="dock-termin-popover" id="dockTerminPopover">
       <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="dock-pop-row dock-pop-termin" onclick="event.preventDefault();closeDockPopover();openTerminModalGB()">
@@ -8711,16 +8688,34 @@ body.fax-offen {
   status();
 })();
 
-// Video-Reiter rechts ab 768px und im Querformat immer zeigen, unter dem Doctolib-Button
+// Seitliche Buttons (Doctolib und Video): im Startbereich versteckt, erst nach dem Scrollen sichtbar
 (function(){
+  var hero = document.querySelector('.hero.hero-start');
+  var reiter = document.querySelector('.hero-tab-btns');
+  // Video-Reiter gibt es ab 768px und im Querformat, Handy hoch zeigt ihn nicht
   var mq = window.matchMedia('(min-width:768px), (orientation:landscape)');
-  var btns = document.querySelector('.hero-tab-btns');
-  if(!btns) return;
-  function pruef(){
-    btns.classList.toggle('gb-tabs-visible', mq.matches);
+  var imHero = true;
+  function setzen(){
+    // die Doctolib-Leiste steht erst am Seitenende im Code, deshalb erst hier suchen
+    var leiste = document.querySelector('.doctolib-leiste');
+    if(leiste) leiste.classList.toggle('leiste-versteckt', imHero);
+    if(reiter) reiter.classList.toggle('gb-tabs-visible', mq.matches && !imHero);
   }
-  mq.addEventListener('change', pruef);
-  pruef();
+  function heroPruefen(){
+    imHero = hero ? hero.getBoundingClientRect().bottom > 0 : false;
+    setzen();
+  }
+  if(hero && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(eintraege){
+      imHero = eintraege[0].isIntersecting;
+      setzen();
+    }).observe(hero);
+  } else {
+    window.addEventListener('scroll', heroPruefen, {passive:true});
+    heroPruefen();
+  }
+  mq.addEventListener('change', setzen);
+  setzen();
 })();
 </script>
 
@@ -9400,10 +9395,10 @@ body.fax-offen {
 })();
 </script>
 
-<script src="barrierefreiheit.js?v=7" defer></script>
+<script src="barrierefreiheit.js?v=11" defer></script>
 
 <!-- Doctolib-Button, läuft am rechten Rand mit (Vorlage von Doctolib) -->
-<nav class="doctolib-leiste" aria-label="Doctolib Schnellzugriff">
+<nav class="doctolib-leiste leiste-versteckt" aria-label="Doctolib Schnellzugriff">
   <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
   <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
 </nav>

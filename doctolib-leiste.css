@@ -16,6 +16,14 @@
   z-index: 999;
   opacity: 0.8;
   box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s, transform 0.3s;
+}
+/* Startseite: im Startbereich versteckt, erst nach dem Scrollen eingeblendet */
+.doctolib-leiste.leiste-versteckt {
+  opacity: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+  visibility: hidden;
 }
 .doctolib-leiste img {
   display: inline-block;

@@ -74,7 +74,7 @@
   + '.pxa-foot{padding:10px 18px;background:#F7F1E8;border-top:1px solid #E6DACA;font-size:11px;color:#576A75;text-align:center}'
   + '.pxa-reveal{position:fixed;bottom:20px;left:20px;background:#1E6AA0;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;z-index:99997;display:none;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.22)}'
   + '.pxa-reveal.pxa-zeigen{display:inline-flex}'
-  + '@media(max-width:480px){.pxa-panel{left:12px;bottom:70px;width:calc(100vw - 24px)}.pxa-btn{left:12px;width:44px;height:44px}.pxa-btn svg{width:21px;height:21px}.pxa-reveal{left:12px;padding:8px 14px;font-size:12px}}'
+  + '@media(max-width:480px){.pxa-panel{left:12px;bottom:70px;width:calc(100vw - 24px)}.pxa-btn{left:12px;width:40px;height:40px}.pxa-btn svg{width:20px;height:20px}.pxa-reveal{left:12px;padding:8px 14px;font-size:12px}}'
   // Handy: Button über die untere Leiste
   + '@media(max-width:767px) and (min-height:431px){.pxa-btn,.pxa-reveal{bottom:calc(68px + env(safe-area-inset-bottom,0px))}.pxa-panel{bottom:calc(124px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 140px - env(safe-area-inset-bottom,0px))}}'
   // Handy quer: Panel volle Höhe
@@ -96,18 +96,24 @@
   + '.pxa-maske-teil{position:fixed;left:0;right:0;background:rgba(10,14,17,.82);z-index:99990;pointer-events:none}'
   + '.pxa-maske-band{position:fixed;left:0;right:0;height:140px;z-index:99991;pointer-events:none;border-top:2px solid #D97352;border-bottom:2px solid #D97352}';
 
-  // Barrierefreiheits-Knopf bei Handy und Tablet in die Kopfzeile, damit er keinen Seiteninhalt verdeckt
-  css += '@media(max-width:1366px){'
-    + '.pxa-btn{top:8px;bottom:auto;left:216px;width:34px;height:34px}'
-    + '.pxa-btn svg{width:18px;height:18px}'
-    + '.pxa-reveal{top:8px;bottom:auto;left:216px}'
-    + '.pxa-panel{top:78px;bottom:auto;left:12px;max-height:calc(100dvh - 90px)}'
-    + '}'
-    // Tablet quer: rechts in der Kopfzeile neben den Menüpunkten
-    + '@media(min-width:961px) and (max-width:1366px) and (orientation:landscape){'
-    + '.pxa-btn{left:auto;right:8px;top:13px}'
-    + '.pxa-reveal{left:auto;right:8px}'
-    + '.pxa-panel{left:auto;right:12px;top:66px}'
+  // Tablet: etwas kleiner und näher am Rand, damit er möglichst wenig Text verdeckt
+  css += '@media(min-width:768px) and (max-width:1366px){'
+    + '.pxa-btn{left:4px;bottom:12px;width:38px;height:38px}'
+    + '.pxa-btn svg{width:19px;height:19px}'
+    + '.pxa-reveal{left:4px;bottom:12px}'
+    + '.pxa-panel{left:4px;bottom:60px}'
+    + '}';
+  // Handy quer: unten neben dem runden Anruf-Knopf
+  css += '@media(max-width:960px) and (orientation:landscape) and (max-height:500px){'
+    + '.pxa-btn,.pxa-reveal{left:64px;bottom:10px}'
+    + '.pxa-btn{width:44px;height:44px}'
+    + '.pxa-panel{left:10px;bottom:64px;max-height:calc(100vh - 74px)}'
+    + '}';
+  // sehr niedrige Handys quer: Knopf kleiner, damit er den Startbutton nicht berührt
+  css += '@media(orientation:landscape) and (max-height:340px){'
+    + '.pxa-btn,.pxa-reveal{bottom:4px}'
+    + '.pxa-btn{width:34px;height:34px}'
+    + '.pxa-btn svg{width:17px;height:17px}'
     + '}';
 
   var styleEl = document.createElement('style');
