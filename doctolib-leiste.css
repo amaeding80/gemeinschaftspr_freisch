@@ -1,0 +1,63 @@
+/* Doctolib-Button am rechten Rand, läuft beim Scrollen mit (Vorlage von Doctolib) */
+.doctolib-leiste {
+  position: fixed;
+  top: 200px;
+  right: 0;
+  display: block;
+  text-align: center;
+  background: #00264c;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  width: auto;
+  border-radius: 4px 0 0 4px;
+  padding: 5px;
+  z-index: 999;
+  opacity: 0.8;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+.doctolib-leiste img {
+  display: inline-block;
+  height: 18px;
+  width: auto;
+  margin: 3px 0;
+  vertical-align: middle;
+}
+.doctolib-leiste a {
+  display: block;
+  color: #00264c;
+  text-decoration: none;
+  padding: 6px;
+  margin-top: 5px;
+  background: #fff;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.doctolib-leiste a:hover,
+.doctolib-leiste a:focus {
+  opacity: 0.9;
+  outline: 2px solid #f5f5f5;
+  outline-offset: 2px;
+}
+/* Handy: unten rechts */
+@media (max-width: 600px) {
+  .doctolib-leiste {
+    top: auto;
+    bottom: 10px;
+    padding: 4px;
+  }
+  .doctolib-leiste img {
+    height: 14px;
+  }
+  .doctolib-leiste a {
+    padding: 4px 6px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doctolib-leiste a {
+    transition: none;
+  }
+}

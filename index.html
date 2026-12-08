@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Familienpraxis Kinder- und Jugendmedizin · München Bogenhausen</title>
+<title>Die Familienpraxis - Bogenhausen · Gemeinschaftspraxis für Kinder- und Jugendmedizin · München</title>
 <meta name="description" content="Kinder- und Jugendmedizin in München Bogenhausen. Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2 — persönlich, mit Zeit und Erfahrung seit 1998. Freischützstraße 9, 81927 München.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Familienpraxis Kinder- und Jugendmedizin · München Bogenhausen">
+<meta property="og:title" content="Die Familienpraxis - Bogenhausen · Gemeinschaftspraxis für Kinder- und Jugendmedizin · München">
 <meta property="og:description" content="Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2 — persönlich, mit Zeit und Erfahrung seit 1998. Freischützstraße 9, 81927 München.">
 <meta property="og:image" content="hero.webp">
 <meta property="og:locale" content="de_DE">
@@ -15,6 +15,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="doctolib-leiste.css">
 <link rel="preload" as="image" href="bilder/hero.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6690,7 +6691,7 @@ img, picture {
     line-height: 0 !important;
   }
   .footer-praxis-name::before {
-    content: "Gemeinschaftspraxis für Kinder- und Jugendmedizin\A Boerschmann, Gandenberger-Bachem";
+    content: "Die Familienpraxis - Bogenhausen\AGemeinschaftspraxis für Kinder- und Jugendmedizin\ADr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem";
     white-space: pre-line;
     display: block;
     font-weight: 600 !important;
@@ -7449,7 +7450,7 @@ a.map-btn {
   max-width: 104px;
 }
 .praxisteam-rolle {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.3;
   white-space: nowrap;
   color: #576a75;
@@ -7466,7 +7467,7 @@ a.map-btn {
     font-size: 15px;
   }
   .praxisteam-rolle {
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 /* rechts Platz fuer die Termin-Reiter lassen */
@@ -7524,6 +7525,49 @@ img, picture {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* Ärztinnen: fachliche Stationen und Mail-Button */
+.aerztin-stationen {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #576a75;
+}
+.aerztin-stationen li {
+  position: relative;
+  padding-left: 12px;
+  margin-bottom: 3px;
+}
+.aerztin-stationen li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+}
+.aerztin-mail {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border: 1px solid #1e6aa0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e6aa0;
+  text-decoration: none;
+}
+.aerztin-mail:hover {
+  background: #1e6aa0;
+  color: #fff;
+}
+
+/* Doctolib-Button am Handy über der Leiste unten, Auswahl der Leiste liegt darüber */
+@media (max-width: 600px) {
+  .doctolib-leiste {
+    bottom: 76px;
+    z-index: 800;
+  }
 }
 
 /* Fisch vorerst ausgeblendet (Wunsch Praxis, Dez. 2026) – Code bleibt, zum Zurückholen diese Regel löschen */
@@ -7685,8 +7729,8 @@ body.fax-offen {
 {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
-  "name": "Familienpraxis Kinder- und Jugendmedizin Boerschmann, Gandenberger-Bachem",
-  "alternateName": "Familienpraxis Boerschmann, Gandenberger-Bachem",
+  "name": "Die Familienpraxis - Bogenhausen",
+  "alternateName": "Gemeinschaftspraxis für Kinder- und Jugendmedizin Dr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem",
   "url": "https://www.die-familienpraxis.de/",
   "logo": "https://www.die-familienpraxis.de/hero.webp",
   "image": "https://www.die-familienpraxis.de/hero.webp",
@@ -7707,8 +7751,8 @@ body.fax-offen {
   },
   "telephone": "+49-89-954658",
   "openingHoursSpecification": [
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"12:00"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday"],"opens":"14:00","closes":"17:00"}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"12:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday"],"opens":"15:00","closes":"18:00"}
   ],
   "priceRange": "Kassenärztlich & Privatärztlich",
   "currenciesAccepted": "EUR",
@@ -7731,9 +7775,8 @@ body.fax-offen {
 <nav class="haupt-nav" aria-label="Hauptnavigation">
   <div class="nav-inner">
     <picture style="display:flex;align-items:center;flex-shrink:0;margin-left:-120px">
-        <source srcset="bilder/maennlein-weibein-transparent.webp" type="image/webp">
-        <img src="bilder/maennlein-weibein-transparent.png" alt="" loading="eager" style="height:80px;width:auto;margin-right:10px">
-      </picture><a href="#" class="nav-logo">Familienpraxis<br><span style="font-size:13px;font-weight:400;letter-spacing:0;color:#576a75">Kinder- und Jugendmedizin</span></a>
+        <img src="bilder/schaukel.gif" alt="" loading="eager" style="height:62px;width:auto;margin-right:10px">
+      </picture><a href="#" class="nav-logo">Die Familienpraxis - Bogenhausen<br><span style="font-size:13px;font-weight:400;letter-spacing:0;color:#576a75">Kinder- und Jugendmedizin</span></a>
     <ul class="nav-links">
       <li><a href="#team">Team</a></li>
       <li><a href="#leistungen">Leistungen</a></li>
@@ -7745,7 +7788,7 @@ body.fax-offen {
     <a href="#online-schalter" class="nav-tablet-fax" data-sfx-trigger>Fax direkt online senden</a>
     <div class="nav-cta-gruppe">
       <a href="videosprechstunde.html" class="nav-cta-vid" style="font-size:13px;font-weight:400;color:#576a75;text-decoration:none;padding:8px 6px;white-space:nowrap">Video nach Vereinbarung</a>
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="nav-cta" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="nav-cta">Online-Termin über Doctolib</a>
     </div>
     <button class="burger" id="burger-btn" aria-expanded="false" aria-label="Menü öffnen" aria-controls="mob-nav">
       <span></span><span></span><span></span>
@@ -7761,7 +7804,7 @@ body.fax-offen {
   <a href="#online-schalter">Online Eltern-Schalter</a>
   <a href="#online-schalter" data-sfx-trigger>Fax direkt online senden</a>
   <a href="infothek.html">Für Eltern</a>
-  <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="mob-cta" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+  <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="mob-cta">Online-Termin über Doctolib</a>
 </div>
 
 <main>
@@ -7773,7 +7816,7 @@ body.fax-offen {
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-eyebrow-group">
-        <span class="hero-tag">Familienpraxis · Bogenhausen</span>
+        <span class="hero-tag">Die Familienpraxis - Bogenhausen</span>
         <span class="fisch-mob-badge" aria-hidden="true">
           <picture>
             <source srcset="bilder/fisch-mobile.webp" type="image/webp">
@@ -7781,7 +7824,7 @@ body.fax-offen {
           </picture>
         </span>
         <span class="logo-mob-badge" aria-hidden="true">
-          <img src="bilder/maennlein-weibein-freigestellt.png" alt="" loading="eager" draggable="false">
+          <img src="bilder/schaukel.gif" alt="" loading="eager" draggable="false">
         </span>
       </div>
       <h1 class="hero-h1">
@@ -7790,7 +7833,7 @@ body.fax-offen {
       </h1>
       <p class="hero-sub">Erste Untersuchung, Impfen, Jugendcheck — und Zeit für Ihre Fragen.</p>
       <div class="hero-btns">
-        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer">Online-Termin über Doctolib</a>
         <a href="videosprechstunde.html" class="btn-sekundaer">Videosprechstunde nach Vereinbarung</a>
       </div>
     </div>
@@ -7811,18 +7854,12 @@ body.fax-offen {
       </div>
       <div class="hero-quer-col">
         <img src="bilder/schaukel.gif" alt="" aria-hidden="true" class="hero-quer-schaukel">
-        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer">Online-Termin über Doctolib</a>
         <a href="videosprechstunde.html" class="btn-sekundaer-quer">Videosprechstunde nach Vereinbarung</a>
       </div>
     </div>
   </div>
   <div class="hero-tab-btns" aria-label="Schnellzugriff">
-    <a href="#" class="hero-tab-btn hero-tab-btn-termin" onclick="event.preventDefault();openTerminModalGB()" aria-label="Online-Termin über Doctolib" title="Online-Termin über Doctolib">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Online-Termin über Doctolib
-      <span class="hero-tab-kurz tab-kurz-schmal" aria-hidden="true">Termin<br>Doctolib</span>
-      <span class="hero-tab-kurz tab-kurz-breit" aria-hidden="true">Online-Termin<br>über Doctolib</span>
-    </a>
     <a href="videosprechstunde.html" class="hero-tab-btn hero-tab-btn-video" aria-label="Videosprechstunde nach Vereinbarung" title="Videosprechstunde nach Vereinbarung">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
       Videosprechstunde
@@ -7907,7 +7944,15 @@ body.fax-offen {
         <div class="aerztin-text">
           <p class="aerztin-rolle">Praxisinhaberin</p>
           <h3 class="aerztin-name">Dr. med. Susanne Gandenberger-Bachem</h3>
-          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin. Mutter von drei Söhnen — in den Bergen, auf dem Rad oder am Wasser.</p>
+          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin</p>
+          <ul class="aerztin-stationen">
+            <li>Medizinstudium an der Ludwigs Maximilians Universität München</li>
+            <li>Innere Medizin und Geburtshilfe an der Universität Portland, USA</li>
+            <li>Facharztausbildung in Kinder- und Jugendmedizin an der Hauner'schen Kinderklinik der Universität München</li>
+            <li>Weiterbildung Umweltmedizin</li>
+            <li>Praxistätigkeit als Fachärztin für Kinder- und Jugendmedizin</li>
+          </ul>
+          <a href="mailto:dr.gandenberger@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
 
@@ -7921,7 +7966,15 @@ body.fax-offen {
         <div class="aerztin-text">
           <p class="aerztin-rolle">Praxisinhaberin</p>
           <h3 class="aerztin-name">Dr. med. Heike Boerschmann</h3>
-          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin. Mutter von zwei Kindern — hat ihr praktisches Jahr in Delhi absolviert.</p>
+          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin</p>
+          <ul class="aerztin-stationen">
+            <li>Medizinstudium an der Ludwigs Maximilians Universität München und Technischen Universität München</li>
+            <li>Praktisches Jahr in Indien</li>
+            <li>Approbation als Ärztin und Promotion Dr. med.</li>
+            <li>Facharztausbildung an der Kinderklinik München-Schwabing</li>
+            <li>Praxistätigkeit als Fachärztin für Kinder- und Jugendmedizin</li>
+          </ul>
+          <a href="mailto:dr.boerschmann@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
 
@@ -7933,30 +7986,35 @@ body.fax-offen {
           </picture>
         </div>
         <div class="aerztin-text">
-          <p class="aerztin-rolle">Angestellte Ärztin</p>
+          <p class="aerztin-rolle">Angestellte Fachärztin für Kinder- und Jugendmedizin</p>
           <h3 class="aerztin-name">Dr. med. Jennifer Bichler</h3>
-          <p class="aerztin-satz">Fachärztin für Kinder- und Jugendmedizin. Hört zu, erklärt verständlich — für die Kleinen und die Größeren.</p>
+          <p class="aerztin-satz">Hört zu, erklärt verständlich — für die Kleinen und die Größeren.</p>
+          <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
 
       <div class="praxisteam">
-        <p class="praxisteam-kopf">Medizinische Fachangestellte</p>
+        <p class="praxisteam-kopf">Mitarbeiterinnen</p>
         <div class="praxisteam-reihe">
           <div class="praxisteam-karte">
             <div class="praxisteam-foto"><img src="bilder/mfa-heidrun.webp" alt="Heidi M." loading="lazy"></div>
             <p class="praxisteam-name">Heidi M.</p>
+            <p class="praxisteam-rolle">Medizinische<br>Fachangestellte</p>
           </div>
           <div class="praxisteam-karte">
             <div class="praxisteam-foto"><img src="bilder/mfa-steffi.webp" alt="Steffi W." loading="lazy"></div>
             <p class="praxisteam-name">Steffi W.</p>
+            <p class="praxisteam-rolle">Medizinische<br>Fachangestellte</p>
           </div>
           <div class="praxisteam-karte">
             <div class="praxisteam-foto"><img src="bilder/mfa-simge.webp" alt="Simge K." loading="lazy"></div>
             <p class="praxisteam-name">Simge K.</p>
+            <p class="praxisteam-rolle">Medizinische<br>Fachangestellte</p>
           </div>
           <div class="praxisteam-karte">
             <div class="praxisteam-foto"><img src="bilder/mfa-azra.webp" alt="Azra K." loading="lazy"></div>
             <p class="praxisteam-name">Azra K.</p>
+            <p class="praxisteam-rolle">Medizinische<br>Fachangestellte</p>
           </div>
           <div class="praxisteam-karte">
             <div class="praxisteam-foto"><img src="bilder/mfa-nefize.webp" alt="Nefize A." loading="lazy"></div>
@@ -7968,7 +8026,6 @@ body.fax-offen {
     </div>
 
     <div class="team-aktion">
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer" onclick="event.preventDefault();openTerminModalGB()"><span class="team-doctolib-lang">Gleich Termin finden über Doctolib</span><span class="team-doctolib-kurz">Termin über Doctolib</span></a>
       <a class="team-kontakt" href="#kontakt">Kontakt &amp; Sprechzeiten</a>
     </div>
   </div>
@@ -8153,7 +8210,6 @@ body.fax-offen {
               <span class="ph-tag">Hörtest (Tympanometrie)</span>
               <span class="ph-tag">Entwicklungsbeurteilung</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
           </div></div>
         </div>
       </div>
@@ -8177,7 +8233,6 @@ body.fax-offen {
               <span class="ph-tag">Ultraschall (Bauchraum, Nieren, Harnblase)</span>
               <span class="ph-tag">Hör- &amp; Sehtests</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
             <a class="ph-ext-link" href="http://www.kinderaerzte-im-netz.de/mediathek/vorsorge-und-impferinnerung/" target="_blank" rel="noopener noreferrer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               Kostenloser Erinnerungsservice für Vorsorge- &amp; Impftermine
@@ -8204,7 +8259,6 @@ body.fax-offen {
               <span class="ph-tag">Ultraschall (Schilddrüse, Bauchraum)</span>
               <span class="ph-tag">Impfungen nach aktuellen STIKO-Empfehlungen</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
           </div></div>
         </div>
       </div>
@@ -8229,7 +8283,6 @@ body.fax-offen {
               <span class="ph-tag">OP- &amp; Narkosevorbereitung, Bescheinigungen</span>
               <span class="ph-tag">Laboruntersuchungen &amp; Wundversorgung</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
           </div></div>
         </div>
       </div>
@@ -8252,7 +8305,6 @@ body.fax-offen {
               <span class="ph-tag">Reiseberatung &amp; Reiseimpfungen</span>
               <span class="ph-tag">Hausbesuche nach medizinischer Notwendigkeit</span>
             </div>
-            <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer ph-termin" onclick="event.preventDefault();openTerminModalGB()">Gleich Termin finden über Doctolib</a>
             <a class="ph-ext-link" href="https://www.paedexpert.de" target="_blank" rel="noopener noreferrer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               PädExpert — telemedizinischer Fachärzte-Expertenrat
@@ -8288,9 +8340,9 @@ body.fax-offen {
   <div class="kontakt-cta" aria-label="Terminoptionen">
     <div class="kcta-box kcta-online">
       <span class="kcta-pill">Planbare Termine</span>
-      <h3 class="kcta-h">Routine-Termin online buchen</h3>
+      <h3 class="kcta-h">Termin online buchen</h3>
       <p class="kcta-txt">Vorsorge, Impfung oder geplanter Besuch — bequem über Doctolib buchbar, rund um die Uhr.</p>
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="kcta-btn" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib →</a>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="kcta-btn">Online-Termin über Doctolib →</a>
       <div class="kcta-ablauf">
         <p class="kcta-ablauf-h">So einfach geht's</p>
         <ol>
@@ -8306,7 +8358,6 @@ body.fax-offen {
       <h3 class="kcta-h">Bitte rufen Sie uns direkt an</h3>
       <p class="kcta-txt">Bitte rufen Sie uns bei akuten Beschwerden direkt an. Sollten Sie uns telefonisch nicht erreichen, können Sie uns zusätzlich eine E-Mail an <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="kcta-mail">termine-kinderpraxis@<wbr>die-familienpraxis.de</a> schreiben. E-Mails können wir häufig schneller beantworten.</p>
       <a href="tel:+498993948730" class="kcta-btn">089 – 93 94 87 3</a>
-      <p class="kcta-tel-hinweis">Die Telefonnummer ist für akute Fälle gedacht. Für alles andere vereinbaren Sie bitte einen Rückruf zu unseren Telefonsprechstundenzeiten.</p>
       <!-- Bereitschaftsdienst auch hier, nicht nur bei den Schließzeiten -->
       <p class="kcta-notdienst">Bei dringenden medizinischen Beschwerden, die nicht bis zur nächsten erreichbaren ärztlichen Versorgung warten können, wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter <a href="tel:116117">116117</a>. In lebensbedrohlichen Notfällen wählen Sie bitte unmittelbar die <a href="tel:112">112</a>. Warten Sie in diesen Fällen nicht auf eine Rückmeldung per Telefon oder E-Mail.</p>
     </div>
@@ -8320,12 +8371,12 @@ body.fax-offen {
         <tbody>
           <tr class="oz-tr" id="oz-mo"><th scope="row">Montag</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
           <tr class="oz-tr" id="oz-di"><th scope="row">Dienstag</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
-          <tr class="oz-tr" id="oz-mi"><th scope="row">Mittwoch</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
+          <tr class="oz-tr" id="oz-mi"><th scope="row">Mittwoch</th><td>09–12<span class="heute-pill">Heute</span></td></tr>
           <tr class="oz-tr" id="oz-do"><th scope="row">Donnerstag</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
           <tr class="oz-tr" id="oz-fr"><th scope="row">Freitag</th><td>09–12<span class="heute-pill">Heute</span></td></tr>
         </tbody>
       </table>
-      <p class="oz-tel-hinweis">In diesen Öffnungszeiten sind wir telefonisch erreichbar. Außerhalb können Sie einen Rückruf vereinbaren.</p>
+      <p class="oz-tel-hinweis">Telefonsprechzeiten: Mo–Fr 8–10 Uhr, Mo–Do 15–18 Uhr. Außerhalb dieser Zeiten geht der Anrufbeantworter dran.</p>
       <p class="oz-note">Außerhalb: <a href="tel:116117">116&nbsp;117</a></p>
       <!-- Maps-Eintrag Die Familienpraxis, nicht der Adress-Pin in Johanneskirchen -->
       <a href="https://www.google.com/maps/search/?api=1&query=Die+Familienpraxis+Freisch%C3%BCtzstra%C3%9Fe+9+81927+M%C3%BCnchen&query_place_id=ChIJJ1LdsDx1nkcRr3YFeIR2eUI" target="_blank" rel="noopener noreferrer" class="map-btn map-btn--oz-col">
@@ -8356,8 +8407,8 @@ body.fax-offen {
     <div>
       <p class="k-col-head">Erreichbarkeit</p>
       <div class="k-block">
-        <p class="k-lbl">Telefon</p>
-        <p class="k-val sm" style="font-size:13px;font-weight:400"><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener">Bitte Rückruf vereinbaren</a><br><span style="font-size:12px;opacity:.75">(Weiterleitung zur Terminvereinbarung)</span></p>
+        <p class="k-lbl">Telefonsprechzeiten</p>
+        <p class="k-val sm" style="font-size:13px;font-weight:400">Mo–Fr 8–10 Uhr<br>Mo–Do 15–18 Uhr<br><span style="font-size:12px;opacity:.75">Außerhalb dieser Zeiten geht der Anrufbeantworter dran.</span></p>
       </div>
       <div class="k-block">
         <p class="k-lbl">Fax</p>
@@ -8385,9 +8436,8 @@ body.fax-offen {
 <footer>
   <div class="footer-cols">
     <div class="footer-col">
-      <p class="footer-praxis-name">Kinder- und Jugendmedizin<br>Boerschmann, Gandenberger-Bachem</p>
-      <p class="footer-adresse">Freischützstraße 9<br>81927 München · Bogenhausen</p>
-      <p class="footer-anfahrt">S8 Englschalking, ca. 5 Min. zu Fuß · Parkplätze vor dem Haus</p>
+      <p class="footer-praxis-name">Die Familienpraxis - Bogenhausen<br>Gemeinschaftspraxis für Kinder- und Jugendmedizin<br>Dr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem</p>
+      <p class="footer-adresse">Freischützstraße 9<br>81927 München</p>
       <div class="footer-notfall">
         <p class="footer-notfall-lbl">Im Notfall</p>
         <div class="footer-notfall-nums">
@@ -8410,7 +8460,7 @@ body.fax-offen {
       <ul class="footer-col-links">
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
-        <li><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a></li>
+        <li><a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer">Online-Termin über Doctolib</a></li>
         <li class="footer-jahr-mobil"><span class="footer-jahr-text">&copy; <span id="jahr-mobil"></span></span></li>
       </ul>
       <a href="https://praxisecht.de" target="_blank" rel="noopener" class="footer-pe footer-pe-col"><span class="footer-pe-dot"></span>Konzept und Umsetzung praxisecht.de</a>
@@ -8422,7 +8472,7 @@ body.fax-offen {
       <span class="ftl-dot">·</span>
       <a href="datenschutz.html">Datenschutz</a>
     </div>
-    <p class="footer-copy-full">&copy; <span id="jahr"></span><span class="footer-lang"> Familienpraxis Kinder- und Jugendmedizin · München Bogenhausen</span></p>
+    <p class="footer-copy-full">&copy; <span id="jahr"></span><span class="footer-lang"> Die Familienpraxis - Bogenhausen · Gemeinschaftspraxis für Kinder- und Jugendmedizin · München</span></p>
     <a href="https://praxisecht.de" target="_blank" rel="noopener" class="footer-pe footer-pe-unten"><span class="footer-pe-dot"></span>Konzept und Umsetzung praxisecht.de</a>
   </div>
 </footer>
@@ -8560,11 +8610,11 @@ body.fax-offen {
     <button type="button" class="ft-zettel-zu" id="ft-zettel-zu" aria-label="Termin-Karte schließen">&times;</button>
   </div>
   <div class="ft-zettel-kompaktbody">
-    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="ft-zettel-btn" onclick="event.preventDefault();openTerminModalGB()">Online-Termin über Doctolib</a>
+    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="ft-zettel-btn">Online-Termin über Doctolib</a>
     <a href="videosprechstunde.html" class="ft-zettel-link">Videosprechstunde nach Vereinbarung</a>
   </div>
   <div class="ft-zettel-body">
-    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="ft-zettel-row ft-zettel-row--termin" onclick="event.preventDefault();openTerminModalGB()">
+    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="ft-zettel-row ft-zettel-row--termin">
       <span class="ft-zettel-row-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       </span>
@@ -8864,7 +8914,7 @@ body.fax-offen {
         </div>
         <div class="gb-section-card">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel_transparent.png" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Kind</div>
               <div class="gb-section-sub">Angaben zum Kind / Patient:in</div>
@@ -8952,7 +9002,7 @@ body.fax-offen {
       <div id="gb-s-lookup" style="display:none">
         <div class="gb-section-card" style="margin-bottom:0">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel_transparent.png" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Ihre Akte finden</div>
               <div class="gb-section-sub">Kurz bestätigen, dann laden wir Ihre Daten</div>
@@ -9016,7 +9066,7 @@ body.fax-offen {
       <div id="gb-s-heute-alter" style="display:none">
         <div class="gb-section-card">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel_transparent.png" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Heute am wichtigsten</div>
               <div class="gb-section-sub">Ein Satz reicht &#8212; warum sind Sie da?</div>
@@ -9049,7 +9099,7 @@ body.fax-offen {
       <div id="gb-s-mood" style="display:none">
         <div class="gb-section-card" style="margin-bottom:0">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel_transparent.png" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Wie geht es gerade?</div>
               <div class="gb-section-sub">Für Ihr Kind &#8212; oder für Sie selbst als Jugendliche&#183;r (freiwillig)</div>
@@ -9402,5 +9452,11 @@ body.fax-offen {
 </script>
 
 <script src="barrierefreiheit.js?v=5" defer></script>
+
+<!-- Doctolib-Button, läuft am rechten Rand mit (Vorlage von Doctolib) -->
+<nav class="doctolib-leiste" aria-label="Doctolib Schnellzugriff">
+  <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
+  <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
+</nav>
 
 </body>
