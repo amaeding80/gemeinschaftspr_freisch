@@ -193,7 +193,7 @@
         optHtml('struktur', ic.struktur, 'Seitenstruktur', '') +
       '</div></div>' +
     '</div>' +
-    '<div class="pxa-foot">Familienpraxis Kinder- und Jugendmedizin Boerschmann, Gandenberger-Bachem</div>';
+    '<div class="pxa-foot">Die Familienpraxis - Bogenhausen<br>Gemeinschaftspraxis für Kinder- und Jugendmedizin<br>Dr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem</div>';
 
   function anhaengen(){
     // neben body statt darin, damit Filter und Kontrast es nicht treffen
