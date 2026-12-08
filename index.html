@@ -1561,9 +1561,6 @@ body.gb-modal-open {
 .hero-tab-btns {
   display: none;
 }
-.schaukel-deko {
-  display: none;
-}
 .hero-quer-col {
   display: none;
 }
@@ -3327,81 +3324,6 @@ body.gb-modal-open {
   }
 }
 @media (min-width: 768px) and (orientation: landscape) and (min-height: 600px) and (pointer: coarse) {
-  .hero.hero-start {
-    background: #f7f1e8 !important;
-    background-image: none !important;
-    display: block;
-    position: relative;
-    overflow: hidden;
-    height: auto;
-    min-height: 0;
-    padding: 0 0 52px;
-  }
-  .hero.hero-start::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    z-index: 0;
-    background-image: url("bilder/hero.webp");
-    background-size: cover;
-    background-position: 55% 12%;
-    filter: blur(1.5px);
-    transform: scale(1.02);
-  }
-  .hero.hero-start::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      rgba(247, 241, 232, 0) 0%,
-      rgba(247, 241, 232, 0.28) 44%,
-      rgba(247, 241, 232, 0.88) 65%,
-      rgba(247, 241, 232, 1) 82%
-    );
-  }
-  .hero-start .hero-inner {
-    position: static;
-    height: auto;
-  }
-  .hero-start .hero-visual {
-    display: none !important;
-  }
-  .hero-copy {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 30px 32px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 16px;
-    margin: 24px 32px 0;
-    max-width: 520px;
-  }
-  .hero-start .hero-h1 {
-    font-size: 38px;
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
-@media (max-width: 1099px) {
-  .hero-start .hero-h1 {
-    font-size: 36px;
-  }
-}
-@media (max-width: 1023px) {
-  .hero-start .hero-h1 {
-    font-size: 29px;
-  }
-}
   .team-grid {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
@@ -5466,8 +5388,8 @@ body.gb-modal-open {
     flex-direction: column;
     position: fixed !important;
     right: 0 !important;
-    top: 65% !important;
-    transform: translateY(-50%) !important;
+    top: 290px !important;
+    transform: none !important;
     z-index: 999;
     gap: 6px;
     width: auto !important;
@@ -5521,17 +5443,6 @@ body.gb-modal-open {
     min-width: 0 !important;
     min-height: 200px !important;
   }
-  .schaukel-deko {
-    display: block !important;
-    position: absolute !important;
-    right: 12px !important;
-    top: 30px !important;
-    width: 220px !important;
-    height: auto !important;
-    transform: scaleX(-1) !important;
-    pointer-events: none;
-    z-index: 5;
-  }
   .mfa-carousel-hint {
     display: none !important;
   }
@@ -5558,6 +5469,7 @@ body.gb-modal-open {
   }
   .nav-inner {
     height: 50px !important;
+    padding-left: 20px;
   }
 }
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
@@ -6536,6 +6448,7 @@ body.gb-modal-open {
   }
   .nav-logo {
     font-size: 0 !important;
+    padding-left: 16px;
   }
   .nav-logo br {
     display: none !important;
@@ -6545,7 +6458,7 @@ body.gb-modal-open {
     font-size: 15px !important;
     font-weight: 500 !important;
     color: #1c2b33 !important;
-    margin-left: 20px !important;
+    margin-left: 0 !important;
     letter-spacing: -0.01em !important;
   }
   .nav-cta-gruppe {
@@ -6561,19 +6474,6 @@ body.gb-modal-open {
   [class*="fisch"] {
     display: none !important;
   }
-  .schaukel-deko {
-    display: block !important;
-    position: fixed !important;
-    top: 48px !important;
-    left: 0 !important;
-    right: auto !important;
-    width: 150px !important;
-    height: auto !important;
-    z-index: 10;
-    pointer-events: none;
-    transform-origin: 50% 0%;
-    transform: rotate(-11deg) !important;
-  }
 }
 img, picture {
   -webkit-user-drag: none;
@@ -6583,92 +6483,6 @@ img, picture {
   pointer-events: none;
 }
 @media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 601px) {
-  .hero.hero-start {
-    background: #f7f1e8 !important;
-    background-image: none !important;
-    min-height: auto !important;
-  }
-  .hero.hero-start::after {
-    display: none;
-  }
-  .hero.hero-start::before {
-    display: none;
-  }
-  .hero-start .hero-inner {
-    display: grid !important;
-    grid-template-columns: 55fr 45fr;
-    gap: 0;
-    padding: 0 !important;
-    position: static !important;
-    height: auto !important;
-    align-items: stretch;
-  }
-  .hero-copy {
-    padding: 180px 44px 48px !important; /* oben Platz für die Schaukel */
-    max-width: none !important;
-    background: none !important;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-radius: 0 !important;
-    margin: 0 !important;
-    box-shadow: none;
-    position: static !important;
-    z-index: auto;
-  }
-  .hero-start .hero-h1 {
-    font-size: 38px !important;
-  }
-@media (max-width: 1199px) {
-  .hero-start .hero-h1 {
-    font-size: 37px !important;
-  }
-}
-@media (max-width: 1099px) {
-  .hero-start .hero-h1 {
-    font-size: 33px !important;
-  }
-}
-@media (max-width: 1023px) {
-  .hero-start .hero-h1 {
-    font-size: 26px !important;
-  }
-}
-  .hero-sub {
-    font-size: 15px !important;
-    line-height: 1.6 !important;
-  }
-  .hero-start .hero-btns {
-    display: flex !important;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 12px;
-    align-items: center;
-    margin-top: 22px !important;
-  }
-  .hero-start .hero-visual {
-    display: block !important;
-    padding: 0 !important;
-    border-left: none !important;
-    min-height: auto !important;
-    position: relative !important;
-    overflow: hidden;
-  }
-  .hero-img-box {
-    display: block !important;
-  }
-  .hero-frame {
-    max-width: 300px !important;
-    margin: 0 auto !important;
-  }
-  .hero-quer-col {
-    display: none !important;
-  }
-  .fisch-mob-badge {
-    display: none !important;
-  }
-  .hero-tag {
-    display: none !important;
-  }
   .footer-cols {
     grid-template-columns: 1fr 1fr;
     gap: 24px;
@@ -7064,8 +6878,8 @@ img, picture {
     flex-direction: column;
     position: fixed !important;
     right: 0 !important;
-    top: 62% !important;
-    transform: translateY(-50%) !important;
+    top: 290px !important;
+    transform: none !important;
     z-index: 999;
     gap: 5px;
     width: auto !important;
@@ -7228,8 +7042,8 @@ img, picture {
     flex-direction: column;
     position: fixed !important;
     right: 0 !important;
-    top: 62% !important;
-    transform: translateY(-50%) !important;
+    top: 290px !important;
+    transform: none !important;
     z-index: 999;
     gap: 6px;
     width: auto !important;
@@ -7485,6 +7299,50 @@ a.map-btn {
   .praxisteam-karte,
   .praxisteam-karte:nth-child(4) {
     grid-column: auto;
+  }
+}
+
+/* Video-Reiter beim Handy im Querformat (unter 768px), wie bei Tablet und Desktop */
+@media (max-width: 767px) and (orientation: landscape) {
+  .hero-tab-btns.gb-tabs-visible {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    right: 0;
+    top: 290px;
+    z-index: 999;
+  }
+  .hero-tab-btns.gb-tabs-visible .hero-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    font-size: 0;
+    border-radius: 12px 0 0 12px;
+    background: #f7f1e8;
+    color: #1e6aa0;
+    text-decoration: none;
+    box-shadow: 0 0 0 1.5px #1e6aa0 inset, -2px 3px 12px rgba(0, 0, 0, 0.16);
+  }
+  .hero-tab-btns.gb-tabs-visible .hero-tab-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+  .hero-tab-btns.gb-tabs-visible .hero-tab-kurz {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  .hero-tab-btns.gb-tabs-visible {
+    top: auto;
+    bottom: 150px;
   }
 }
 
@@ -7785,7 +7643,7 @@ body.fax-offen {
 <nav class="haupt-nav" aria-label="Hauptnavigation">
   <div class="nav-inner">
     <picture style="display:flex;align-items:center;flex-shrink:0;margin-left:-120px">
-        <img src="bilder/schaukel.gif" alt="" loading="eager" style="height:62px;width:auto;margin-right:10px">
+        <img src="bilder/schaukel-still.png" alt="" loading="eager" style="height:62px;width:auto;margin-right:10px">
       </picture><a href="#" class="nav-logo">Die Familienpraxis - Bogenhausen<br><span style="font-size:13px;font-weight:400;letter-spacing:0;color:#576a75">Kinder- und Jugendmedizin</span></a>
     <ul class="nav-links">
       <li><a href="#team">Team</a></li>
@@ -7834,7 +7692,7 @@ body.fax-offen {
           </picture>
         </span>
         <span class="logo-mob-badge" aria-hidden="true">
-          <img src="bilder/schaukel.gif" alt="" loading="eager" draggable="false">
+          <img src="bilder/schaukel-still.png" alt="" loading="eager" draggable="false">
         </span>
       </div>
       <h1 class="hero-h1">
@@ -7863,7 +7721,7 @@ body.fax-offen {
         </div>
       </div>
       <div class="hero-quer-col">
-        <img src="bilder/schaukel.gif" alt="" aria-hidden="true" class="hero-quer-schaukel">
+        <img src="bilder/schaukel-still.png" alt="" aria-hidden="true" class="hero-quer-schaukel">
         <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer">Online-Termin über Doctolib</a>
         <a href="videosprechstunde.html" class="btn-sekundaer-quer">Videosprechstunde nach Vereinbarung</a>
       </div>
@@ -7876,7 +7734,6 @@ body.fax-offen {
       <span class="hero-tab-kurz" aria-hidden="true">Video</span>
     </a>
   </div>
-  <img class="schaukel-deko" src="bilder/schaukel.gif" alt="" aria-hidden="true">
 </section>
 
 <!-- Leistungen im Überblick -->
@@ -8731,18 +8588,15 @@ body.fax-offen {
   status();
 })();
 
-// Rechte Leiste auch auf Desktop unter 1560px nach dem Hero zeigen
+// Video-Reiter rechts ab 768px und im Querformat immer zeigen, unter dem Doctolib-Button
 (function(){
-  var mq = window.matchMedia('(min-width:768px)');
-  var hero = document.querySelector('.hero.hero-start');
+  var mq = window.matchMedia('(min-width:768px), (orientation:landscape)');
   var btns = document.querySelector('.hero-tab-btns');
-  if(!hero || !btns) return;
+  if(!btns) return;
   function pruef(){
-    if(!mq.matches){ return; }
-    btns.classList.toggle('gb-tabs-visible', hero.getBoundingClientRect().bottom < 0);
+    btns.classList.toggle('gb-tabs-visible', mq.matches);
   }
-  window.addEventListener('scroll', pruef, {passive:true});
-  mq.addEventListener('change', function(){ btns.classList.remove('gb-tabs-visible'); pruef(); });
+  mq.addEventListener('change', pruef);
   pruef();
 })();
 </script>
@@ -8929,7 +8783,7 @@ body.fax-offen {
         </div>
         <div class="gb-section-card">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel-still.png" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Kind</div>
               <div class="gb-section-sub">Angaben zum Kind / Patient:in</div>
@@ -9017,7 +8871,7 @@ body.fax-offen {
       <div id="gb-s-lookup" style="display:none">
         <div class="gb-section-card" style="margin-bottom:0">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel-still.png" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Ihre Akte finden</div>
               <div class="gb-section-sub">Kurz bestätigen, dann laden wir Ihre Daten</div>
@@ -9081,7 +8935,7 @@ body.fax-offen {
       <div id="gb-s-heute-alter" style="display:none">
         <div class="gb-section-card">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel-still.png" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Heute am wichtigsten</div>
               <div class="gb-section-sub">Ein Satz reicht &#8212; warum sind Sie da?</div>
@@ -9114,7 +8968,7 @@ body.fax-offen {
       <div id="gb-s-mood" style="display:none">
         <div class="gb-section-card" style="margin-bottom:0">
           <div class="gb-section-head">
-            <div class="gb-section-ico"><img src="bilder/schaukel.gif" alt="" loading="lazy"></div>
+            <div class="gb-section-ico"><img src="bilder/schaukel-still.png" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Wie geht es gerade?</div>
               <div class="gb-section-sub">Für Ihr Kind &#8212; oder für Sie selbst als Jugendliche&#183;r (freiwillig)</div>
@@ -9247,35 +9101,8 @@ body.fax-offen {
 </div>
 
 
-<script src="termin.js"></script>
+<script src="termin.js?v=2"></script>
 
-<script>
-// Tablet Querformat: Sidebar-Buttons nach Hero einblenden
-(function(){
-  var mqQ = window.matchMedia('(min-width: 768px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 601px)');
-  function initQuerScroll() {
-    if (!mqQ.matches) return;
-    var hero = document.querySelector('.hero.hero-start');
-    var btns = document.querySelector('.hero-tab-btns');
-    if (!hero || !btns) return;
-    function checkQ() {
-      btns.classList.toggle('gb-tabs-visible', hero.getBoundingClientRect().bottom < 0);
-    }
-    checkQ();
-    window.addEventListener('scroll', checkQ, {passive:true});
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initQuerScroll);
-  } else {
-    initQuerScroll();
-  }
-  mqQ.addEventListener('change', function() {
-    var btns = document.querySelector('.hero-tab-btns');
-    if (btns) btns.classList.remove('gb-tabs-visible');
-    initQuerScroll();
-  });
-})();
-</script>
 
 
 <!-- Dialog Online-Schalter -->
@@ -9362,22 +9189,6 @@ body.fax-offen {
   document.addEventListener('contextmenu', function(e){ if(istFoto(e.target)) e.preventDefault(); }, true);
   document.addEventListener('dragstart', function(e){ if(istFoto(e.target)) e.preventDefault(); }, true);
   document.querySelectorAll('img').forEach(function(img){ img.setAttribute('draggable','false'); });
-})();
-</script>
-<script>
-(function() {
-  var mq = window.matchMedia('(min-width: 768px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 601px)');
-  var s = document.querySelector('.schaukel-deko');
-  function chk() {
-    if (!mq.matches || !s) return;
-    s.style.transition = 'opacity 0.3s';
-    // nur solange der Startbereich oben im Bild ist
-    var hero = document.querySelector('.hero-start');
-    var grenze = hero ? hero.offsetHeight * 0.4 : window.innerHeight * 0.4;
-    s.style.opacity = window.scrollY > grenze ? '0' : '1';
-  }
-  window.addEventListener('scroll', chk, {passive: true});
-  chk();
 })();
 </script>
 <!-- SofortFax-Widget -->

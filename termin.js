@@ -645,34 +645,3 @@ document.addEventListener('DOMContentLoaded',function(){
     }
   });
 });
-
-// Tablet Hochformat: Sidebar-Buttons erst nach dem Scrollen zeigen
-(function() {
-  var mq = window.matchMedia('(min-width:768px) and (max-width:1024px) and (orientation:portrait)');
-  function initScroll() {
-    if (!mq.matches) return;
-    var hero = document.querySelector('.hero.hero-start');
-    var btns = document.querySelector('.hero-tab-btns');
-    if (!hero || !btns) return;
-    function checkHero() {
-      var rect = hero.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        btns.classList.add('gb-tabs-visible');
-      } else {
-        btns.classList.remove('gb-tabs-visible');
-      }
-    }
-    checkHero();
-    window.addEventListener('scroll', checkHero, { passive: true });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScroll);
-  } else {
-    initScroll();
-  }
-  mq.addEventListener('change', function() {
-    var btns = document.querySelector('.hero-tab-btns');
-    if (btns) btns.classList.remove('gb-tabs-visible');
-    initScroll();
-  });
-})();
