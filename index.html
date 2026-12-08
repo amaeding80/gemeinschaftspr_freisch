@@ -1492,32 +1492,32 @@ body.gb-modal-open {
   padding-right: 0;
 }
 .h1-s2 {
-  padding-left: 79px;
+  padding-left: 0;
   margin-top: 2px;
 }
 @media (max-width: 1439px) {
   .h1-s2 {
-    padding-left: 73px;
+    padding-left: 0;
   }
 }
 @media (max-width: 1199px) {
   .h1-s2 {
-    padding-left: 63px;
+    padding-left: 0;
   }
 }
 @media (max-width: 1099px) {
   .h1-s2 {
-    padding-left: 57px;
+    padding-left: 0;
   }
 }
 @media (max-width: 1023px) {
   .h1-s2 {
-    padding-left: 45px;
+    padding-left: 0;
   }
 }
 @media (max-width: 767px) {
   .h1-s2 {
-    padding-left: 44px;
+    padding-left: 0;
   }
 }
 .hero-start .hero-sub {
@@ -5533,7 +5533,9 @@ body.gb-modal-open {
     height: auto !important;
     background-image: none !important;
     background-color: #f7f1e8 !important;
-    display: block !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-content: start;
     padding: 0 !important;
   }
   .hero.hero-start::before,
@@ -5551,12 +5553,25 @@ body.gb-modal-open {
 }
 @media (max-width: 960px) and (orientation: landscape) {
   .hero-start .hero-inner {
-    display: block !important;
+    display: contents !important;
     height: auto !important;
     position: static !important;
   }
+  .hero-copy {
+    order: 1;
+  }
   .hero-start .hero-visual {
-    display: none !important;
+    order: 2;
+    min-height: auto;
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 10px 86px 10px 0;
+  }
+  .hero-start .hero-frame {
+    /* Bild passt in die Bildschirmhöhe, damit unten nichts abgeschnitten wird */
+    width: min(34vw, calc((100svh - 100px) * 0.8));
+    max-width: 260px;
   }
   .fisch-mob-badge {
     display: none !important;
@@ -5905,7 +5920,9 @@ body.gb-modal-open {
     text-underline-offset: 3px !important;
     min-height: auto !important;
     align-items: center;
-    white-space: nowrap;
+    /* darf umbrechen, damit der Link nicht ins Foto ragt */
+    white-space: normal;
+    min-width: 0;
   }
 }
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
@@ -7341,8 +7358,8 @@ a.map-btn {
 }
 @media (max-width: 600px) and (orientation: landscape) {
   .hero-tab-btns.gb-tabs-visible {
-    top: auto;
-    bottom: 150px;
+    top: 258px;
+    bottom: auto;
   }
 }
 
@@ -7592,6 +7609,41 @@ body.fax-offen {
     padding-top: 22px;
   }
 }
+
+/* Original-Doctolib-Button im Startbereich, gleiche Vorlage wie rechts am Rand */
+.doctolib-knopf-hero {
+  align-self: flex-start;
+  width: max-content;
+  display: inline-block;
+  text-align: center;
+  background: #00264c;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 4px;
+  padding: 5px;
+  opacity: 0.8;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+  flex: 0 0 auto;
+}
+.doctolib-knopf-hero img {
+  display: inline-block;
+  height: 18px;
+  width: auto;
+  margin: 3px 0;
+  vertical-align: middle;
+}
+.doctolib-knopf-hero a {
+  display: block;
+  color: #00264c;
+  text-decoration: none;
+  padding: 6px;
+  margin-top: 5px;
+  background: #fff;
+  border-radius: 4px;
+  font-weight: 700;
+}
 </style>
 <script type="application/ld+json">
 {
@@ -7701,7 +7753,10 @@ body.fax-offen {
       </h1>
       <p class="hero-sub">Erste Untersuchung, Impfen, Jugendcheck — und Zeit für Ihre Fragen.</p>
       <div class="hero-btns">
-        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="btn-primaer">Online-Termin über Doctolib</a>
+        <span class="doctolib-knopf-hero">
+          <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
+          <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
+        </span>
         <a href="videosprechstunde.html" class="btn-sekundaer">Videosprechstunde nach Vereinbarung</a>
       </div>
     </div>
@@ -9277,7 +9332,7 @@ body.fax-offen {
 })();
 </script>
 
-<script src="barrierefreiheit.js?v=5" defer></script>
+<script src="barrierefreiheit.js?v=6" defer></script>
 
 <!-- Doctolib-Button, läuft am rechten Rand mit (Vorlage von Doctolib) -->
 <nav class="doctolib-leiste" aria-label="Doctolib Schnellzugriff">

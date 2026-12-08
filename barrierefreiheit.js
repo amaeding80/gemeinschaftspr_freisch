@@ -96,6 +96,20 @@
   + '.pxa-maske-teil{position:fixed;left:0;right:0;background:rgba(10,14,17,.82);z-index:99990;pointer-events:none}'
   + '.pxa-maske-band{position:fixed;left:0;right:0;height:140px;z-index:99991;pointer-events:none;border-top:2px solid #D97352;border-bottom:2px solid #D97352}';
 
+  // Barrierefreiheits-Knopf bei Handy und Tablet in die Kopfzeile, damit er keinen Seiteninhalt verdeckt
+  css += '@media(max-width:1366px){'
+    + '.pxa-btn{top:8px;bottom:auto;left:216px;width:34px;height:34px}'
+    + '.pxa-btn svg{width:18px;height:18px}'
+    + '.pxa-reveal{top:8px;bottom:auto;left:216px}'
+    + '.pxa-panel{top:78px;bottom:auto;left:12px;max-height:calc(100dvh - 90px)}'
+    + '}'
+    // Tablet quer: rechts in der Kopfzeile neben den Menüpunkten
+    + '@media(min-width:961px) and (max-width:1366px) and (orientation:landscape){'
+    + '.pxa-btn{left:auto;right:8px;top:13px}'
+    + '.pxa-reveal{left:auto;right:8px}'
+    + '.pxa-panel{left:auto;right:12px;top:66px}'
+    + '}';
+
   var styleEl = document.createElement('style');
   styleEl.id = 'pxa-styles';
   styleEl.textContent = css;
