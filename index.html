@@ -7527,26 +7527,6 @@ img, picture {
   -webkit-touch-callout: none;
 }
 
-/* Teamfoto im Team-Bereich */
-.team-foto-gesamt {
-  margin: 0 0 32px;
-}
-/* breiter Streifen: Himmel oben gekürzt, Köpfe und Berge bleiben drin */
-.team-foto-gesamt img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center 85%;
-  border-radius: 10px;
-}
-@media (max-width: 600px) {
-  .team-foto-gesamt img {
-    aspect-ratio: 4 / 3;
-  }
-}
-
 /* Ärztinnen: fachliche Stationen und Mail-Button */
 /* Werdegang zum Aufklappen, damit der Text am Handy kurz bleibt */
 .aerztin-werdegang {
@@ -7962,11 +7942,6 @@ body.fax-offen {
   <div class="sek-inner">
     <h2 class="sek-h2">Das Team.</h2>
     <p class="team-intro">Wir sprechen Deutsch, Englisch und Französisch.</p>
-
-    <!-- Teamfoto als Einstieg in den Team-Bereich -->
-    <figure class="team-foto-gesamt">
-      <img src="bilder/team-foto.webp" alt="Das Praxisteam gemeinsam vor einem Bergsee" width="1393" height="1521" loading="lazy">
-    </figure>
 
     <div class="aerztinnen">
       <div class="aerztin">
