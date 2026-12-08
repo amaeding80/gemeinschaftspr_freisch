@@ -7455,6 +7455,13 @@ img, picture {
   }
 }
 
+/* Sehr kleines Handy hoch: Link "Videosprechstunde" bleibt links vom Doctolib-Button am Rand */
+@media (max-width: 340px) and (orientation: portrait) {
+  .hero-start .hero-btns .btn-sekundaer {
+    padding-right: 62px;
+  }
+}
+
 /* Fisch vorerst ausgeblendet (Wunsch Praxis, Dez. 2026) – Code bleibt, zum Zurückholen diese Regel löschen */
 .hero-fisch,
 .fisch-mob-badge {
@@ -7643,6 +7650,68 @@ body.fax-offen {
   background: #fff;
   border-radius: 4px;
   font-weight: 700;
+}
+
+/* Untere Leiste am Handy: rechts der Original-Doctolib-Button statt des braunen Termin-Felds (nur Hochformat) */
+.dock-termin-huelle {
+  position: relative;
+}
+.dock-termin-bisher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.doctolib-knopf-dock {
+  display: none;
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .dock-termin-bisher {
+    display: none;
+  }
+  /* helle Fläche über dem braunen Feld, ohne die bestehende Regel zu ändern */
+  .dock-termin-huelle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff8f7;
+  }
+  .doctolib-knopf-dock {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #00264c;
+    border-radius: 4px;
+    padding: 3px 4px;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  .doctolib-knopf-dock img {
+    display: block;
+    height: 13px;
+    width: auto;
+    margin: 2px 0;
+  }
+  .doctolib-knopf-dock a {
+    display: block;
+    align-self: stretch;
+    text-align: center;
+    color: #00264c;
+    background: #fff;
+    border-radius: 3px;
+    padding: 3px 8px;
+    margin-top: 3px;
+    text-decoration: none;
+    font-weight: 700;
+  }
 }
 </style>
 <script type="application/ld+json">
@@ -8470,10 +8539,17 @@ body.fax-offen {
       <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17z"/></svg>
       Akut anrufen
     </a>
-    <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="dock-termin" id="dock-termin-btn" aria-label="Online-Termin über Doctolib" onclick="handleDockTermin(event)">
+    <div class="dock-termin dock-termin-huelle" id="dock-termin-btn">
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="dock-termin-bisher" aria-label="Online-Termin über Doctolib" onclick="handleDockTermin(event)">
       <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
       Online-Termin · Doctolib
     </a>
+      <!-- Original-Doctolib-Button, gleiche Vorlage wie rechts am Rand und im Startbereich -->
+      <span class="doctolib-knopf-dock">
+        <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
+        <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
+      </span>
+    </div>
     <div class="dock-termin-popover" id="dockTerminPopover">
       <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="dock-pop-row dock-pop-termin" onclick="event.preventDefault();closeDockPopover();openTerminModalGB()">
         <span class="dock-pop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
