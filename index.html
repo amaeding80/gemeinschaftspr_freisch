@@ -5349,8 +5349,9 @@ body.gb-modal-open {
     margin-top: 0;
     margin-bottom: 10px;
   }
+  /* Blauer Fußbereich: Praxisname und Anschrift auch auf dem Handy zeigen */
   .footer-col:nth-child(1) {
-    display: none !important;
+    display: flex !important;
   }
   .footer-col:nth-child(2) {
     display: none !important;
@@ -5399,10 +5400,15 @@ body.gb-modal-open {
   .hero-fisch {
     display: none !important;
   }
+  /* Blauer Fußbereich: Praxisname und Anschrift auch auf dem Tablet hoch zeigen */
   .footer-cols {
     grid-template-columns: 1fr;
     gap: 20px;
-    display: none !important;
+    display: grid !important;
+  }
+  .footer-cols > .footer-col:nth-child(2),
+  .footer-cols > .footer-col:nth-child(3) {
+    display: none;
   }
   .footer-notfall {
     display: none !important;
@@ -6516,20 +6522,6 @@ img, picture {
   }
   .footer-col-links {
     column-count: 1;
-  }
-  .footer-praxis-name {
-    font-size: 0 !important;
-    line-height: 0 !important;
-  }
-  .footer-praxis-name::before {
-    content: "Die Familienpraxis - Bogenhausen\AGemeinschaftspraxis für Kinder- und Jugendmedizin\ADr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem";
-    white-space: pre-line;
-    display: block;
-    font-weight: 600 !important;
-    color: rgba(255, 255, 255, 0.9) !important;
-    line-height: 1.4 !important;
-    margin-bottom: 10px;
-    font-size: 15px !important;
   }
   footer {
     padding-top: 28px !important;
