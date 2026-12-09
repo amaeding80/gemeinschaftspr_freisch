@@ -7489,6 +7489,12 @@ body.fax-offen {
   right: 0;
   overflow: hidden;
 }
+/* Barriere-Knopf ausblenden, solange das Fax-Fenster offen ist */
+body.fax-offen ~ .pxa-btn,
+body.fax-offen ~ .pxa-reveal,
+body.fax-offen ~ .pxa-panel {
+  visibility: hidden;
+}
 #sfx-overlay {
   overscroll-behavior: contain;
 }
