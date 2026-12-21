@@ -1,0 +1,10 @@
+/* TEAM */
+	Name: Alexander Maeding
+	Ort: Muenchen
+	Site: praxisecht.de
+	Kontakt: anfrage@praxisecht.de
+
+/* SITE */
+	Stand: Dezember 2026
+	Sprache: Deutsch
+	Hinweis: Kinderarztpraxis, von Hand gebaut

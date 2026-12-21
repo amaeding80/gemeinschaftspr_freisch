@@ -1,4 +1,5 @@
 // Barrierefreiheit-Menü, Einstellungen in localStorage
+// Nur lokal im Browser, kein Tracking und kein Cookie-Banner.
 (function(){
 
   var LS_KEY = 'px-a11y-settings';
