@@ -97,10 +97,9 @@ function gbDemoSignatur(delay){
 }
 
 // Termin-Dialog
-// Schritt 2 zeigt Demo-Termine, später kommen sie von Doctolib
 
 var gbStep = 1;
-var gbSub = null;      // aktueller Unterschritt oder null
+var gbSub = null;      // Unterschritt oder null
 var gbSubIdx = -1;
 var gbSelectedSlot = null;
 var gbAlterWert = null;
@@ -143,8 +142,8 @@ function gbToggleUpdateForm(){
   var offen = f.classList.toggle('offen');
   var btn = document.getElementById('gb-update-toggle');
   if(btn) btn.innerHTML = offen
-    ? '&#10005; Aktualisierung schließen'
-    : '&#9998; Etwas hat sich geändert &#8212; Angaben aktualisieren';
+    ? 'x Aktualisierung schließen'
+    : 'Etwas hat sich geändert: Angaben aktualisieren';
 }
 
 function gbValidateSub(sub){
@@ -181,7 +180,7 @@ function gbValidateSub(sub){
     if(gbSignaturLeer()){ alert('Bitte den Anamnesebogen unterschreiben.'); return false; }
     return true;
   }
-  return true; // kurzcheck und mood haben keine Pflichtfelder
+  return true; // Kurzcheck und Stimmung ohne Pflichtfelder
 }
 
 var gbTageKurz = ['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -211,7 +210,6 @@ var gbSlotDaten = [
 var gbBelegtSample = ['09:00','10:00','14:00']; // belegte Demo-Termine
 
 function buildGbSlots(){
-  // hier später Doctolib
   var container = document.getElementById('gb-slots-container');
   if(!container) return;
   container.innerHTML = '';
@@ -302,7 +300,7 @@ function gbUpdateStep(){
   } else {
     foot.style.display = 'flex';
     next.disabled = false;
-    next.textContent = (gbStep===3 && !gbSub) ? 'Termin anfragen ✓' : 'Weiter →';
+    next.textContent = (gbStep===3 && !gbSub) ? 'Termin anfragen' : 'Weiter';
   }
 }
 
@@ -349,11 +347,10 @@ function gbNext(){
     var tel = document.getElementById('gb-tel').value.trim();
     var ds = document.getElementById('gb-dsgvo').checked;
     var hp = document.getElementById('hp_name').value;
-    if(hp){ return; } // Honeypot
+    if(hp){ return; } // unsichtbares Spam-Feld
     if(!vn||!nn){ alert('Bitte Namen eingeben.'); return; }
     if(!tel){ alert('Bitte Telefonnummer eingeben.'); return; }
     if(!ds){ alert('Bitte Datenschutz bestätigen.'); return; }
-    // hier später Buchung an Doctolib senden
   }
   gbStep = Math.min(gbStep+1,4);
   gbUpdateStep();
@@ -388,17 +385,17 @@ function gbAnamneseUeberspringen(){
 
 function gbBuildSummary(){
   var anliegen = {
-    vorsorge:'Vorsorge (U1–U9)', impfung:'Impfung',
+    vorsorge:'Vorsorge (U1-U9)', impfung:'Impfung',
     krank:'Erkrankung / Akutfall', j1:'J1 Jugendcheck', sonstiges:'Sonstiges'
   };
   var typ = {bestand:'Bestandspatient', neu:'Neupatient'};
   var rows = [
-    ['Patienttyp', typ[gbGetRadio('rc-typ')]||'—'],
-    ['Anliegen', anliegen[gbGetRadio('rc-anliegen')]||'—'],
-    ['Termin', gbSelectedSlot||'—'],
-    ['Erziehungsber.', (document.getElementById('gb-vorname').value+' '+document.getElementById('gb-nachname').value).trim()||'—'],
-    ['Kind', document.getElementById('gb-kind').value||'—'],
-    ['Telefon', document.getElementById('gb-tel').value||'—'],
+    ['Patienttyp', typ[gbGetRadio('rc-typ')]||'-'],
+    ['Anliegen', anliegen[gbGetRadio('rc-anliegen')]||'-'],
+    ['Termin', gbSelectedSlot||'-'],
+    ['Erziehungsber.', (document.getElementById('gb-vorname').value+' '+document.getElementById('gb-nachname').value).trim()||'-'],
+    ['Kind', document.getElementById('gb-kind').value||'-'],
+    ['Telefon', document.getElementById('gb-tel').value||'-'],
   ];
   var ha = document.getElementById('ha-heute');
   if(ha && ha.value.trim()){ rows.push(['Anlass heute', ha.value.trim()]); }
@@ -408,8 +405,8 @@ function gbBuildSummary(){
   document.getElementById('gb-summary').innerHTML = html;
 }
 
-// Doctolib-Link hier eintragen. Leer = bisheriges Terminfenster der Seite
-// Terminfenster ist nur ausgeblendet, nicht gelöscht (Absprache mit der Praxis steht noch aus)
+// Doctolib-Link. Leer = Terminfenster der Seite
+// Terminfenster bleibt im Code, nur ausgeblendet
 var DOCTOLIB_LINK = 'https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin';
 
 function openTerminModalGB(vorauswahl){
@@ -431,7 +428,7 @@ function openTerminModalGB(vorauswahl){
   });
   var uf=document.getElementById('gb-update-form'); if(uf) uf.classList.remove('offen');
   var ut=document.getElementById('gb-update-toggle');
-  if(ut) ut.innerHTML = '&#9998; Etwas hat sich geändert &#8212; Angaben aktualisieren';
+  if(ut) ut.innerHTML = 'Etwas hat sich geändert: Angaben aktualisieren';
   var sp=document.getElementById('gb-lookup-spinner'); if(sp) sp.classList.remove('aktiv');
   var ds=document.getElementById('gb-dsgvo'); if(ds) ds.checked=false;
   var hp=document.getElementById('hp_name'); if(hp) hp.value='';
@@ -509,7 +506,7 @@ function gbShowDemoBadge(){
     'background:#b64a28;color:#fff;font-size:10px;font-weight:700;'+
     'letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;'+
     'pointer-events:none;z-index:10';
-  b.textContent = '● DEMO LÄUFT';
+  b.textContent = 'DEMO LÄUFT';
   var head = document.querySelector('.gb-head');
   if(head){ head.style.position='relative'; head.appendChild(b); }
 }
@@ -532,7 +529,7 @@ function gbDemoBestand(){
   openTerminModalGB();
   gbShowDemoBadge();
   var t = 0;
-  // Schritt 1: Patienttyp + Anliegen wählen
+  // Schritt 1: Patienttyp und Anliegen
   t+=700;  gbDemoSelect('rc-typ','bestand',t);
   t+=700;  gbDemoSelect('rc-anliegen','vorsorge',t);
   t+=1000; gbDemoWeiter(t);
@@ -540,15 +537,15 @@ function gbDemoBestand(){
   t+=600;  gbDemoFill('lk-nachname','Bergmann',t);
   t+=400;  gbDemoFill('lk-geb','2018-07-22',t);
   t+=400;  gbDemoFill('lk-handy','+49 89 4567890',t);
-  t+=800;  gbDemoWeiter(t); // zeigt kurz den Ladehinweis
-  t+=1300; // Puffer, damit das Kurzcheck-Panel schon sichtbar ist
-  // Kurz bestätigen (keine Eingabe nötig)
+  t+=800;  gbDemoWeiter(t); // Ladehinweis kurz zeigen
+  t+=1300; // warten, bis der Kurzcheck da ist
+  // Kurz bestätigen
   t+=800;  gbDemoWeiter(t);
-  // Heute am wichtigsten + Alter
+  // Heute am wichtigsten und Alter
   t+=600;  gbDemoFill('ha-heute','Kontrolle nach Mittelohrentzündung',t);
   t+=500;  gbDemoPickAge(1,t);
   t+=900;  gbDemoWeiter(t);
-  // Wie geht's dir gerade (freiwillig)
+  // Stimmung, freiwillig
   t+=600;  gbDemoPickMood(0,t);
   t+=800;  gbDemoWeiter(t);
   // Termin-Slot wählen
@@ -566,7 +563,7 @@ function gbDemoBestand(){
   t+=400;  gbDemoFill('gb-kasse','TK',t);
   t+=500;  gbDemoCheck('gb-dsgvo',t);
   t+=800;  gbDemoWeiter(t);
-  // Danke-Schritt: Demo-Badge nach 3s entfernen
+  // Demo-Hinweis nach 3s entfernen
   t+=3000; gbDemoTick(gbDemoStop, t);
 }
 
@@ -592,14 +589,14 @@ function gbDemoNeu(){
   t+=400;  gbDemoCheck('ie-erreichbar',t);
   t+=400;  gbDemoFill('ie-email','s.mueller@email.de',t);
   t+=900;  gbDemoWeiter(t);
-  // Heute am wichtigsten + Alter
+  // Heute am wichtigsten und Alter
   t+=600;  gbDemoFill('ha-heute','Erste Vorsorge, Impfpass prüfen',t);
   t+=500;  gbDemoPickAge(2,t);
   t+=900;  gbDemoWeiter(t);
-  // Wie geht's dir gerade (freiwillig)
+  // Stimmung, freiwillig
   t+=600;  gbDemoPickMood(1,t);
   t+=800;  gbDemoWeiter(t);
-  // Anamnesebogen (bestehend): Allergien, Vorerkrankungen, Unterschrift
+  // Anamnesebogen
   t+=700;  gbDemoFill('an-allergien','Hausstaub (leicht)',t);
   t+=500;  gbDemoCheck('an-keine',t);
   t+=500;  gbDemoFill('an-medis','keine',t);
@@ -625,18 +622,18 @@ function gbDemoNeu(){
   t+=3000; gbDemoTick(gbDemoStop, t);
 }
 
-// "Termin finden" Buttons im Hero etc. verbinden
+// Terminknöpfe verbinden
 document.addEventListener('DOMContentLoaded',function(){
-  // Demo-Leiste nur sichtbar, solange kein Flag gesetzt ist
-  // Alle externen Doctolib-Links in der Nav/Hero durch Modal ersetzen
-  // Mit Doctolib-Link: Demo-Leiste weg, und kein zweiter Klick-Handler (sonst gehen zwei Tabs auf)
+  // Demo-Leiste nur ohne Doctolib-Link
+  // Doctolib-Links auf das Terminfenster legen
+  // Mit Doctolib-Link: Demo-Leiste aus
   if(DOCTOLIB_LINK){
     var demo = document.getElementById('gb-demo-bar');
     if(demo) demo.style.display = 'none';
     return;
   }
   document.querySelectorAll('a[href*="doctolib"]').forEach(function(a){
-    // nur wenn es ein primärer CTA-Button ist
+    // nur die Haupt-Terminknöpfe
     if(a.classList.contains('btn-primaer')||a.classList.contains('btn-termin')){
       a.addEventListener('click',function(e){
         e.preventDefault();

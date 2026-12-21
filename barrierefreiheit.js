@@ -34,7 +34,7 @@
     try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
   }
 
-  // Styles
+  // Stil
   var css = ''
   + '.pxa-btn{position:fixed;bottom:20px;left:20px;width:52px;height:52px;border-radius:50%;background:#F7F1E8;border:1px solid #E6DACA;cursor:pointer;z-index:99997;box-shadow:0 4px 16px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;transition:transform .2s}'
   + '.pxa-btn:hover{transform:scale(1.06)}'
@@ -96,7 +96,7 @@
   + '.pxa-maske-teil{position:fixed;left:0;right:0;background:rgba(10,14,17,.82);z-index:99990;pointer-events:none}'
   + '.pxa-maske-band{position:fixed;left:0;right:0;height:140px;z-index:99991;pointer-events:none;border-top:2px solid #D97352;border-bottom:2px solid #D97352}';
 
-  // Tablet: etwas kleiner und näher am Rand, damit er möglichst wenig Text verdeckt
+  // Tablet: Knopf kleiner und näher am Rand
   css += '@media(min-width:768px) and (max-width:1366px){'
     + '.pxa-btn{left:4px;bottom:12px;width:38px;height:38px}'
     + '.pxa-btn svg{width:19px;height:19px}'
@@ -109,7 +109,7 @@
     + '.pxa-btn{width:44px;height:44px}'
     + '.pxa-panel{left:10px;bottom:64px;max-height:calc(100vh - 74px)}'
     + '}';
-  // sehr niedrige Handys quer: Knopf kleiner, damit er den Startbutton nicht berührt
+  // niedrige Handys quer: Knopf kleiner
   css += '@media(orientation:landscape) and (max-height:340px){'
     + '.pxa-btn,.pxa-reveal{bottom:4px}'
     + '.pxa-btn{width:34px;height:34px}'
@@ -121,7 +121,7 @@
   styleEl.textContent = css;
   document.head.appendChild(styleEl);
 
-  // Icons
+  // Zeichen
   var ic = {
     person: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6M12 10.3l-5 2.7M12 10.3l5 2.7M12 14l-3.5 6M12 14l3.5 6"/></svg>',
     schliessen: '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
@@ -141,7 +141,7 @@
     struktur: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
   };
 
-  // HTML aufbauen
+  // Aufbau
   var btn = document.createElement('button');
   btn.className = 'pxa-btn';
   btn.setAttribute('aria-label', 'Barrierefreiheit-Einstellungen öffnen');
@@ -202,7 +202,7 @@
     '<div class="pxa-foot">Die Familienpraxis - Bogenhausen<br>Gemeinschaftspraxis für Kinder- und Jugendmedizin<br>Dr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem</div>';
 
   function anhaengen(){
-    // neben body statt darin, damit Filter und Kontrast es nicht treffen
+    // neben body, nicht darin
     document.documentElement.appendChild(btn);
     document.documentElement.appendChild(panel);
     document.documentElement.appendChild(reveal);
@@ -412,7 +412,7 @@
     });
   }
 
-  // nur einmal starten, sonst zählt jeder Klick doppelt
+  // nur einmal starten
   var gestartet = false;
   function starteEinmal(){
     if(gestartet) return;

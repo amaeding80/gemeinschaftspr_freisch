@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Die Familienpraxis - Bogenhausen · Gemeinschaftspraxis für Kinder- und Jugendmedizin · Dr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem</title>
-<meta name="description" content="Kinder- und Jugendmedizin in München Bogenhausen. Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2 — persönlich, mit Zeit und Erfahrung seit 1998. Freischützstraße 9, 81927 München.">
+<meta name="description" content="Kinder- und Jugendmedizin in München Bogenhausen. Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2, persönlich, mit Zeit und Erfahrung seit 1998. Freischützstraße 9, 81927 München.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Die Familienpraxis - Bogenhausen · Gemeinschaftspraxis für Kinder- und Jugendmedizin · Dr. med. Heike Boerschmann, Dr. med. Susanne Gandenberger-Bachem">
-<meta property="og:description" content="Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2 — persönlich, mit Zeit und Erfahrung seit 1998. Freischützstraße 9, 81927 München.">
+<meta property="og:description" content="Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2, persönlich, mit Zeit und Erfahrung seit 1998. Freischützstraße 9, 81927 München.">
 <meta property="og:image" content="hero.webp">
 <meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#124357">
@@ -431,7 +431,7 @@ body {
   align-items: flex-start;
   margin-bottom: 22px;
 }
-/* Handy: Foto von Dr. Boerschmann rechts, Text links */
+/* Handy: Foto rechts, Text links */
 .aerztin-rechts {
   flex-direction: row-reverse;
 }
@@ -460,7 +460,7 @@ body {
   max-width: none;
   height: auto;
 }
-/* Aerztinnenfotos sind schon gleich zugeschnitten (4:5) */
+/* Aerztinnenfotos 4:5 */
 .foto-susanne,
 .foto-jennifer,
 .foto-heike { width: 100%; left: 0; top: 0; }
@@ -520,10 +520,10 @@ body {
   line-height: 1.3;
 }
 
-/* Button und Kontakt in einer Zeile, auch auf schmalen Handys */
+/* Knopf und Kontakt in einer Zeile */
 .team-aktion {
   display: flex;
-  flex-wrap: wrap; /* bei schmalen Handys rutscht der Kontakt-Link in die nächste Zeile */
+  flex-wrap: wrap; /* schmale Handys: Kontakt in die nächste Zeile */
   row-gap: 12px;
   align-items: center;
   gap: 6px;
@@ -553,7 +553,7 @@ body {
   display: none;
 }
 
-/* Ab Tablet: zwei Spalten, alle Aerztinnen gleich groß */
+/* ab Tablet zwei Spalten */
 @media (min-width: 820px) {
   .aerztinnen {
     display: grid;
@@ -622,7 +622,7 @@ body {
   }
 }
 
-/* Handy: Team-Aktion in einer Zeile, nichts untereinander */
+/* Handy: Team-Aktion in einer Zeile */
 @media (max-width: 767px) {
   .team-aktion {
     flex-wrap: nowrap;
@@ -643,7 +643,7 @@ body {
   .team-doctolib-lang { display: none; }
   .team-doctolib-kurz { display: inline; }
 
-  /* Kontakt als Outline-Button daneben, gleiche Hoehe */
+  /* Kontakt-Knopf daneben */
   .team-aktion .team-kontakt {
     display: inline-flex;
     align-items: center;
@@ -1546,7 +1546,7 @@ body.gb-modal-open {
   padding: 15px 10px;
   border-radius: 0;
   position: relative;
-  /* dauerhaft duenner Unterstrich, damit der Link erkennbar ist */
+  /* duenner Unterstrich am Link */
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -2092,7 +2092,7 @@ body.gb-modal-open {
   background: #fdf0eb;
   color: #b64a28;
 }
-/* Badge rechts, ohne den Titel zu verschieben */
+/* Badge rechts */
 .srv-row-video {
   position: relative;
   text-align: center;
@@ -2557,7 +2557,7 @@ body.gb-modal-open {
     object-fit: cover;
     display: block;
   }
-  /* Logo-Kreis auf dem Handy, transparent, feiner Rand (Dez. 2026) */
+  /* Logo-Kreis auf dem Handy */
   .logo-mob-badge {
     display: block !important;
     width: 58px;
@@ -2935,7 +2935,7 @@ body.gb-modal-open {
   line-height: 1.3;
   white-space: nowrap;
 }
-/* letzte Zeile in den Altersfeldern, zeigt dass man tippen kann */
+/* letzte Zeile in den Altersfeldern */
 .lv-chip-mehr {
   font-size: 14px;
   font-weight: 600;
@@ -2944,7 +2944,7 @@ body.gb-modal-open {
   padding-top: 8px;
   line-height: 1.3;
 }
-/* kurzer Hinweis, was U und J bedeutet */
+/* Hinweis zu U und J */
 .lv-hinweis {
   flex: 1 1 100%;
   width: 100%;
@@ -2954,7 +2954,7 @@ body.gb-modal-open {
   color: #576a75;
   max-width: 42em;
 }
-/* steht über den Kacheln, damit klar ist, dass sie anklickbar sind */
+/* Hinweis über den Kacheln */
 .lv-tipp {
   flex: 1 1 100%;
   width: 100%;
@@ -2972,7 +2972,7 @@ body.gb-modal-open {
     font-size: 15px;
   }
 }
-/* Desktop: alle Alterskacheln gleich groß, alle in einer Reihe */
+/* Desktop: Alterskacheln in einer Reihe */
 @media (min-width: 1025px) {
   .lv-chips {
     display: grid;
@@ -2989,7 +2989,7 @@ body.gb-modal-open {
     font-size: 14px;
   }
 }
-/* kleinere Desktops: zu wenig Platz für sieben Kacheln, deshalb Wischreihe */
+/* kleinere Desktops: Wischreihe */
 @media (min-width: 1025px) and (max-width: 1199px) {
   .lv-chips {
     display: flex;
@@ -5349,7 +5349,7 @@ body.gb-modal-open {
     margin-top: 0;
     margin-bottom: 10px;
   }
-  /* Blauer Fußbereich: Praxisname und Anschrift auch auf dem Handy zeigen */
+  /* Fußbereich: Name und Anschrift auf dem Handy */
   .footer-col:nth-child(1) {
     display: flex !important;
   }
@@ -5400,7 +5400,7 @@ body.gb-modal-open {
   .hero-fisch {
     display: none !important;
   }
-  /* Blauer Fußbereich: Praxisname und Anschrift auch auf dem Tablet hoch zeigen */
+  /* Fußbereich: Name und Anschrift auf dem Tablet hoch */
   .footer-cols {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -5575,7 +5575,7 @@ body.gb-modal-open {
     padding: 10px 86px 10px 0;
   }
   .hero-start .hero-frame {
-    /* Bild passt in die Bildschirmhöhe, damit unten nichts abgeschnitten wird */
+    /* Bild in Bildschirmhöhe halten */
     width: min(34vw, calc((100svh - 100px) * 0.8));
     max-width: 260px;
   }
@@ -5926,7 +5926,7 @@ body.gb-modal-open {
     text-underline-offset: 3px !important;
     min-height: auto !important;
     align-items: center;
-    /* darf umbrechen, damit der Link nicht ins Foto ragt */
+    /* Link darf umbrechen */
     white-space: normal;
     min-width: 0;
   }
@@ -6253,7 +6253,7 @@ body.gb-modal-open {
   border-left-color: #b64a28 !important;
 }
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
-  /* Tablet hoch: Alterskacheln als Wischreihe wie auf dem Handy */
+  /* Tablet hoch: Alterskacheln als Wischreihe */
   .lv-chips {
     display: flex !important;
     flex-wrap: nowrap;
@@ -7056,7 +7056,7 @@ img, picture {
     z-index: 999;
     gap: 6px;
     width: auto !important;
-    /* Buttons einzeln, ohne gemeinsamen Kasten */
+    /* Buttons einzeln */
   }
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn {
     border-radius: 12px 0 0 12px !important;
@@ -7079,7 +7079,7 @@ img, picture {
     background: #1e6aa0 !important;
     color: #fff !important;
     text-decoration: none !important;
-    /* Heller Ring, sonst verschwindet der Button im blauen Footer */
+    /* Heller Ring um den Knopf im Footer */
     box-shadow: -2px 3px 12px rgba(0, 0, 0, 0.16), 0 0 0 2px #f7f1e8, 0 0 0 3.5px #1e6aa0;
   }
   .hero-tab-btns.gb-tabs-visible .hero-tab-btn-video {
@@ -7210,7 +7210,7 @@ a.map-btn {
     margin-bottom: 24px;
   }
 }
-/* Kürzel in den Altersfeldern auch auf schmalen Schirmen zeigen */
+/* Alterskürzel auch auf schmalen Schirmen */
 @media (max-width: 1024px) {
   .lv-chip-sub {
     display: block !important;
@@ -7220,7 +7220,7 @@ a.map-btn {
     flex-shrink: 0 !important;
   }
 }
-/* Handy quer: eine Reihe zum Wischen, links Platz für den runden Button */
+/* Handy quer: Wischreihe, links Platz für den Knopf */
 @media (orientation: landscape) and (max-height: 600px) {
   .lv-chips {
     flex-wrap: nowrap;
@@ -7238,7 +7238,7 @@ a.map-btn {
   }
 }
 
-/* Akute Beschwerden: Mail-Link und Bereitschaftsdienst */
+/* Akute Beschwerden */
 .kcta-mail {
   color: #1e6aa0;
   overflow-wrap: anywhere;
@@ -7257,7 +7257,7 @@ a.map-btn {
   text-decoration: none;
 }
 
-/* Team: fuenf Personen, bis 1023px 3 + 2 mittig, ab 1024px eine Reihe */
+/* Team: bis 1023px 3+2, ab 1024px eine Reihe */
 .praxisteam-reihe {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -7293,13 +7293,13 @@ a.map-btn {
     font-size: 13px;
   }
 }
-/* rechts Platz fuer die Termin-Reiter lassen */
+/* rechts Platz für die Termin-Reiter */
 @media (min-width: 820px) and (max-width: 1279px) {
   .praxisteam-reihe {
     padding-right: 40px;
   }
 }
-/* fuenf nebeneinander erst ab 1280px, darunter drei und zwei */
+/* fuenf nebeneinander ab 1280px */
 @media (min-width: 1280px) {
   .praxisteam-reihe {
     grid-template-columns: repeat(5, 1fr);
@@ -7311,7 +7311,7 @@ a.map-btn {
   }
 }
 
-/* Video-Reiter beim Handy im Querformat, wie bei Tablet und Desktop; weiter oben, damit der runde Termin-Knopf unten frei bleibt */
+/* Video-Reiter im Querformat weiter oben */
 @media (orientation: landscape) and (max-height: 500px) {
   .hero-tab-btns.gb-tabs-visible {
     display: flex;
@@ -7349,7 +7349,7 @@ a.map-btn {
   }
 }
 
-/* Termin-Reiter rechts: Doctolib dazuschreiben, erst ab 1400px breit */
+/* Termin-Reiter: Doctolib erst ab 1400px */
 @media (min-width: 768px) {
   .hero-tab-btns.gb-tabs-visible {
     align-items: flex-end;
@@ -7380,7 +7380,7 @@ a.map-btn {
   }
 }
 
-/* Bilder nicht per Rechtsklick oder langem Druecken speichern */
+/* Bilder nicht speichern */
 img, picture {
   -webkit-user-drag: none;
   -webkit-user-select: none;
@@ -7388,8 +7388,8 @@ img, picture {
   -webkit-touch-callout: none;
 }
 
-/* Ärztinnen: fachliche Stationen und Mail-Button */
-/* Werdegang zum Aufklappen, damit der Text am Handy kurz bleibt */
+/* Aerztinnen: Stationen und Mail */
+/* Werdegang zum Aufklappen */
 .aerztin-werdegang {
   margin-top: 6px;
 }
@@ -7413,7 +7413,7 @@ img, picture {
   margin-bottom: 3px;
 }
 .aerztin-stationen li::before {
-  content: "–";
+  content: "-";
   position: absolute;
   left: 0;
 }
@@ -7433,7 +7433,7 @@ img, picture {
   color: #fff;
 }
 
-/* Video-Reiter blendet beim Erscheinen weich ein */
+/* Video-Reiter blendet ein */
 @keyframes reiter-einblenden {
   from { opacity: 0; transform: translateX(30px); }
   to { opacity: 1; transform: translateX(0); }
@@ -7442,13 +7442,13 @@ img, picture {
   animation: reiter-einblenden 0.3s ease;
 }
 
-/* Doctolib-Button am Rand: Handy hoch gar nicht (die untere Leiste hat ihn), sonst erst nach dem Startbereich */
+/* Doctolib-Leiste: Handy hoch aus, sonst nach dem Startbereich */
 @media (max-width: 767px) and (orientation: portrait) {
   .doctolib-leiste {
     display: none;
   }
 }
-/* Handy quer: oben am Rand, darunter der Video-Reiter, unten bleiben die runden Knöpfe frei */
+/* Handy quer: Leiste oben, Knöpfe unten frei */
 @media (orientation: landscape) and (max-height: 500px) {
   .doctolib-leiste {
     top: 66px;
@@ -7456,7 +7456,7 @@ img, picture {
   }
 }
 
-/* Fisch vorerst ausgeblendet (Wunsch Praxis, Dez. 2026) – Code bleibt, zum Zurückholen diese Regel löschen */
+/* Fisch ausgeblendet. Zum Einblenden diese Regel löschen. */
 .hero-fisch,
 .fisch-mob-badge {
   display: none !important;
@@ -7468,7 +7468,7 @@ img, picture {
 }
 */
 
-/* Hinweis an der Telefonnummer, ohne den Akut-Text zu aendern */
+/* Hinweis an der Telefonnummer */
 .kcta-tel-hinweis {
   font-size: 15px;
   line-height: 1.55;
@@ -7482,14 +7482,14 @@ img, picture {
   margin: 10px 0 0;
 }
 
-/* Seite dahinter bleibt stehen, solange das Fax-Fenster offen ist */
+/* Seite steht, solange das Fax-Fenster offen ist */
 body.fax-offen {
   position: fixed;
   left: 0;
   right: 0;
   overflow: hidden;
 }
-/* Barriere-Knopf ausblenden, solange das Fax-Fenster offen ist */
+/* Barriere-Knopf aus, solange Fax offen ist */
 body.fax-offen ~ .pxa-btn,
 body.fax-offen ~ .pxa-reveal,
 body.fax-offen ~ .pxa-panel {
@@ -7499,7 +7499,7 @@ body.fax-offen ~ .pxa-panel {
   overscroll-behavior: contain;
 }
 
-/* Schließen-Kreuz des Fax-Fensters immer oben sichtbar */
+/* Schließen-Kreuz vom Fax oben */
 .sfx-zu {
   position: fixed;
   top: 8px;
@@ -7526,11 +7526,11 @@ body.fax-offen ~ .pxa-panel {
     max-height: 100% !important;
   }
 }
-/* praxisecht-Hinweis: Desktop rechts in der Spalte, Handy über Impressum, Tablet hoch unten */
+/* praxisecht-Hinweis je nach Breite */
 .footer-pe-unten {
   display: none;
 }
-/* Jahr nur auf dem Handy neben Datenschutz, unten verdeckt es sonst der runde Button */
+/* Jahr auf dem Handy neben Datenschutz */
 .footer-jahr-mobil {
   display: none;
   color: rgba(255, 255, 255, 0.75);
@@ -7565,7 +7565,7 @@ body.fax-offen ~ .pxa-panel {
     display: inline-flex;
   }
 }
-/* Ablauf im blauen Termin-Kasten, füllt die freie Fläche */
+/* Ablauf im Termin-Kasten */
 .kcta-ablauf {
   margin-top: 36px;
   padding-top: 28px;
@@ -7617,7 +7617,7 @@ body.fax-offen ~ .pxa-panel {
   }
 }
 
-/* Doctolib-Button im Startbereich: Größe und Form wie der frühere braune Button, Schrift und Logo in Terracotta, Rand in Doctolib-Blau */
+/* Doctolib-Knopf im Startbereich */
 .doctolib-knopf-hero {
   display: inline-flex;
   align-items: center;
@@ -7640,7 +7640,7 @@ body.fax-offen ~ .pxa-panel {
   background: #0c63a6;
 }
 
-/* Untere Leiste am Handy (nur Hochformat): rechte Hälfte ist ein Doctolib-Feld in voller Höhe */
+/* Handy-Leiste: rechte Hälfte Doctolib */
 .dock-termin-huelle {
   position: relative;
 }
@@ -7661,7 +7661,7 @@ body.fax-offen ~ .pxa-panel {
   .dock-termin-bisher {
     display: none;
   }
-  /* Doctolib-Blau über dem braunen Feld, ohne die bestehende Regel zu ändern */
+  /* Doctolib-Blau auf dem Feld */
   .dock-termin-huelle::before {
     content: "";
     position: absolute;
@@ -7698,7 +7698,7 @@ body.fax-offen ~ .pxa-panel {
   "url": "https://www.die-familienpraxis.de/",
   "logo": "https://www.die-familienpraxis.de/hero.webp",
   "image": "https://www.die-familienpraxis.de/hero.webp",
-  "description": "Kinder- und Jugendmedizin in München Bogenhausen. Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2 — persönlich, mit Zeit und Erfahrung seit 1998.",
+  "description": "Kinder- und Jugendmedizin in München Bogenhausen. Drei Ärztinnen begleiten Ihr Kind von der U2 bis zur J2, persönlich, mit Zeit und Erfahrung seit 1998.",
   "medicalSpecialty": "Pediatrics",
   "address": {
     "@type": "PostalAddress",
@@ -7774,7 +7774,7 @@ body.fax-offen ~ .pxa-panel {
 <main>
 
 <!-- Startbereich -->
-<div class="akut-mob-strip"><p>Akut? Bitte anrufen — Nummer unten.</p></div>
+<div class="akut-mob-strip"><p>Akut? Bitte anrufen, Nummer unten.</p></div>
 
 <section class="hero hero-start">
   <div class="hero-inner">
@@ -7792,10 +7792,10 @@ body.fax-offen ~ .pxa-panel {
         </span>
       </div>
       <h1 class="hero-h1">
-        Kinderarztpraxis —
+        Kinderarztpraxis:
         <span class="h1-s2">von der Vorsorge bis zur Jugend.</span>
       </h1>
-      <p class="hero-sub">Erste Untersuchung, Impfen, Jugendcheck — und Zeit für Ihre Fragen.</p>
+      <p class="hero-sub">Erste Untersuchung, Impfen, Jugendcheck und Zeit für Ihre Fragen.</p>
       <div class="hero-btns">
         <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" class="btn-primaer doctolib-knopf-hero" aria-label="Termin online über Doctolib buchen">
           <img src="bilder/doctolib-logo.png" alt="Doctolib" width="139" height="36">
@@ -7815,7 +7815,7 @@ body.fax-offen ~ .pxa-panel {
         <div class="hero-img-box">
           <picture>
             <source srcset="bilder/hero.webp" type="image/webp">
-            <img src="bilder/hero.jpg" alt="Dr. med. Heike Bachem mit Kind — Kinderarztpraxis Bogenhausen" loading="eager" fetchpriority="high">
+            <img src="bilder/hero.jpg" alt="Dr. med. Heike Bachem mit Kind, Kinderarztpraxis Bogenhausen" loading="eager" fetchpriority="high">
           </picture>
         </div>
       </div>
@@ -7844,46 +7844,46 @@ body.fax-offen ~ .pxa-panel {
     <div class="lv-chips">
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-1">
         <span class="lv-chip-name">Neugeborenes</span>
-        <span class="lv-chip-sub">U2 · 3.–10. Tag</span>
+        <span class="lv-chip-sub">U2 · 3.-10. Tag</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Baby</span>
-        <span class="lv-chip-sub">U3 · 4.–5. Woche</span>
-        <span class="lv-chip-sub">U4 · 3.–4. Monat</span>
-        <span class="lv-chip-sub">U5 · 6.–7. Monat</span>
+        <span class="lv-chip-sub">U3 · 4.-5. Woche</span>
+        <span class="lv-chip-sub">U4 · 3.-4. Monat</span>
+        <span class="lv-chip-sub">U5 · 6.-7. Monat</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-2">
         <span class="lv-chip-name">Kleinkind</span>
-        <span class="lv-chip-sub">U6 · 10.–12. Monat</span>
+        <span class="lv-chip-sub">U6 · 10.-12. Monat</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kindergarten</span>
-        <span class="lv-chip-sub">U7 · 21.–24. Monat</span>
-        <span class="lv-chip-sub">U8 · 46.–48. Monat</span>
+        <span class="lv-chip-sub">U7 · 21.-24. Monat</span>
+        <span class="lv-chip-sub">U8 · 46.-48. Monat</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-3">
         <span class="lv-chip-name">Kind</span>
-        <span class="lv-chip-sub">U9 · 60.–64. Monat</span>
+        <span class="lv-chip-sub">U9 · 60.-64. Monat</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-4">
         <span class="lv-chip-name">Schulkind</span>
-        <span class="lv-chip-sub">U10 · 7–8 Jahre</span>
-        <span class="lv-chip-sub">U11 · 9–10 Jahre</span>
+        <span class="lv-chip-sub">U10 · 7-8 Jahre</span>
+        <span class="lv-chip-sub">U11 · 9-10 Jahre</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <a href="#leistungen" class="lv-chip" data-open="ph-btn-5">
         <span class="lv-chip-name">Jugendliche</span>
-        <span class="lv-chip-sub">J1 · 12–14 Jahre</span>
-        <span class="lv-chip-sub">J2 · 16–17 Jahre</span>
+        <span class="lv-chip-sub">J1 · 12-14 Jahre</span>
+        <span class="lv-chip-sub">J2 · 16-17 Jahre</span>
         <span class="lv-chip-mehr">Mehr dazu</span>
       </a>
       <button class="lv-chip lv-chip-zurueck" onclick="document.querySelector('.lv-chips').scrollTo({left:0,behavior:'smooth'})" aria-label="Zurück">
-        <span class="lv-chip-name" style="color:#1e6aa0">← Zurück</span>
+        <span class="lv-chip-name" style="color:#1e6aa0">Zurück</span>
       </button>
     </div>
     <p class="lv-wischen-hint" aria-hidden="true">
@@ -7960,7 +7960,7 @@ body.fax-offen ~ .pxa-panel {
         <div class="aerztin-text">
           <p class="aerztin-rolle">Angestellte Fachärztin für Kinder- und Jugendmedizin</p>
           <h3 class="aerztin-name">Dr. med. Jennifer Bichler</h3>
-          <p class="aerztin-satz">Hört zu, erklärt verständlich — für die Kleinen und die Größeren.</p>
+          <p class="aerztin-satz">Hört zu, erklärt verständlich, für die Kleinen und die Größeren.</p>
           <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="aerztin-mail">Email schicken</a>
         </div>
       </div>
@@ -8014,7 +8014,7 @@ body.fax-offen ~ .pxa-panel {
     <div class="wua-text">
       <p class="sek-label">Was uns ausmacht</p>
       <h2 class="wua-h2">Das Wichtigste ist.</h2>
-      <p class="wua-intro">Wenn Ihr Kind krank ist oder Sie unsicher sind, nehmen wir uns Zeit — für Ihr Kind, für Ihre Fragen und für Entscheidungen, die Sie mittragen können.</p>
+      <p class="wua-intro">Wenn Ihr Kind krank ist oder Sie unsicher sind, nehmen wir uns Zeit für Ihr Kind, für Ihre Fragen und für Entscheidungen, die Sie mittragen können.</p>
       <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="wua-post-link" title="Schick uns Post">
         <div class="wua-postkarte">
           <div class="wua-pk-lines"><span></span><span></span><span></span></div>
@@ -8134,7 +8134,7 @@ body.fax-offen ~ .pxa-panel {
         <span>Zurück</span>
       </div>
     </div>
-    <!-- Weitere Bilder nur in der Großansicht, nicht im Raster. Neue Einträge hier ergänzen. -->
+    <!-- Weitere Bilder nur in der Großansicht. Neue Einträge hier ergänzen. -->
     <ul class="ek-mehr" hidden>
       <!--
       <li>
@@ -8169,14 +8169,14 @@ body.fax-offen ~ .pxa-panel {
           <div class="ph-left"><div class="ph-name-group">
             <span class="ph-name">Das Neugeborene</span>
             <span class="ph-age">Baby · erste Wochen</span>
-            <small class="ph-small">U2 — kurz nach der Geburt, ganz entspannt.</small>
+            <small class="ph-small">U2: kurz nach der Geburt, ganz entspannt.</small>
           </div></div>
           <svg class="ph-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="ph-body" id="ph1" role="region" aria-labelledby="ph-btn-1" aria-hidden="true">
           <div class="ph-bi"><div class="ph-bi-inner">
             <div class="ph-tags">
-              <span class="ph-tag">U2 – Neugeborenenuntersuchung (3.–10. Lebenstag)</span>
+              <span class="ph-tag">U2 - Neugeborenenuntersuchung (3.-10. Lebenstag)</span>
               <span class="ph-tag">Still- und Ernährungsberatung</span>
               <span class="ph-tag">Hüftultraschall</span>
               <span class="ph-tag">Hörtest (Tympanometrie)</span>
@@ -8191,14 +8191,14 @@ body.fax-offen ~ .pxa-panel {
           <div class="ph-left"><div class="ph-name-group">
             <span class="ph-name">Das Kleinkind</span>
             <span class="ph-age">Baby &amp; Kleinkind · erstes Lebensjahr</span>
-            <small class="ph-small">U3–U6 — Impfungen, Entwicklung, Ernährung.</small>
+            <small class="ph-small">U3-U6: Impfungen, Entwicklung, Ernährung.</small>
           </div></div>
           <svg class="ph-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="ph-body" id="ph2" role="region" aria-labelledby="ph-btn-2" aria-hidden="true">
           <div class="ph-bi"><div class="ph-bi-inner">
             <div class="ph-tags">
-              <span class="ph-tag">Vorsorgeuntersuchungen U3–U6</span>
+              <span class="ph-tag">Vorsorgeuntersuchungen U3-U6</span>
               <span class="ph-tag">Schutzimpfungen nach STIKO</span>
               <span class="ph-tag">Erinnerungsservice für Vorsorge- &amp; Impftermine</span>
               <span class="ph-tag">Entwicklungstests</span>
@@ -8218,14 +8218,14 @@ body.fax-offen ~ .pxa-panel {
           <div class="ph-left"><div class="ph-name-group">
             <span class="ph-name">Das Kindergartenkind</span>
             <span class="ph-age">Kleinkind &amp; Kindergarten</span>
-            <small class="ph-small">U7–U9 — Sprache, Motorik, Kindergartenuntersuchung.</small>
+            <small class="ph-small">U7-U9: Sprache, Motorik, Kindergartenuntersuchung.</small>
           </div></div>
           <svg class="ph-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="ph-body" id="ph3" role="region" aria-labelledby="ph-btn-3" aria-hidden="true">
           <div class="ph-bi"><div class="ph-bi-inner">
             <div class="ph-tags">
-              <span class="ph-tag">Vorsorgeuntersuchungen U7–U9 inkl. U7a</span>
+              <span class="ph-tag">Vorsorgeuntersuchungen U7-U9 inkl. U7a</span>
               <span class="ph-tag">Ausführliche Kindergartenuntersuchung</span>
               <span class="ph-tag">Allergologie &amp; Hyposensibilisierung / spezifische Immuntherapie</span>
               <span class="ph-tag">Ultraschall (Schilddrüse, Bauchraum)</span>
@@ -8240,7 +8240,7 @@ body.fax-offen ~ .pxa-panel {
           <div class="ph-left"><div class="ph-name-group">
             <span class="ph-name">Das Schulkind</span>
             <span class="ph-age">Grundschule</span>
-            <small class="ph-small">U10 &amp; U11 — Sport, ADHS, Schulgesundheit.</small>
+            <small class="ph-small">U10 &amp; U11: Sport, ADHS, Schulgesundheit.</small>
           </div></div>
           <svg class="ph-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -8264,7 +8264,7 @@ body.fax-offen ~ .pxa-panel {
           <div class="ph-left"><div class="ph-name-group">
             <span class="ph-name">Das Jugend-Alter</span>
             <span class="ph-age">Jugendliche</span>
-            <small class="ph-small">J1 &amp; J2 — auf Wunsch auch vertraulich ohne Eltern.</small>
+            <small class="ph-small">J1 &amp; J2: auf Wunsch auch vertraulich ohne Eltern.</small>
           </div></div>
           <svg class="ph-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -8279,7 +8279,7 @@ body.fax-offen ~ .pxa-panel {
             </div>
             <a class="ph-ext-link" href="https://www.paedexpert.de" target="_blank" rel="noopener noreferrer">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              PädExpert — telemedizinischer Fachärzte-Expertenrat
+              PädExpert: telemedizinischer Fachärzte-Expertenrat
             </a>
           </div></div>
         </div>
@@ -8290,10 +8290,10 @@ body.fax-offen ~ .pxa-panel {
           <p class="uj-card-title">Was bedeuten U und J?</p>
           <p class="uj-card-intro">U und J sind Vorsorge-Termine beim Kinderarzt.<br>U = Untersuchung für Kinder. J = Untersuchung für Jugendliche.</p>
           <ul class="uj-card-list">
-            <li><span class="uj-kz">U2–U9</span><span class="uj-tx">erste Wochen bis Kita und Schulstart</span></li>
-            <li><span class="uj-kz">U10 / U11</span><span class="uj-tx">Grundschule (etwa 7–10 Jahre)</span></li>
-            <li><span class="uj-kz">J1 · 12–14 J.</span><span class="uj-tx">Körper, Gefühle, Alltag</span></li>
-            <li><span class="uj-kz">J2 · 16–17 J.</span><span class="uj-tx">du kannst auch allein kommen</span></li>
+            <li><span class="uj-kz">U2-U9</span><span class="uj-tx">erste Wochen bis Kita und Schulstart</span></li>
+            <li><span class="uj-kz">U10 / U11</span><span class="uj-tx">Grundschule (etwa 7-10 Jahre)</span></li>
+            <li><span class="uj-kz">J1 · 12-14 J.</span><span class="uj-tx">Körper, Gefühle, Alltag</span></li>
+            <li><span class="uj-kz">J2 · 16-17 J.</span><span class="uj-tx">du kannst auch allein kommen</span></li>
           </ul>
         </div>
       </div>
@@ -8313,8 +8313,8 @@ body.fax-offen ~ .pxa-panel {
     <div class="kcta-box kcta-online">
       <span class="kcta-pill">Planbare Termine</span>
       <h3 class="kcta-h">Termin online buchen</h3>
-      <p class="kcta-txt">Vorsorge, Impfung oder geplanter Besuch — bequem über Doctolib buchbar, rund um die Uhr.</p>
-      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="kcta-btn">Online-Termin über Doctolib →</a>
+      <p class="kcta-txt">Vorsorge, Impfung oder geplanter Besuch, bequem über Doctolib buchbar, rund um die Uhr.</p>
+      <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin" target="_blank" rel="noopener noreferrer" class="kcta-btn">Online-Termin über Doctolib</a>
       <div class="kcta-ablauf">
         <p class="kcta-ablauf-h">So einfach geht's</p>
         <ol>
@@ -8329,8 +8329,8 @@ body.fax-offen ~ .pxa-panel {
       <span class="kcta-pill">Akute Beschwerden</span>
       <h3 class="kcta-h">Bitte rufen Sie uns direkt an</h3>
       <p class="kcta-txt">Bitte rufen Sie uns bei akuten Beschwerden direkt an. Sollten Sie uns telefonisch nicht erreichen, können Sie uns zusätzlich eine E-Mail an <a href="mailto:termine-kinderpraxis@die-familienpraxis.de" class="kcta-mail">termine-kinderpraxis@<wbr>die-familienpraxis.de</a> schreiben. E-Mails können wir häufig schneller beantworten.</p>
-      <a href="tel:+498993948730" class="kcta-btn">089 – 93 94 87 3</a>
-      <!-- Bereitschaftsdienst auch hier, nicht nur bei den Schließzeiten -->
+      <a href="tel:+498993948730" class="kcta-btn">089 - 93 94 87 3</a>
+      <!-- Bereitschaftsdienst -->
       <p class="kcta-notdienst">Bei dringenden medizinischen Beschwerden, die nicht bis zur nächsten erreichbaren ärztlichen Versorgung warten können, wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter <a href="tel:116117">116117</a>. In lebensbedrohlichen Notfällen wählen Sie bitte unmittelbar die <a href="tel:112">112</a>. Warten Sie in diesen Fällen nicht auf eine Rückmeldung per Telefon oder E-Mail.</p>
     </div>
   </div>
@@ -8341,15 +8341,15 @@ body.fax-offen ~ .pxa-panel {
       <p class="k-col-head">Öffnungszeiten</p>
       <table class="oz-table" aria-label="Öffnungszeiten">
         <tbody>
-          <tr class="oz-tr" id="oz-mo"><th scope="row">Montag</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
-          <tr class="oz-tr" id="oz-di"><th scope="row">Dienstag</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
-          <tr class="oz-tr" id="oz-mi"><th scope="row">Mittwoch</th><td>09–12<span class="heute-pill">Heute</span></td></tr>
-          <tr class="oz-tr" id="oz-do"><th scope="row">Donnerstag</th><td>09–12 · 15–18<span class="heute-pill">Heute</span></td></tr>
-          <tr class="oz-tr" id="oz-fr"><th scope="row">Freitag</th><td>09–12<span class="heute-pill">Heute</span></td></tr>
+          <tr class="oz-tr" id="oz-mo"><th scope="row">Montag</th><td>09-12 · 15-18<span class="heute-pill">Heute</span></td></tr>
+          <tr class="oz-tr" id="oz-di"><th scope="row">Dienstag</th><td>09-12 · 15-18<span class="heute-pill">Heute</span></td></tr>
+          <tr class="oz-tr" id="oz-mi"><th scope="row">Mittwoch</th><td>09-12<span class="heute-pill">Heute</span></td></tr>
+          <tr class="oz-tr" id="oz-do"><th scope="row">Donnerstag</th><td>09-12 · 15-18<span class="heute-pill">Heute</span></td></tr>
+          <tr class="oz-tr" id="oz-fr"><th scope="row">Freitag</th><td>09-12<span class="heute-pill">Heute</span></td></tr>
         </tbody>
       </table>
       <p class="oz-note">Außerhalb: <a href="tel:116117">116&nbsp;117</a></p>
-      <!-- Maps-Eintrag Die Familienpraxis, nicht der Adress-Pin in Johanneskirchen -->
+      <!-- Maps-Eintrag der Familienpraxis -->
       <a href="https://www.google.com/maps/search/?api=1&query=Die+Familienpraxis+Freisch%C3%BCtzstra%C3%9Fe+9+81927+M%C3%BCnchen&query_place_id=ChIJJ1LdsDx1nkcRr3YFeIR2eUI" target="_blank" rel="noopener noreferrer" class="map-btn map-btn--oz-col">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         In Google Maps öffnen
@@ -8379,11 +8379,11 @@ body.fax-offen ~ .pxa-panel {
       <p class="k-col-head">Erreichbarkeit</p>
       <div class="k-block">
         <p class="k-lbl">Telefonsprechzeiten</p>
-        <p class="k-val sm" style="font-size:13px;font-weight:400">Mo–Fr 8–10 Uhr<br>Mo–Do 15–18 Uhr<br><span style="font-size:12px;opacity:.75">Rückruf vereinbaren</span></p>
+        <p class="k-val sm" style="font-size:13px;font-weight:400">Mo-Fr 8-10 Uhr<br>Mo-Do 15-18 Uhr<br><span style="font-size:12px;opacity:.75">Rückruf vereinbaren</span></p>
       </div>
       <div class="k-block">
         <p class="k-lbl">Fax</p>
-        <p class="k-val sm" style="font-size:13px;font-weight:400"><a href="#online-schalter" data-sfx-trigger>089 – 93 94 87 40</a></p>
+        <p class="k-val sm" style="font-size:13px;font-weight:400"><a href="#online-schalter" data-sfx-trigger>089 - 93 94 87 40</a></p>
       </div>
       <div class="k-block">
         <p class="k-lbl">E-Mail</p>
@@ -8391,11 +8391,11 @@ body.fax-offen ~ .pxa-panel {
       </div>
       <div class="k-block" style="margin-top:10px">
         <p class="k-lbl">Videosprechstunde</p>
-        <p class="k-val" style="font-size:14px">nach Vereinbarung — <a href="videosprechstunde.html" style="color:#b64a28;text-decoration:none;font-weight:500">App &amp; Anleitung →</a></p>
+        <p class="k-val" style="font-size:14px">nach Vereinbarung: <a href="videosprechstunde.html" style="color:#b64a28;text-decoration:none;font-weight:500">App &amp; Anleitung</a></p>
       </div>
       <div class="k-block" style="margin-top:10px">
         <p class="k-lbl">Weitere Infos</p>
-        <p class="k-val" style="font-size:14px">Tipps zum Mitnehmen — <a href="infothek.html" style="color:#b64a28;text-decoration:none;font-weight:500">Für Eltern</a></p>
+        <p class="k-val" style="font-size:14px">Tipps zum Mitnehmen: <a href="infothek.html" style="color:#b64a28;text-decoration:none;font-weight:500">Für Eltern</a></p>
       </div>
 
     </div>
@@ -8519,7 +8519,7 @@ body.fax-offen ~ .pxa-panel {
       <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
       Online-Termin · Doctolib
     </a>
-      <!-- Original-Doctolib-Button, gleiche Vorlage wie rechts am Rand und im Startbereich -->
+      <!-- Doctolib-Knopf wie am Rand und im Startbereich -->
       <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" class="doctolib-knopf-dock" aria-label="Termin online über Doctolib buchen">
         <img src="bilder/doctolib-logo.png" alt="Doctolib" width="139" height="36">
         <span>Termin</span>
@@ -8548,8 +8548,7 @@ body.fax-offen ~ .pxa-panel {
 </script>
 <script>
 (function(){
-  // "Gleich Termin finden" im Dock: nur im Smartphone-Hochformat erst Termin/Video-Auswahl zeigen,
-  // in allen anderen Ansichten (Querformat, Tablet, Desktop) weiterhin direkt das Popup öffnen.
+  // Dock-Termin: Handy hoch zeigt die Auswahl, sonst direkt Doctolib
   window.handleDockTermin = function(e){
     var isPhonePortrait = window.matchMedia('(max-width:767px)').matches;
     if(!isPhonePortrait){
@@ -8614,7 +8613,7 @@ body.fax-offen ~ .pxa-panel {
 </aside>
 <button type="button" class="ft-reiter" id="ft-reiter" aria-label="Termin buchen öffnen" title="Termin buchen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="ft-reiter-text" aria-hidden="true">Termin</span></button>
 <script>
-// terminzettel: sichtbar ab dem Team, kurz weg bei Schick-uns-Post, weg beim Footer
+// Terminzettel ab Team, weg bei Post und Footer
 (function(){
   var zettel = document.getElementById('ft-zettel');
   var teamGrid  = document.getElementById('team');
@@ -8628,7 +8627,7 @@ body.fax-offen ~ .pxa-panel {
     // ab Ende Hero aktiv
     var hero = document.querySelector('.hero-start');
     var aktiv = hero ? bot(hero) < 0 : top(teamGrid) < vh * 0.85;
-    // kurz ausblenden während Schick-uns-Post-Button sichtbar ist
+    // ausblenden, solange der Post-Knopf da ist
     var postSichtbar = postBtn && top(postBtn) < vh * 0.85 && bot(postBtn) > 0;
     // ab Footer ausblenden
     var footerSichtbar = footer && top(footer) < vh * 0.6;
@@ -8641,7 +8640,7 @@ body.fax-offen ~ .pxa-panel {
 })();
 </script>
 <script>
-// Termin-Karte: im Team/Kontakt einklappen, Schließen merken, Reiter öffnet wieder
+// Termin-Karte bei Team und Kontakt einklappen
 (function(){
   var zettel = document.getElementById('ft-zettel');
   var reiter = document.getElementById('ft-reiter');
@@ -8671,7 +8670,7 @@ body.fax-offen ~ .pxa-panel {
     manuellAuf = true; status();
     var b = zettel.querySelector('.ft-zettel-btn'); if(b) b.focus();
   });
-  // Demo-Box: im Team/Kontakt und unter 1560px eingeklappt (sonst ragt sie in den Inhalt)
+  // Demo-Box einklappen bei Team, Kontakt und unter 1560px
   function demoStatus(){
     var demo = document.getElementById('gb-demo-bar');
     if(!demo) return;
@@ -8694,15 +8693,15 @@ body.fax-offen ~ .pxa-panel {
   status();
 })();
 
-// Seitliche Buttons (Doctolib und Video): im Startbereich versteckt, erst nach dem Scrollen sichtbar
+// Seitliche Buttons erst nach dem Startbereich
 (function(){
   var hero = document.querySelector('.hero.hero-start');
   var reiter = document.querySelector('.hero-tab-btns');
-  // Video-Reiter gibt es ab 768px und im Querformat, Handy hoch zeigt ihn nicht
+  // Video-Reiter ab 768px und im Querformat
   var mq = window.matchMedia('(min-width:768px), (orientation:landscape)');
   var imHero = true;
   function setzen(){
-    // die Doctolib-Leiste steht erst am Seitenende im Code, deshalb erst hier suchen
+    // Leiste steht erst am Seitenende
     var leiste = document.querySelector('.doctolib-leiste');
     if(leiste) leiste.classList.toggle('leiste-versteckt', imHero);
     if(reiter) reiter.classList.toggle('gb-tabs-visible', mq.matches && !imHero);
@@ -8728,7 +8727,7 @@ body.fax-offen ~ .pxa-panel {
 
 
 <script>
-// fisch nur im hero-bereich zeigen
+// Fisch nur im Startbereich zeigen
 (function(){
   var f = document.querySelector('.hero-fisch');
   if(!f) return;
@@ -8744,7 +8743,7 @@ body.fax-offen ~ .pxa-panel {
 </script>
 
 <div id="ek-lightbox" role="dialog" aria-modal="true">
-  <button id="ek-lb-close" aria-label="Schließen">&#x2715;</button>
+  <button id="ek-lb-close" aria-label="Schließen">x</button>
   <button id="ek-lb-prev" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
   <img id="ek-lb-img" src="" alt="">
   <button id="ek-lb-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -8793,7 +8792,7 @@ body.fax-offen ~ .pxa-panel {
       if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oeffnen(karten.indexOf(k)); }
     });
   });
-  // zusätzliche Bilder aus der Liste .ek-mehr (nur Großansicht)
+  // weitere Bilder nur in der Großansicht
   document.querySelectorAll('.ek-mehr li').forEach(function(li){
     karten.push(li);
   });
@@ -8825,9 +8824,9 @@ body.fax-offen ~ .pxa-panel {
 <!-- Demo-Leiste -->
 <div class="gb-demo-bar" id="gb-demo-bar">
   <button type="button" class="gb-demo-auf" onclick="var d=document.getElementById('gb-demo-bar');d.dataset.offen='1';d.classList.remove('gb-demo-eingeklappt')" aria-label="Demo-Anmeldung aufklappen">Demo</button>
-  <div class="gb-demo-label">Demo — so könnte die Anmeldung aussehen</div>
-  <button class="gb-demo-btn bestand" onclick="gbDemoBestand()">&#9654; Bestandspatient</button>
-  <button class="gb-demo-btn neu" onclick="gbDemoNeu()">&#9654; Neupatient + Anamnese</button>
+  <div class="gb-demo-label">Demo: so könnte die Anmeldung aussehen</div>
+  <button class="gb-demo-btn bestand" onclick="gbDemoBestand()">Bestandspatient</button>
+  <button class="gb-demo-btn neu" onclick="gbDemoNeu()">Neupatient + Anamnese</button>
 </div>
 
 <!-- Termin-Dialog -->
@@ -8836,7 +8835,7 @@ body.fax-offen ~ .pxa-panel {
     <div class="gb-head">
       <div class="gb-step-lbl" id="gb-step-lbl">Schritt 1 von 4</div>
       <h3 class="gb-title" id="gb-title">Anliegen w&#228;hlen</h3>
-      <button class="gb-close" onclick="gbClose()" aria-label="Schlie&#223;en">&#10005;</button>
+      <button class="gb-close" onclick="gbClose()" aria-label="Schlie&#223;en">x</button>
       <div class="gb-dots" id="gb-dots"></div>
     </div>
     <div class="gb-body" id="gb-body">
@@ -8865,7 +8864,7 @@ body.fax-offen ~ .pxa-panel {
           <div class="gb-radio" onclick="gbSelectRadio(this,'rc-anliegen')" data-val="vorsorge">
             <div class="gb-radio-dot"></div>
             <div>
-              <div class="gb-rlbl">Vorsorge (U1&#x2013;U9)</div>
+              <div class="gb-rlbl">Vorsorge (U1-U9)</div>
               <div class="gb-rdesc">Entwicklungscheck &amp; Fr&#252;herkennung</div>
             </div>
           </div>
@@ -8887,7 +8886,7 @@ body.fax-offen ~ .pxa-panel {
             <div class="gb-radio-dot"></div>
             <div>
               <div class="gb-rlbl">J1 Jugendcheck</div>
-              <div class="gb-rdesc">Gesundheitsuntersuchung 12&#x2013;14 Jahre</div>
+              <div class="gb-rdesc">Gesundheitsuntersuchung 12-14 Jahre</div>
             </div>
           </div>
           <div class="gb-radio" onclick="gbSelectRadio(this,'rc-anliegen')" data-val="sonstiges">
@@ -8903,7 +8902,7 @@ body.fax-offen ~ .pxa-panel {
       <!-- Neupatient: Kind und Eltern -->
       <div id="gb-s-kind-eltern" style="display:none">
         <div class="gb-skip-link">
-          <button type="button" onclick="gbAnamneseUeberspringen()">Anamnesebogen vor Ort ausfüllen &mdash; direkt weiter &rarr;</button>
+          <button type="button" onclick="gbAnamneseUeberspringen()">Anamnesebogen vor Ort ausfüllen, direkt weiter</button>
         </div>
         <div class="gb-section-card">
           <div class="gb-section-head">
@@ -8947,7 +8946,7 @@ body.fax-offen ~ .pxa-panel {
           </div>
           <div class="gb-row2">
             <div class="gb-form-row">
-              <label class="gb-label">Mutter / Elternteil 1 &#8212; Name</label>
+              <label class="gb-label">Mutter / Elternteil 1: Name</label>
               <input class="gb-input" id="ie-name1" placeholder="Vorname Nachname">
             </div>
             <div class="gb-form-row">
@@ -8957,7 +8956,7 @@ body.fax-offen ~ .pxa-panel {
           </div>
           <div class="gb-row2">
             <div class="gb-form-row">
-              <label class="gb-label">Vater / Elternteil 2 &#8212; Name</label>
+              <label class="gb-label">Vater / Elternteil 2: Name</label>
               <input class="gb-input" id="ie-name2" placeholder="optional">
             </div>
             <div class="gb-form-row">
@@ -8986,7 +8985,7 @@ body.fax-offen ~ .pxa-panel {
           </div>
           <div class="gb-form-row" style="margin-bottom:0">
             <label class="gb-label">Weitere Erziehungsberechtigte</label>
-            <input class="gb-input" id="ie-weitere" placeholder="z.&#x202F;B. Großeltern, Pflegeeltern &#8212; optional">
+            <input class="gb-input" id="ie-weitere" placeholder="z.&#x202F;B. Großeltern, Pflegeeltern, optional">
           </div>
         </div>
       </div>
@@ -9026,16 +9025,15 @@ body.fax-offen ~ .pxa-panel {
             <div class="gb-section-ico fisch"><img src="bilder/fisch-transparent.webp" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Ihre Daten bei uns</div>
-              <div class="gb-section-sub">Gefunden &#8212; bitte kurz bestätigen</div>
+              <div class="gb-section-sub">Gefunden, bitte kurz bestätigen</div>
             </div>
           </div>
-          <div class="gb-badge-ok">&#10003; Akte gefunden</div>
-          <!-- Platzhalter, später echte Patientendaten -->
+          <div class="gb-badge-ok">Akte gefunden</div>
           <div class="gb-kv-row"><span>Kind</span><span>Lena Mustermann, 09.03.2019</span></div>
           <div class="gb-kv-row"><span>Erziehungsberechtigte:r</span><span>Maria Mustermann</span></div>
           <div class="gb-kv-row"><span>Kontakt</span><span>+49 89 12345678</span></div>
           <div class="gb-kv-row"><span>Krankenkasse</span><span>AOK Bayern</span></div>
-          <button class="gb-update-link" id="gb-update-toggle" type="button" onclick="gbToggleUpdateForm()">&#9998; Etwas hat sich geändert &#8212; Angaben aktualisieren</button>
+          <button class="gb-update-link" id="gb-update-toggle" type="button" onclick="gbToggleUpdateForm()">Etwas hat sich geändert: Angaben aktualisieren</button>
           <div class="gb-update-form" id="gb-update-form">
             <div class="gb-row2">
               <div class="gb-form-row">
@@ -9062,7 +9060,7 @@ body.fax-offen ~ .pxa-panel {
             <div class="gb-section-ico"><img src="bilder/schaukel-still.png" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Heute am wichtigsten</div>
-              <div class="gb-section-sub">Ein Satz reicht &#8212; warum sind Sie da?</div>
+              <div class="gb-section-sub">Ein Satz reicht: warum sind Sie da?</div>
             </div>
           </div>
           <textarea class="gb-textarea gb-heute-textarea" id="ha-heute" placeholder="z.&#x202F;B. Husten seit 3 Tagen, Fieber gestern Abend &#8230;"></textarea>
@@ -9081,10 +9079,10 @@ body.fax-offen ~ .pxa-panel {
             <div class="gb-age-pill" onclick="gbPickAge(this)">Baby / Klein</div>
             <div class="gb-age-pill" onclick="gbPickAge(this)">Kita</div>
             <div class="gb-age-pill" onclick="gbPickAge(this)">Grundschule</div>
-            <div class="gb-age-pill" onclick="gbPickAge(this)">12&#8211;14</div>
-            <div class="gb-age-pill" onclick="gbPickAge(this)">16&#8211;17</div>
+            <div class="gb-age-pill" onclick="gbPickAge(this)">12-14</div>
+            <div class="gb-age-pill" onclick="gbPickAge(this)">16-17</div>
           </div>
-          <div class="gb-age-note">Bitte ankreuzen &#8212; in der finalen Version werden danach nur noch die passenden Fragen-Blöcke angezeigt.</div>
+          <div class="gb-age-note">Bitte ankreuzen. In der finalen Version werden danach nur noch die passenden Fragen-Blöcke angezeigt.</div>
         </div>
       </div>
 
@@ -9095,24 +9093,24 @@ body.fax-offen ~ .pxa-panel {
             <div class="gb-section-ico"><img src="bilder/schaukel-still.png" alt="" loading="lazy"></div>
             <div>
               <div class="gb-section-title">Wie geht es gerade?</div>
-              <div class="gb-section-sub">Für Ihr Kind &#8212; oder für Sie selbst als Jugendliche&#183;r (freiwillig)</div>
+              <div class="gb-section-sub">Für Ihr Kind oder für Sie selbst als Jugendliche&#183;r (freiwillig)</div>
             </div>
           </div>
           <div class="gb-mood-row" id="mood-grid">
             <div class="gb-mood-opt" onclick="gbPickMood(this)" data-val="sehr-gut">
-              <div class="gb-mood-emoji">&#128516;</div><div class="gb-mood-lbl">Sehr gut</div>
+              <div class="gb-mood-lbl">Sehr gut</div>
             </div>
             <div class="gb-mood-opt" onclick="gbPickMood(this)" data-val="gut">
-              <div class="gb-mood-emoji">&#128578;</div><div class="gb-mood-lbl">Gut</div>
+              <div class="gb-mood-lbl">Gut</div>
             </div>
             <div class="gb-mood-opt" onclick="gbPickMood(this)" data-val="geht-so">
-              <div class="gb-mood-emoji">&#128528;</div><div class="gb-mood-lbl">Geht so</div>
+              <div class="gb-mood-lbl">Geht so</div>
             </div>
             <div class="gb-mood-opt" onclick="gbPickMood(this)" data-val="nicht-so-gut">
-              <div class="gb-mood-emoji">&#128577;</div><div class="gb-mood-lbl">Nicht so gut</div>
+              <div class="gb-mood-lbl">Nicht so gut</div>
             </div>
             <div class="gb-mood-opt" onclick="gbPickMood(this)" data-val="schlecht">
-              <div class="gb-mood-emoji">&#128546;</div><div class="gb-mood-lbl">Schlecht</div>
+              <div class="gb-mood-lbl">Schlecht</div>
             </div>
           </div>
         </div>
@@ -9125,7 +9123,7 @@ body.fax-offen ~ .pxa-panel {
           Sie k&#246;nnen den Bogen auch vor Ort ausf&#252;llen.
         </div>
         <div class="gb-skip-link">
-          <button onclick="gbAnamneseUeberspringen()" type="button">Bogen vor Ort ausf&#252;llen &mdash; direkt weiter &rarr;</button>
+          <button onclick="gbAnamneseUeberspringen()" type="button">Bogen vor Ort ausf&#252;llen, direkt weiter</button>
         </div>
         <div class="gb-form-row">
           <label class="gb-label">Bekannte Allergien / Unvertr&#228;glichkeiten</label>
@@ -9156,14 +9154,14 @@ body.fax-offen ~ .pxa-panel {
             <canvas id="gb-sig-canvas"></canvas>
             <button class="gb-sig-clear" onclick="gbClearSignatur()" type="button">Löschen</button>
           </div>
-          <p class="gb-sig-hint">Mit Finger (Touchscreen) oder Maus unterschreiben — einfache elektronische Signatur gem. eIDAS.</p>
+          <p class="gb-sig-hint">Mit Finger (Touchscreen) oder Maus unterschreiben. Einfache elektronische Signatur gem. eIDAS.</p>
         </div>
       </div>
 
       <!-- Schritt 2: Termin wählen, Demo für Doctolib -->
       <div id="gb-s2" style="display:none">
         <div class="gb-slot-hint">
-          &#127358; Demo-Ansicht — Termine werden nach Doctolib-Verbindung live geladen.
+          Demo-Ansicht: Termine werden nach Doctolib-Verbindung live geladen.
           <div class="gb-doctoli-badge"><span class="gb-doctoli-dot"></span> Doctolib-Integration vorbereitet</div>
         </div>
         <div id="gb-slots-container"></div>
@@ -9218,8 +9216,8 @@ body.fax-offen ~ .pxa-panel {
 
     </div><!-- Ende Dialog-Inhalt -->
     <div class="gb-foot" id="gb-foot">
-      <button class="gb-btn-back" id="gb-back" onclick="gbBack()" style="visibility:hidden">&#x2190; Zur&#252;ck</button>
-      <button class="gb-btn-next" id="gb-next" onclick="gbNext()">Weiter &#x2192;</button>
+      <button class="gb-btn-back" id="gb-back" onclick="gbBack()" style="visibility:hidden">Zur&#252;ck</button>
+      <button class="gb-btn-next" id="gb-next" onclick="gbNext()">Weiter</button>
     </div>
   </div>
 </div>
@@ -9234,12 +9232,12 @@ body.fax-offen ~ .pxa-panel {
   <div class="gs-box" id="gs-modal">
     <div class="gs-head">
       <div class="gs-title" id="gs-modal-title">Service</div>
-      <button class="gs-close" onclick="gbServiceClose()" aria-label="Schließen">&#x2715;</button>
+      <button class="gs-close" onclick="gbServiceClose()" aria-label="Schließen">x</button>
     </div>
     <div id="gs-form-wrap">
       <div class="gs-body" id="gs-felder"></div>
       <div class="gs-foot">
-        <button class="gs-btn-senden" onclick="gbServiceSenden()">Absenden →</button>
+        <button class="gs-btn-senden" onclick="gbServiceSenden()">Absenden</button>
       </div>
     </div>
     <div class="gs-danke" id="gs-danke">
@@ -9251,7 +9249,7 @@ body.fax-offen ~ .pxa-panel {
 </div>
 
 <script>
-// Leistungen Tablet Hochformat: ph-items 2 pro Seite + Zurück-Text unter Jugendliche
+// Tablet hoch: Leistungen zu zweit
 (function(){
   function initPHPaging(){
     var mq=window.matchMedia('(min-width:768px) and (max-width:1024px) and (orientation:portrait)');
@@ -9267,12 +9265,12 @@ body.fax-offen ~ .pxa-panel {
       if(items[i+1])page.appendChild(items[i+1]);
       list.appendChild(page);
     }
-    // Zurück-Text unter letzter Seite (Jugendliche)
+    // Zurück-Text unter der letzten Seite
     var pages=list.querySelectorAll('.ph-page');
     var lastPage=pages[pages.length-1];
     var zurText=document.createElement('p');
     zurText.className='ph-zurueck-link';
-    zurText.textContent='← Zurück';
+    zurText.textContent='Zurück';
     zurText.addEventListener('click',function(){ list.scrollTo({left:0,behavior:'smooth'}); });
     lastPage.appendChild(zurText);
     // verstecken wenn aufgeklappt, zeigen wenn zugeklappt
@@ -9284,7 +9282,7 @@ body.fax-offen ~ .pxa-panel {
         });
       });
     }
-    // Jugendliche-Seite auf gleiche Höhe wie 2-Karten-Seiten setzen
+    // Jugendseite auf gleiche Höhe setzen
     requestAnimationFrame(function(){
       var allPages=list.querySelectorAll('.ph-page');
       if(allPages.length>=2){
@@ -9302,7 +9300,7 @@ body.fax-offen ~ .pxa-panel {
   function istFoto(el){
     if(!el) return false;
     if(el.closest && el.closest('img, picture, video, figure')) return true;
-    // img hat oft pointer-events:none, Ziel ist dann der Rahmen drumherum
+    // oft liegt der Klick auf dem Rahmen
     var n = el;
     for(var i=0;i<3 && n;i++){
       if(n.querySelector && (n.querySelector(':scope > img, :scope > picture, :scope > video'))) return true;
@@ -9323,7 +9321,7 @@ body.fax-offen ~ .pxa-panel {
         data-knopf="rahmen">
 </script>
 <script>
-// Schließen-Kreuz fest oben, nicht im iframe (sonst liegt es darunter)
+// Schließen-Kreuz fest oben
 (function(){
   var btn;
   function platzieren(){
@@ -9336,7 +9334,7 @@ body.fax-offen ~ .pxa-panel {
     btn.style.left = Math.max(8, Math.round(r.right - 44)) + 'px';
     btn.style.right = 'auto';
   }
-  // Seite dahinter festhalten, damit sie beim Wischen nicht mitscrollt
+  // Seite dahinter festhalten
   var scrollStand = 0;
   function seiteFesthalten(){
     var overlay = document.getElementById('sfx-overlay');
@@ -9380,7 +9378,7 @@ body.fax-offen ~ .pxa-panel {
 </script>
 
 <script>
-// Wisch-Hinweis bei den Öffnungszeiten: bei Erreichbarkeit steht "Zurück", Tippen springt an den Anfang
+// Wisch-Hinweis: am Ende steht Zurück
 (function(){
   var raster = document.querySelector('.kontakt-grid');
   var hinweis = document.querySelector('.oz-swipe-hint');
@@ -9389,7 +9387,7 @@ body.fax-offen ~ .pxa-panel {
   var zurueck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Zurück';
   var amEnde = false;
   raster.addEventListener('scroll', function(){
-    // erst ganz am Ende (Erreichbarkeit), nicht schon bei Anfahrt
+    // erst am Ende umschalten
     var jetzt = raster.scrollLeft + raster.clientWidth >= raster.scrollWidth - 20;
     if(jetzt === amEnde) return;
     amEnde = jetzt;
@@ -9404,7 +9402,7 @@ body.fax-offen ~ .pxa-panel {
 
 <script src="barrierefreiheit.js?v=11" defer></script>
 
-<!-- Doctolib-Button, läuft am rechten Rand mit (Vorlage von Doctolib) -->
+<!-- Doctolib-Leiste -->
 <nav class="doctolib-leiste leiste-versteckt" aria-label="Doctolib Schnellzugriff">
   <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
   <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
