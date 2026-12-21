@@ -1,3 +1,5 @@
+console.log('Hallo im Quelltext. Gebaut von Alex (praxisecht.de). Wenn irgendwo was klemmt, einfach kurz schreiben: anfrage@praxisecht.de');
+
 // Unterschrift
 var gbSigCanvas, gbSigCtx, gbSigDrawing = false;
 

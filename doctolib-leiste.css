@@ -49,7 +49,7 @@
   outline: 2px solid #f5f5f5;
   outline-offset: 2px;
 }
-/* Handy: unten rechts */
+/* Handy: unten rechts, sonst liegt die Leiste ueber dem Text. */
 @media (max-width: 600px) {
   .doctolib-leiste {
     top: auto;
