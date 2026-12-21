@@ -892,7 +892,7 @@ footer {
   }
 }
 
-/* Bilder nicht per Rechtsklick oder langem Druecken speichern */
+/* Bilder nicht speichern */
 img, picture {
   -webkit-user-drag: none;
   -webkit-user-select: none;
@@ -950,7 +950,7 @@ img, picture {
     <div class="empf-box">
       <span class="empf-ort"><span class="empf-ort-dot" aria-hidden="true"></span>Hof</span>
       <p class="empf-kw">Impfempfehlung · Januar 2025</p>
-      <p class="empf-titel">Meningokokken B — jetzt auch für Kinder bis 5 Jahre empfohlen</p>
+      <p class="empf-titel">Meningokokken B: jetzt auch für Kinder bis 5 Jahre empfohlen</p>
       <p class="empf-text">Die STIKO empfiehlt nun auch den Impfschutz gegen Meningokokken B für alle Säuglinge und Kinder bis zum 5. Geburtstag. Sprechen Sie uns gerne auf einen Impftermin an.</p>
       <span class="empf-tag">Aktuell</span>
     </div>
@@ -963,7 +963,6 @@ img, picture {
 
     <div class="info-block info-block-primary">
       <h2 class="info-block-h">Merkblätter &amp; Dosierungen</h2>
-      <!-- Platzhalter, bis die Praxis die Dokumente schickt -->
       <ul class="info-pdf-liste">
         <li><a href="dokumente/in-arbeit.pdf" target="_blank" rel="noopener">Merkblätter (PDF)</a> <span>Informationen in Arbeit</span></li>
         <li><a href="dokumente/in-arbeit.pdf" target="_blank" rel="noopener">Dosierungen (PDF)</a> <span>Informationen in Arbeit</span></li>
@@ -972,8 +971,8 @@ img, picture {
 
     <div class="info-block info-block-secondary">
       <h2 class="info-block-h">Hilfreiche Links</h2>
-      <p class="info-block-txt">Notfall, Impfen, Ernährung, Jugend — unsere ausgewählten externen Seiten.</p>
-      <a href="hilfreiche-links.html" class="info-block-cta">Zu den hilfreichen Links →</a>
+      <p class="info-block-txt">Notfall, Impfen, Ernährung, Jugend: unsere ausgewählten externen Seiten.</p>
+      <a href="hilfreiche-links.html" class="info-block-cta">Zu den hilfreichen Links</a>
     </div>
 
   </div>
@@ -992,7 +991,7 @@ img, picture {
 </footer>
 
 <script>
-// mobil-menu auf/zu
+// Handy-Menü auf und zu
 var burger=document.getElementById('info-burger-btn');
 var mobNav=document.getElementById('info-mob-nav');
 if(burger&&mobNav){
@@ -1024,7 +1023,7 @@ if(j)j.textContent=new Date().getFullYear();
   function istFoto(el){
     if(!el) return false;
     if(el.closest && el.closest('img, picture, video, figure')) return true;
-    // img hat oft pointer-events:none, Ziel ist dann der Rahmen drumherum
+    // oft liegt der Klick auf dem Rahmen
     var n = el;
     for(var i=0;i<3 && n;i++){
       if(n.querySelector && (n.querySelector(':scope > img, :scope > picture, :scope > video'))) return true;
@@ -1039,7 +1038,7 @@ if(j)j.textContent=new Date().getFullYear();
 </script>
 <script src="barrierefreiheit.js?v=11" defer></script>
 
-<!-- Doctolib-Button, läuft am rechten Rand mit (Vorlage von Doctolib) -->
+<!-- Doctolib-Leiste -->
 <nav class="doctolib-leiste" aria-label="Doctolib Schnellzugriff">
   <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
   <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>

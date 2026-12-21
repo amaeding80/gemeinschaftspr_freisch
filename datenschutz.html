@@ -794,7 +794,7 @@ footer {
 <main>
 <div class="ds-wrap">
 
-  <a href="index.html" class="ds-back">← Zurück zur Startseite</a>
+  <a href="index.html" class="ds-back">Zurück zur Startseite</a>
 
   <h1>Datenschutzerklärung</h1>
 
@@ -865,7 +865,7 @@ footer {
   </p>
 
   <div class="ds-nav">
-    <a href="impressum.html">Zum Impressum →</a>
+    <a href="impressum.html">Zum Impressum</a>
   </div>
 
 </div>
@@ -915,7 +915,7 @@ footer {
   function istFoto(el){
     if(!el) return false;
     if(el.closest && el.closest('img, picture, video, figure')) return true;
-    // img hat oft pointer-events:none, Ziel ist dann der Rahmen drumherum
+    // oft liegt der Klick auf dem Rahmen
     var n = el;
     for(var i=0;i<3 && n;i++){
       if(n.querySelector && (n.querySelector(':scope > img, :scope > picture, :scope > video'))) return true;
@@ -929,7 +929,7 @@ footer {
 })();
 </script>
 <script src="barrierefreiheit.js?v=11" defer></script>
-<!-- Doctolib-Button, läuft am rechten Rand mit (Vorlage von Doctolib) -->
+<!-- Doctolib-Leiste -->
 <nav class="doctolib-leiste" aria-label="Doctolib Schnellzugriff">
   <img src="bilder/doctolib-logo.png" alt="Doctolib Logo" width="139" height="36">
   <a href="https://www.doctolib.de/praxis/muenchen/fachaerztinnen-fuer-kinder-und-jugendmedizin?utm_campaign=website-button&amp;utm_source=online-booking&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer" aria-label="Termin online über Doctolib buchen">Termin</a>
